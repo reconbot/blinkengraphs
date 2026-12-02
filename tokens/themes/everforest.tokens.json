@@ -1,0 +1,83 @@
+{
+  "$description": "Everforest: a blinkengraphs Theme (tokens/README.md).",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 1,
+      "id": "everforest",
+      "name": "Everforest",
+      "author": "sainnhe",
+      "source": "https://github.com/sainnhe/everforest",
+      "license": "MIT"
+    }
+  },
+  "dark": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#e67e80"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#7fbbb3"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#d699b6"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#dbbc7f"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#a7c080"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#83c092"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#e69875"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#e67e80"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#a7c080"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#e69875"
+        }
+      },
+      "surface": {
+        "background": {
+          "$type": "color",
+          "$value": "#2d353b"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#343f44"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#475258"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#d3c6aa"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#9da9a0"
+        }
+      }
+    }
+  }
+}

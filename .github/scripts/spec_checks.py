@@ -30,6 +30,73 @@ def check_json():
             fail(f"{path}: invalid JSON: {e}")
 
 
+HEX = re.compile(r"^#[0-9a-f]{6}$")
+THEME_META = {"format", "id", "name", "author", "source", "license"}
+
+
+def color_paths(group, prefix=""):
+    """Every color token under a group, as {"section.cpu": "#rrggbb"}."""
+    out = {}
+    for k, v in group.items():
+        if k.startswith("$"):
+            continue
+        if isinstance(v, dict) and "$value" in v:
+            out[prefix + k] = v["$value"]
+        elif isinstance(v, dict):
+            out.update(color_paths(v, prefix + k + "."))
+    return out
+
+
+def luminance(hex_color):
+    def channel(c):
+        c = c / 255
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+
+
+def contrast(a, b):
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+# WCAG 2.2: 4.5:1 for text, 3:1 for weak text and graphics (tokens/README.md, Themes).
+THEME_CONTRAST = [
+    ("surface.text", "surface.card", 4.5),
+    ("surface.text", "surface.background", 4.5),
+    ("surface.text-weak", "surface.card", 3.0),
+]
+
+
+def check_themes():
+    with open("tokens/blinkengraphs.tokens.json", encoding="utf-8") as f:
+        required = set(color_paths(json.load(f)["color"]))
+    for path in sorted(glob.glob("tokens/themes/*.tokens.json")):
+        with open(path, encoding="utf-8") as f:
+            theme = json.load(f)
+        meta = theme.get("$extensions", {}).get("app.blinkengraphs.theme", {})
+        if missing := THEME_META - set(meta):
+            fail(f"{path}: theme metadata lacks {sorted(missing)}")
+        if meta.get("id") != os.path.basename(path).removesuffix(".tokens.json"):
+            fail(f"{path}: id {meta.get('id')!r} is not the file name")
+        appearances = [a for a in ("dark", "light") if a in theme]
+        if not appearances:
+            fail(f"{path}: has neither a dark nor a light appearance")
+        for a in appearances:
+            colors = color_paths(theme[a].get("color", {}))
+            if gap := required - set(colors):
+                fail(f"{path}: {a} lacks {sorted(gap)}")
+            for k, v in colors.items():
+                if not HEX.match(str(v)):
+                    fail(f"{path}: {a} color.{k} is {v!r}, not #rrggbb")
+            if gap or any(not HEX.match(str(v)) for v in colors.values()):
+                continue
+            for fg, bg, least in THEME_CONTRAST:
+                ratio = contrast(colors[fg], colors[bg])
+                if ratio < least:
+                    fail(f"{path}: {a} {fg} on {bg} is {ratio:.2f}:1, under {least}:1")
+
+
 def check_vector_names():
     for path in sorted(glob.glob("vectors/**/*.json", recursive=True)):
         try:
@@ -130,6 +197,7 @@ def main():
     base = sys.argv[1] if len(sys.argv) > 1 else None
     check_json()
     check_vector_names()
+    check_themes()
     check_links()
     if base:
         check_breaking(base)

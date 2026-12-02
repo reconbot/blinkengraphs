@@ -1,0 +1,153 @@
+{
+  "$description": "Solarized: a blinkengraphs Theme (tokens/README.md).",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 1,
+      "id": "solarized",
+      "name": "Solarized",
+      "author": "Ethan Schoonover",
+      "source": "https://ethanschoonover.com/solarized/",
+      "license": "MIT"
+    }
+  },
+  "dark": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#dc322f"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#2aa198"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#6c71c4"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#b58900"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#859900"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#268bd2"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#d33682"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#dc322f"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#859900"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#cb4b16"
+        }
+      },
+      "surface": {
+        "background": {
+          "$type": "color",
+          "$value": "#002b36"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#073642"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#586e75"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#93a1a1"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#839496"
+        }
+      }
+    }
+  },
+  "light": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#dc322f"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#2aa198"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#6c71c4"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#b58900"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#859900"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#268bd2"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#d33682"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#dc322f"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#859900"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#cb4b16"
+        }
+      },
+      "surface": {
+        "background": {
+          "$type": "color",
+          "$value": "#fdf6e3"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#eee8d5"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#93a1a1"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#073642"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#586e75"
+        }
+      }
+    }
+  }
+}
