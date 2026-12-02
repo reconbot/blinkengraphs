@@ -1,0 +1,83 @@
+{
+  "$description": "Miami: a blinkengraphs Theme (tokens/README.md).",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 1,
+      "id": "miami",
+      "name": "Miami",
+      "author": "blinkengraphs",
+      "source": "https://github.com/reconbot/blinkengraphs",
+      "license": "MIT"
+    }
+  },
+  "dark": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#ff1f4b"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#00f0ff"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#ff8c00"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#fff200"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#ff2bd6"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#9d6bff"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#ff6fb5"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#ff1f4b"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#2bff88"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#ffb000"
+        }
+      },
+      "surface": {
+        "background": {
+          "$type": "color",
+          "$value": "#160926"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#22103c"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#45207a"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#fff0fb"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#c39be0"
+        }
+      }
+    }
+  }
+}

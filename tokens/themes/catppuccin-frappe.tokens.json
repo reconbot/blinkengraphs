@@ -1,0 +1,83 @@
+{
+  "$description": "Catppuccin Frapp\u00e9: a blinkengraphs Theme (tokens/README.md).",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 1,
+      "id": "catppuccin-frappe",
+      "name": "Catppuccin Frapp\u00e9",
+      "author": "Catppuccin",
+      "source": "https://github.com/catppuccin/palette",
+      "license": "MIT"
+    }
+  },
+  "dark": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#e78284"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#99d1db"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#ca9ee6"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#e5c890"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#a6d189"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#8caaee"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#f4b8e4"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#e78284"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#a6d189"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#ef9f76"
+        }
+      },
+      "surface": {
+        "background": {
+          "$type": "color",
+          "$value": "#292c3c"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#303446"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#414559"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#c6d0f5"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#a5adce"
+        }
+      }
+    }
+  }
+}

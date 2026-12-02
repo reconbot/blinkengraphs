@@ -1,0 +1,83 @@
+{
+  "$description": "Hacker: a blinkengraphs Theme (tokens/README.md).",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 1,
+      "id": "hacker",
+      "name": "Hacker",
+      "author": "blinkengraphs",
+      "source": "https://github.com/reconbot/blinkengraphs",
+      "license": "MIT"
+    }
+  },
+  "dark": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#ff2a55"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#00e5ff"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#00ffc3"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#c6ff00"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#39ff14"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#2f9bff"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#7df9ff"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#ff2a55"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#39ff14"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#ffd600"
+        }
+      },
+      "surface": {
+        "background": {
+          "$type": "color",
+          "$value": "#020604"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#07110c"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#0f3322"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#c8ffe0"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#5fae88"
+        }
+      }
+    }
+  }
+}

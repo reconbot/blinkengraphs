@@ -59,7 +59,7 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`vectors/meters/`](vectors/meters/) | Meter normalization vectors (network cube root, latency scale) |
 | [`vectors/public-address/`](vectors/public-address/) | Lookup answers → Public Address reading |
 | [`brand/`](brand/) | The app icon (`icon.svg`) every platform renders its formats from |
-| [`tokens/`](tokens/) | Colors and thresholds in [W3C design-token](https://www.designtokens.org/) format, with a light palette |
+| [`tokens/`](tokens/) | Colors and thresholds in [W3C design-token](https://www.designtokens.org/) format, with a light palette and the shipped [Themes](tokens/README.md#themes) |
 | [`fixtures/scenarios/`](fixtures/scenarios/) | Synthetic histories for screenshots and previews |
 | [`docs/sync.md`](docs/sync.md) | How a change flows through every repo |
 | [`docs/access-points.md`](docs/access-points.md) | Proposal: diagnosing and avoiding failing Access Points |

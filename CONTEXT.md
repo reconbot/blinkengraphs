@@ -125,8 +125,12 @@ The detail window that opens from any Meter or the hotkey. It shows the Verdict,
 _Avoid_: popup, dashboard, flyout
 
 **Appearance**:
-The light or dark color set every Surface and the Panel draw with. The user picks System (the default: follow the OS), Light or Dark in Settings. Labeled "Theme" in Settings.
-_Avoid_: theme (except as the Settings label), mode, skin
+Light or dark: which of the Theme's color sets every Surface and the Panel draw with. The user picks System (the default: follow the OS), Light or Dark in Settings. Labeled "Appearance" in Settings.
+_Avoid_: theme, mode
+
+**Theme**:
+A named set of colors for Sections, severity, loss and the Panel's surfaces, in a dark Appearance, a light one, or both. The default is blinkengraphs; the rest ship in `tokens/themes/`, and a user may add one from a file. Labeled "Theme" in Settings.
+_Avoid_: palette, skin, color scheme
 
 **Pause**:
 A stretch of time when blinkengraphs was not measuring: the app suspended or choosing to rest while the machine is idle, the machine asleep, the process killed or not yet started. It lasts until a settle time after measuring resumes, so Probes sent before the network is usable again are not counted. A Pause is not loss and not Offline (Offline is measured: no network path); History shows it as its own state.

@@ -1,0 +1,83 @@
+{
+  "$description": "Kanagawa: a blinkengraphs Theme (tokens/README.md).",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 1,
+      "id": "kanagawa",
+      "name": "Kanagawa",
+      "author": "rebelot",
+      "source": "https://github.com/rebelot/kanagawa.nvim",
+      "license": "MIT"
+    }
+  },
+  "dark": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#e46876"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#7fb4ca"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#957fb8"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#e6c384"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#98bb6c"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#7e9cd8"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#d27e99"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#e46876"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#98bb6c"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#ffa066"
+        }
+      },
+      "surface": {
+        "background": {
+          "$type": "color",
+          "$value": "#1f1f28"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#2a2a37"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#363646"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#dcd7ba"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#c8c093"
+        }
+      }
+    }
+  }
+}
