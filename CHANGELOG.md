@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.0](https://github.com/reconbot/blinkengraphs/compare/v6.2.0...v6.3.0) (2026-12-02)
+
+
+### Features
+
+* Themes, a shareable token file per Theme, and seven to start ([#60](https://github.com/reconbot/blinkengraphs/issues/60)) ([80087dd](https://github.com/reconbot/blinkengraphs/commit/80087ddd2a09225c180774706b1f7513b47f6b4c))
+
 ## [6.2.0](https://github.com/reconbot/blinkengraphs/compare/v6.1.0...v6.2.0) (2026-11-23)
 
 
