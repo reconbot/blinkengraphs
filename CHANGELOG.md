@@ -1,5 +1,16 @@
 # Changelog
 
+## [7.0.0](https://github.com/reconbot/blinkengraphs/compare/v6.3.0...v7.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* Theme files are format 2, every Theme needs surface.accent and surface.accent-text, and four Theme files are gone.
+
+### Features
+
+* Theme format 2 with style tokens, a distinct Theme set, and Light and Dark Themes ([#62](https://github.com/reconbot/blinkengraphs/issues/62)) ([a472d76](https://github.com/reconbot/blinkengraphs/commit/a472d763974b42818ea7c7e5709155593b583667))
+
 ## [6.3.0](https://github.com/reconbot/blinkengraphs/compare/v6.2.0...v6.3.0) (2026-12-02)
 
 
