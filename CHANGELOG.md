@@ -1,5 +1,16 @@
 # Changelog
 
+## [8.0.0](https://github.com/reconbot/blinkengraphs/compare/v7.0.0...v8.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* drop Tokyo Night and Atom One Light, which look like GitHub ([#64](https://github.com/reconbot/blinkengraphs/issues/64))
+
+### Features
+
+* drop Tokyo Night and Atom One Light, which look like GitHub ([#64](https://github.com/reconbot/blinkengraphs/issues/64)) ([a02a899](https://github.com/reconbot/blinkengraphs/commit/a02a899fbb2301d0a2ddce26f00beaef9f9d6a19))
+
 ## [7.0.0](https://github.com/reconbot/blinkengraphs/compare/v6.3.0...v7.0.0) (2026-12-03)
 
 
