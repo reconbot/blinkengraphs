@@ -1,13 +1,70 @@
 {
-  "$description": "Solarized: a blinkengraphs Theme (tokens/README.md).",
+  "$description": "Solarized: a blinkengraphs Theme (tokens/README.md). Yellow; square and flat, no fill.",
   "$extensions": {
     "app.blinkengraphs.theme": {
-      "format": 1,
+      "format": 2,
       "id": "solarized",
       "name": "Solarized",
       "author": "Ethan Schoonover",
       "source": "https://ethanschoonover.com/solarized/",
       "license": "MIT"
+    }
+  },
+  "style": {
+    "line-width": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "Graph line width, in points."
+    },
+    "fill-opacity": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Opacity of the area under a graph line, 0 to 1."
+    },
+    "glow": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
+    },
+    "corner-radius": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Corner radius of cards, the Verdict line and the Panel, in points."
+    },
+    "border-width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Card border width, in points; 0 for none."
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "system-ui"
+    },
+    "stroke": {
+      "cpu": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "disk": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "latency": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "memory": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "network": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "upload": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      }
     }
   },
   "dark": {
@@ -19,15 +76,15 @@
       "section": {
         "cpu": {
           "$type": "color",
-          "$value": "#2aa198"
+          "$value": "#b58900"
         },
         "disk": {
           "$type": "color",
-          "$value": "#6c71c4"
+          "$value": "#d33682"
         },
         "latency": {
           "$type": "color",
-          "$value": "#b58900"
+          "$value": "#2aa198"
         },
         "memory": {
           "$type": "color",
@@ -39,7 +96,7 @@
         },
         "upload": {
           "$type": "color",
-          "$value": "#d33682"
+          "$value": "#6c71c4"
         }
       },
       "severity": {
@@ -57,6 +114,14 @@
         }
       },
       "surface": {
+        "accent": {
+          "$type": "color",
+          "$value": "#b58900"
+        },
+        "accent-text": {
+          "$type": "color",
+          "$value": "#002b36"
+        },
         "background": {
           "$type": "color",
           "$value": "#002b36"
@@ -89,15 +154,15 @@
       "section": {
         "cpu": {
           "$type": "color",
-          "$value": "#2aa198"
+          "$value": "#b58900"
         },
         "disk": {
           "$type": "color",
-          "$value": "#6c71c4"
+          "$value": "#d33682"
         },
         "latency": {
           "$type": "color",
-          "$value": "#b58900"
+          "$value": "#2aa198"
         },
         "memory": {
           "$type": "color",
@@ -109,7 +174,7 @@
         },
         "upload": {
           "$type": "color",
-          "$value": "#d33682"
+          "$value": "#6c71c4"
         }
       },
       "severity": {
@@ -127,6 +192,14 @@
         }
       },
       "surface": {
+        "accent": {
+          "$type": "color",
+          "$value": "#b58900"
+        },
+        "accent-text": {
+          "$type": "color",
+          "$value": "#002b36"
+        },
         "background": {
           "$type": "color",
           "$value": "#fdf6e3"
@@ -145,7 +218,7 @@
         },
         "text-weak": {
           "$type": "color",
-          "$value": "#586e75"
+          "$value": "#657b83"
         }
       }
     }

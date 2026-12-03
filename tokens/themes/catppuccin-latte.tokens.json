@@ -1,0 +1,148 @@
+{
+  "$description": "Catppuccin Latte: a blinkengraphs Theme (tokens/README.md). Light only; lilac grey, mauve, round.",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 2,
+      "id": "catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "author": "Catppuccin",
+      "source": "https://github.com/catppuccin/palette",
+      "license": "MIT"
+    }
+  },
+  "style": {
+    "line-width": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Graph line width, in points."
+    },
+    "fill-opacity": {
+      "$type": "number",
+      "$value": 0.2,
+      "$description": "Opacity of the area under a graph line, 0 to 1."
+    },
+    "glow": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
+    },
+    "corner-radius": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Corner radius of cards, the Verdict line and the Panel, in points."
+    },
+    "border-width": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Card border width, in points; 0 for none."
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "system-ui"
+    },
+    "stroke": {
+      "cpu": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "disk": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "latency": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "memory": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "network": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "upload": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      }
+    }
+  },
+  "light": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#d20f39"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#8839ef"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#ea76cb"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#df8e1d"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#40a02b"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#209fb5"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#fe640b"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#d20f39"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#40a02b"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#fe640b"
+        }
+      },
+      "surface": {
+        "accent": {
+          "$type": "color",
+          "$value": "#8839ef"
+        },
+        "accent-text": {
+          "$type": "color",
+          "$value": "#eff1f5"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "#e6e9ef"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#eff1f5"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#ccd0da"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#4c4f69"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#6c6f85"
+        }
+      }
+    }
+  }
+}

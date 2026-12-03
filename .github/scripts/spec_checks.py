@@ -65,12 +65,42 @@ THEME_CONTRAST = [
     ("surface.text", "surface.card", 4.5),
     ("surface.text", "surface.background", 4.5),
     ("surface.text-weak", "surface.card", 3.0),
+    ("surface.accent-text", "surface.accent", 4.5),
 ]
+
+# Theme format 2's `style` group: each number's allowed range (tokens/README.md, Style).
+STYLE_RANGES = {
+    "line-width": (0.5, 4),
+    "fill-opacity": (0, 1),
+    "glow": (0, 12),
+    "corner-radius": (0, 16),
+    "border-width": (0, 3),
+}
+FONTS = {"system-ui", "monospace"}
+STROKES = {"solid", "dashed", "dotted"}
+
+
+def check_style(path, style, sections):
+    for k, (lo, hi) in STYLE_RANGES.items():
+        v = style.get(k, {}).get("$value")
+        if not isinstance(v, (int, float)) or not lo <= v <= hi:
+            fail(f"{path}: style.{k} is {v!r}, not a number from {lo} to {hi}")
+    if style.get("font", {}).get("$value") not in FONTS:
+        fail(f"{path}: style.font is not one of {sorted(FONTS)}")
+    strokes = style.get("stroke", {})
+    if set(k for k in strokes if not k.startswith("$")) != sections:
+        fail(f"{path}: style.stroke must name each of {sorted(sections)}")
+    for k, v in strokes.items():
+        if not k.startswith("$") and v.get("$value") not in STROKES:
+            fail(f"{path}: style.stroke.{k} is not one of {sorted(STROKES)}")
 
 
 def check_themes():
     with open("tokens/blinkengraphs.tokens.json", encoding="utf-8") as f:
-        required = set(color_paths(json.load(f)["color"]))
+        base = json.load(f)
+    required = set(color_paths(base["color"]))
+    sections = set(k for k in base["color"]["section"] if not k.startswith("$"))
+    check_style("tokens/blinkengraphs.tokens.json", base.get("style", {}), sections)
     for path in sorted(glob.glob("tokens/themes/*.tokens.json")):
         with open(path, encoding="utf-8") as f:
             theme = json.load(f)
@@ -79,6 +109,9 @@ def check_themes():
             fail(f"{path}: theme metadata lacks {sorted(missing)}")
         if meta.get("id") != os.path.basename(path).removesuffix(".tokens.json"):
             fail(f"{path}: id {meta.get('id')!r} is not the file name")
+        if meta.get("format") != 2:
+            fail(f"{path}: a shipped Theme is format 2, not {meta.get('format')!r}")
+        check_style(path, theme.get("style", {}), sections)
         appearances = [a for a in ("dark", "light") if a in theme]
         if not appearances:
             fail(f"{path}: has neither a dark nor a light appearance")
