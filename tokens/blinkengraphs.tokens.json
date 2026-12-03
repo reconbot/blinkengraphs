@@ -45,6 +45,14 @@
       }
     },
     "surface": {
+      "accent": {
+        "$type": "color",
+        "$value": "#2f5d9a"
+      },
+      "accent-text": {
+        "$type": "color",
+        "$value": "#e6eaf0"
+      },
       "background": {
         "$type": "color",
         "$value": "#12151c"
@@ -75,6 +83,63 @@
     "meter-warn": {
       "$type": "number",
       "$value": 0.6000000238418579
+    }
+  },
+  "style": {
+    "line-width": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "Graph line width, in points."
+    },
+    "fill-opacity": {
+      "$type": "number",
+      "$value": 0.18,
+      "$description": "Opacity of the area under a graph line, 0 to 1."
+    },
+    "glow": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
+    },
+    "corner-radius": {
+      "$type": "number",
+      "$value": 6,
+      "$description": "Corner radius of cards, the Verdict line and the Panel, in points."
+    },
+    "border-width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Card border width, in points; 0 for none."
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "system-ui"
+    },
+    "stroke": {
+      "cpu": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "disk": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "latency": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "memory": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "network": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "upload": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      }
     }
   }
 }

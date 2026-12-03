@@ -45,6 +45,14 @@
       }
     },
     "surface": {
+      "accent": {
+        "$type": "color",
+        "$value": "#0a8bc7"
+      },
+      "accent-text": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
       "background": {
         "$type": "color",
         "$value": "#f2f4f8"

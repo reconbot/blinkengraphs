@@ -1,8 +1,8 @@
 {
-  "$description": "Hacker: a blinkengraphs Theme (tokens/README.md).",
+  "$description": "Hacker: a blinkengraphs Theme (tokens/README.md). Green phosphor on black, monospace, glow.",
   "$extensions": {
     "app.blinkengraphs.theme": {
-      "format": 1,
+      "format": 2,
       "id": "hacker",
       "name": "Hacker",
       "author": "blinkengraphs",
@@ -10,72 +10,137 @@
       "license": "MIT"
     }
   },
+  "style": {
+    "line-width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Graph line width, in points."
+    },
+    "fill-opacity": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Opacity of the area under a graph line, 0 to 1."
+    },
+    "glow": {
+      "$type": "number",
+      "$value": 6,
+      "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
+    },
+    "corner-radius": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Corner radius of cards, the Verdict line and the Panel, in points."
+    },
+    "border-width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Card border width, in points; 0 for none."
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "monospace"
+    },
+    "stroke": {
+      "cpu": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "disk": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "latency": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "memory": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "network": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "upload": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      }
+    }
+  },
   "dark": {
     "color": {
       "loss": {
         "$type": "color",
-        "$value": "#ff2a55"
+        "$value": "#ff3333"
       },
       "section": {
         "cpu": {
           "$type": "color",
-          "$value": "#00e5ff"
+          "$value": "#33ff66"
         },
         "disk": {
           "$type": "color",
-          "$value": "#00ffc3"
+          "$value": "#33ff66"
         },
         "latency": {
           "$type": "color",
-          "$value": "#c6ff00"
+          "$value": "#33ff66"
         },
         "memory": {
           "$type": "color",
-          "$value": "#39ff14"
+          "$value": "#33ff66"
         },
         "network": {
           "$type": "color",
-          "$value": "#2f9bff"
+          "$value": "#33ff66"
         },
         "upload": {
           "$type": "color",
-          "$value": "#7df9ff"
+          "$value": "#a8ffbd"
         }
       },
       "severity": {
         "crit": {
           "$type": "color",
-          "$value": "#ff2a55"
+          "$value": "#ff3333"
         },
         "ok": {
           "$type": "color",
-          "$value": "#39ff14"
+          "$value": "#33ff66"
         },
         "warn": {
           "$type": "color",
-          "$value": "#ffd600"
+          "$value": "#e5ff33"
         }
       },
       "surface": {
+        "accent": {
+          "$type": "color",
+          "$value": "#33ff66"
+        },
+        "accent-text": {
+          "$type": "color",
+          "$value": "#000000"
+        },
         "background": {
           "$type": "color",
-          "$value": "#020604"
+          "$value": "#000000"
         },
         "card": {
           "$type": "color",
-          "$value": "#07110c"
+          "$value": "#030a03"
         },
         "card-edge": {
           "$type": "color",
-          "$value": "#0f3322"
+          "$value": "#0f3d14"
         },
         "text": {
           "$type": "color",
-          "$value": "#c8ffe0"
+          "$value": "#33ff66"
         },
         "text-weak": {
           "$type": "color",
-          "$value": "#5fae88"
+          "$value": "#1fb84a"
         }
       }
     }

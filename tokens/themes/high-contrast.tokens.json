@@ -1,0 +1,226 @@
+{
+  "$description": "High contrast: a blinkengraphs Theme (tokens/README.md). Pure black or white, 7:1 text, thick lines.",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 2,
+      "id": "high-contrast",
+      "name": "High contrast",
+      "author": "blinkengraphs",
+      "source": "https://www.w3.org/TR/WCAG22/#contrast-enhanced",
+      "license": "MIT"
+    }
+  },
+  "style": {
+    "line-width": {
+      "$type": "number",
+      "$value": 2.5,
+      "$description": "Graph line width, in points."
+    },
+    "fill-opacity": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Opacity of the area under a graph line, 0 to 1."
+    },
+    "glow": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
+    },
+    "corner-radius": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Corner radius of cards, the Verdict line and the Panel, in points."
+    },
+    "border-width": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Card border width, in points; 0 for none."
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "system-ui"
+    },
+    "stroke": {
+      "cpu": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "disk": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "latency": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "memory": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "network": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "upload": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#ff3b3b"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#1aebff"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#ff66ff"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#3ff23f"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#ffff00"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#ff9e3d"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#ff3b3b"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#3ff23f"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#ffff00"
+        }
+      },
+      "surface": {
+        "accent": {
+          "$type": "color",
+          "$value": "#1aebff"
+        },
+        "accent-text": {
+          "$type": "color",
+          "$value": "#000000"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "#000000"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#000000"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#ffffff"
+        }
+      }
+    }
+  },
+  "light": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#c00000"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#00009f"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#8b008b"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#000000"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#006400"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#7a4a00"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#b00000"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#c00000"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#006400"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#8a5a00"
+        }
+      },
+      "surface": {
+        "accent": {
+          "$type": "color",
+          "$value": "#00009f"
+        },
+        "accent-text": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#000000"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#000000"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#000000"
+        }
+      }
+    }
+  }
+}

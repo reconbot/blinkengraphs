@@ -1,0 +1,148 @@
+{
+  "$description": "SynthWave '84: a blinkengraphs Theme (tokens/README.md). Neon pink and cyan, strong glow.",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 2,
+      "id": "synthwave-84",
+      "name": "SynthWave '84",
+      "author": "Robb Owen",
+      "source": "https://github.com/robb0wen/synthwave-vscode",
+      "license": "MIT"
+    }
+  },
+  "style": {
+    "line-width": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Graph line width, in points."
+    },
+    "fill-opacity": {
+      "$type": "number",
+      "$value": 0.1,
+      "$description": "Opacity of the area under a graph line, 0 to 1."
+    },
+    "glow": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
+    },
+    "corner-radius": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Corner radius of cards, the Verdict line and the Panel, in points."
+    },
+    "border-width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Card border width, in points; 0 for none."
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "system-ui"
+    },
+    "stroke": {
+      "cpu": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "disk": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "latency": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "memory": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "network": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "upload": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#fe4450"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#ff7edb"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#fede5d"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#f97e72"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#72f1b8"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#36f9f6"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#03edf9"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#fe4450"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#72f1b8"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#fede5d"
+        }
+      },
+      "surface": {
+        "accent": {
+          "$type": "color",
+          "$value": "#ff7edb"
+        },
+        "accent-text": {
+          "$type": "color",
+          "$value": "#241b2f"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "#241b2f"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#262335"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#7059ab"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#848bbd"
+        }
+      }
+    }
+  }
+}

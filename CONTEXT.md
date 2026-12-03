@@ -129,7 +129,7 @@ Light or dark: which of the Theme's color sets every Surface and the Panel draw 
 _Avoid_: theme, mode
 
 **Theme**:
-A named set of colors for Sections, severity, loss and the Panel's surfaces, in a dark Appearance, a light one, or both. The default is blinkengraphs; the rest ship in `tokens/themes/`, and a user may add one from a file. Labeled "Theme" in Settings.
+A named set of colors for Sections, severity, loss and the Panel's surfaces, in a dark Appearance, a light one, or both, and a Style for how graphs and cards are drawn. The default is blinkengraphs; the rest ship in `tokens/themes/`, and a user may add one from a file. Labeled "Theme" in Settings.
 _Avoid_: palette, skin, color scheme
 
 **Pause**:
