@@ -1,0 +1,148 @@
+{
+  "$description": "Windows 95: a blinkengraphs Theme (tokens/README.md). Light only; button-face grey, navy selection, square, 2-point borders, VGA hues.",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 2,
+      "id": "windows-95",
+      "name": "Windows 95",
+      "author": "blinkengraphs",
+      "source": "https://goma.googlesource.com/wine/+/refs/tags/wine-20010510/windows/syscolor.c",
+      "license": "MIT"
+    }
+  },
+  "style": {
+    "line-width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Graph line width, in points."
+    },
+    "fill-opacity": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Opacity of the area under a graph line, 0 to 1."
+    },
+    "glow": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
+    },
+    "corner-radius": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Corner radius of cards, the Verdict line and the Panel, in points."
+    },
+    "border-width": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Card border width, in points; 0 for none."
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "system-ui"
+    },
+    "stroke": {
+      "cpu": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "disk": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "latency": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "memory": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "network": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "upload": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      }
+    }
+  },
+  "light": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#ff0000"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#000080"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#800080"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#800000"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#008000"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#008080"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#808000"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#ff0000"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#008000"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#808000"
+        }
+      },
+      "surface": {
+        "accent": {
+          "$type": "color",
+          "$value": "#000080"
+        },
+        "accent-text": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "#c0c0c0"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#c0c0c0"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#808080"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#000000"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#404040"
+        }
+      }
+    }
+  }
+}

@@ -72,7 +72,8 @@ Each Theme takes its colors from its published palette and gives its signature c
 | Solarized | dark, light | Yellow, square, no fill | [Ethan Schoonover](https://ethanschoonover.com/solarized/); ~16.0k stars |
 | Hacker | dark | Green phosphor on black, monospace, glow | blinkengraphs |
 | Catppuccin Latte | light | Lilac grey, mauve, round | [Catppuccin palette](https://github.com/catppuccin/palette); 1.5M installs (all flavors) |
+| Windows 95 | light | Button-face grey, navy selection, square, 2-point borders, VGA hues | Windows 95 system colours, as Wine's `DefSysColors95` table records them ([Wine `syscolor.c`](https://goma.googlesource.com/wine/+/refs/tags/wine-20010510/windows/syscolor.c)) |
 
-Two picks go beyond a published palette's named roles: Alucard has no card color, so its Panel background is its selection color; Everforest Light's accent is its foreground slate, since its signature green can't carry text at 4.5:1.
+Three picks go beyond a published palette's named roles: Alucard has no card color, so its Panel background is its selection color; Everforest Light's accent is its foreground slate, since its signature green can't carry text at 4.5:1; Windows 95's text-weak is `#404040`, since its GrayText `#808080` is 2:1 on button face. Windows 95's teal desktop is its network color, not the Panel background: black text on it is under 4.5:1.
 
 A Theme ships only if it looks unlike the others at a glance. Where two look alike, the more popular stays: GitHub over Tokyo Night (dark navy and blue) and over Atom One Light (white cards).
