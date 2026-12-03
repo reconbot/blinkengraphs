@@ -13,7 +13,7 @@ The light palette keeps each hue and darkens it to stay legible on a light card;
 
 ## Themes
 
-A Theme sets the colors and how graphs are drawn; the Appearance still picks light or dark within it. `defaults.json` `theme` is `blinkengraphs`, the two files above. Every other Theme is one file in `themes/`, in the format a user shares or downloads:
+A Theme sets the colors and how graphs are drawn. The user picks two: a Light Theme, drawn in the light Appearance, and a Dark Theme, drawn in the dark one, so `system` can switch Theme as the OS switches. Settings offers as Light Themes only those with a `light` appearance, and as Dark Themes those with a `dark` one. `defaults.json` `theme.light` and `theme.dark` are both `blinkengraphs`, the two files above. A setting from before 7.0.0 that names one Theme sets both. Every other Theme is one file in `themes/`, in the format a user shares or downloads:
 
 ```json
 {
@@ -30,7 +30,7 @@ A Theme sets the colors and how graphs are drawn; the Appearance still picks lig
 ```
 
 - `dark` and `light` each hold every color path of `blinkengraphs.tokens.json`, in its format. A Theme has one or both.
-- With an Appearance the Theme lacks, it draws its only one: a dark-only Theme stays dark under Light, a light-only one stays light under Dark.
+- A Theme set for an Appearance it lacks (by a setting from before 7.0.0, or a file edited by hand) draws its only one: a dark-only Theme stays dark under Light, a light-only one stays light under Dark.
 - `surface.background` is the Panel's background; the Panel and the Strip take every surface color from the Theme. `surface.accent` fills the selected tab and range, with `surface.accent-text` on it.
 - `id` is the file name without `.tokens.json`. A user's Theme whose `id` matches a shipped one is refused, not merged.
 - A color or style path added to the spec later and missing from a Theme takes the blinkengraphs value.

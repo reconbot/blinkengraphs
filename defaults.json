@@ -99,5 +99,8 @@
   "readout_aggregate": "p95",
   "system_dns_domain": "microsoft.com",
   "system_interval_ms": 1000,
-  "theme": "blinkengraphs"
+  "theme": {
+    "dark": "blinkengraphs",
+    "light": "blinkengraphs"
+  }
 }

@@ -125,11 +125,11 @@ The detail window that opens from any Meter or the hotkey. It shows the Verdict,
 _Avoid_: popup, dashboard, flyout
 
 **Appearance**:
-Light or dark: which of the Theme's color sets every Surface and the Panel draw with. The user picks System (the default: follow the OS), Light or Dark in Settings. Labeled "Appearance" in Settings.
+Light or dark: which Theme, the Light Theme or the Dark Theme, and which of its color sets every Surface and the Panel draw with. The user picks System (the default: follow the OS), Light or Dark in Settings. Labeled "Appearance" in Settings.
 _Avoid_: theme, mode
 
 **Theme**:
-A named set of colors for Sections, severity, loss and the Panel's surfaces, in a dark Appearance, a light one, or both, and a Style for how graphs and cards are drawn. The default is blinkengraphs; the rest ship in `tokens/themes/`, and a user may add one from a file. Labeled "Theme" in Settings.
+A named set of colors for Sections, severity, loss and the Panel's surfaces, in a dark Appearance, a light one, or both, and a Style for how graphs and cards are drawn. The user picks a Light Theme, from those with a light Appearance, and a Dark Theme, from those with a dark one; both default to blinkengraphs. The rest ship in `tokens/themes/`, and a user may add one from a file. Labeled "Light Theme" and "Dark Theme" in Settings.
 _Avoid_: palette, skin, color scheme
 
 **Pause**:
