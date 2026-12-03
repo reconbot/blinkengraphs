@@ -34,7 +34,7 @@ A Theme sets the colors and how graphs are drawn. The user picks two: a Light Th
 - `surface.background` is the Panel's background; the Panel and the Strip take every surface color from the Theme. `surface.accent` fills the selected tab and range, with `surface.accent-text` on it.
 - `id` is the file name without `.tokens.json`. A user's Theme whose `id` matches a shipped one is refused, not merged.
 - A color or style path added to the spec later and missing from a Theme takes the blinkengraphs value.
-- A setting naming a Theme that no longer ships (`miami`, `kanagawa`, `nord`, `catppuccin-frappe`, removed in 7.0.0) draws `blinkengraphs`.
+- A setting naming a Theme that no longer ships (`miami`, `kanagawa`, `nord`, `catppuccin-frappe`, removed in 7.0.0; `tokyo-night`, `atom-one-light`, removed in 8.0.0) draws `blinkengraphs`.
 - Thresholds are not themed; a Theme's other keys are ignored.
 - `format` is 2. Format 1 is format 2 without `style` and `surface.accent`, which take the blinkengraphs values. A platform refuses a format it doesn't know.
 
@@ -66,13 +66,13 @@ Each Theme takes its colors from its published palette and gives its signature c
 | Color-blind safe | dark, light | Okabe-Ito hues; MEM dashed, HD dotted | [Okabe and Ito](https://jfly.uni-koeln.de/color/) |
 | GitHub | dark, light | Near-black or white, GitHub blue, flat | [Primer primitives](https://github.com/primer/primitives) 11.10.0; 20.8M installs |
 | Dracula | dark, light (Alucard) | Purple, round, no borders; Alucard framed in its selection lavender | [Dracula](https://github.com/dracula/dracula-theme); 11.2M installs |
-| Tokyo Night | dark (Night), light (Tokyo Night Light) | Blue on navy, soft glow | [enkia](https://github.com/enkia/tokyo-night-vscode-theme); 3.1M installs |
 | SynthWave '84 | dark | Neon pink and cyan, strong glow | [Robb Owen](https://github.com/robb0wen/synthwave-vscode); 2.6M installs |
 | Gruvbox | dark, light | Warm, orange, square, heavy fill | [morhetz](https://github.com/morhetz/gruvbox); ~15.9k stars |
 | Everforest | dark, light (medium) | Green, very round, thick soft lines | [sainnhe](https://github.com/sainnhe/everforest); 136k installs |
 | Solarized | dark, light | Yellow, square, no fill | [Ethan Schoonover](https://ethanschoonover.com/solarized/); ~16.0k stars |
 | Hacker | dark | Green phosphor on black, monospace, glow | blinkengraphs |
 | Catppuccin Latte | light | Lilac grey, mauve, round | [Catppuccin palette](https://github.com/catppuccin/palette); 1.5M installs (all flavors) |
-| Atom One Light | light | Off-white, blue lines, purple accent | [Atom one-light-syntax](https://github.com/atom/atom/tree/master/packages/one-light-syntax); 1.47M installs |
 
-Three picks go beyond a published palette's named roles: Alucard has no card color, so its Panel background is its selection color; Tokyo Night's text-weak is `#787c99` from the VS Code theme's UI colors, since its comment color is under 3:1; Everforest Light's and Atom One Light's accents are their foreground slate and keyword purple, since their signature colors can't carry text at 4.5:1.
+Two picks go beyond a published palette's named roles: Alucard has no card color, so its Panel background is its selection color; Everforest Light's accent is its foreground slate, since its signature green can't carry text at 4.5:1.
+
+A Theme ships only if it looks unlike the others at a glance. Where two look alike, the more popular stays: GitHub over Tokyo Night (dark navy and blue) and over Atom One Light (white cards).
