@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.1.0](https://github.com/reconbot/blinkengraphs/compare/v8.0.0...v8.1.0) (2026-12-03)
+
+
+### Features
+
+* a Windows 95 Theme ([#66](https://github.com/reconbot/blinkengraphs/issues/66)) ([e2e3dbe](https://github.com/reconbot/blinkengraphs/commit/e2e3dbea76b71e6744bedecc93ce0008a1a70b93))
+
 ## [8.0.0](https://github.com/reconbot/blinkengraphs/compare/v7.0.0...v8.0.0) (2026-12-03)
 
 
