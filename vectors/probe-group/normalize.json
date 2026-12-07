@@ -7,7 +7,9 @@
       "targets": [
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "gateway",
           "tcp": null,
           "trace": false,
@@ -15,7 +17,9 @@
         },
         {
           "dns": true,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "1.1.1.1",
           "tcp": 443,
           "trace": true,
@@ -23,7 +27,9 @@
         },
         {
           "dns": true,
+          "https": false,
           "icmp": false,
+          "label": null,
           "target": "system-dns",
           "tcp": null,
           "trace": false,
@@ -33,7 +39,9 @@
       "expected": [
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "gateway",
           "tcp": null,
           "trace": false,
@@ -41,7 +49,9 @@
         },
         {
           "dns": true,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "1.1.1.1",
           "tcp": 443,
           "trace": true,
@@ -49,7 +59,9 @@
         },
         {
           "dns": true,
+          "https": false,
           "icmp": false,
+          "label": null,
           "target": "system-dns",
           "tcp": null,
           "trace": false,
@@ -62,7 +74,9 @@
       "targets": [
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "gateway",
           "tcp": null,
           "trace": false,
@@ -70,7 +84,9 @@
         },
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "1.1.1.1",
           "tcp": null,
           "trace": false,
@@ -78,7 +94,9 @@
         },
         {
           "dns": true,
+          "https": false,
           "icmp": false,
+          "label": null,
           "target": "gateway",
           "tcp": null,
           "trace": false,
@@ -88,7 +106,9 @@
       "expected": [
         {
           "dns": true,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "gateway",
           "tcp": null,
           "trace": false,
@@ -96,7 +116,9 @@
         },
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "1.1.1.1",
           "tcp": null,
           "trace": false,
@@ -109,7 +131,9 @@
       "targets": [
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": " Example.COM ",
           "tcp": null,
           "trace": false,
@@ -117,7 +141,9 @@
         },
         {
           "dns": false,
+          "https": false,
           "icmp": false,
+          "label": null,
           "target": "example.com",
           "tcp": null,
           "trace": true,
@@ -127,7 +153,9 @@
       "expected": [
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "example.com",
           "tcp": null,
           "trace": true,
@@ -140,7 +168,9 @@
       "targets": [
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "2606:4700:4700:0:0:0:0:1111",
           "tcp": null,
           "trace": false,
@@ -148,7 +178,9 @@
         },
         {
           "dns": false,
+          "https": false,
           "icmp": false,
+          "label": null,
           "target": "2606:4700:4700::1111",
           "tcp": 443,
           "trace": false,
@@ -158,7 +190,9 @@
       "expected": [
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "2606:4700:4700::1111",
           "tcp": 443,
           "trace": false,
@@ -171,7 +205,9 @@
       "targets": [
         {
           "dns": false,
+          "https": false,
           "icmp": false,
+          "label": null,
           "target": "example.com",
           "tcp": 443,
           "trace": false,
@@ -179,7 +215,9 @@
         },
         {
           "dns": false,
+          "https": false,
           "icmp": false,
+          "label": null,
           "target": "example.com",
           "tcp": 80,
           "trace": false,
@@ -189,7 +227,9 @@
       "expected": [
         {
           "dns": false,
+          "https": false,
           "icmp": false,
+          "label": null,
           "target": "example.com",
           "tcp": 443,
           "trace": false,
@@ -202,7 +242,9 @@
       "targets": [
         {
           "dns": true,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "System-DNS",
           "tcp": 443,
           "trace": true,
@@ -212,7 +254,9 @@
       "expected": [
         {
           "dns": true,
+          "https": false,
           "icmp": false,
+          "label": null,
           "target": "system-dns",
           "tcp": null,
           "trace": false,
@@ -225,7 +269,9 @@
       "targets": [
         {
           "dns": false,
+          "https": false,
           "icmp": true,
+          "label": null,
           "target": "system-dns",
           "tcp": null,
           "trace": false,
@@ -235,7 +281,103 @@
       "expected": [
         {
           "dns": false,
+          "https": false,
           "icmp": false,
+          "label": null,
+          "target": "system-dns",
+          "tcp": null,
+          "trace": false,
+          "udp": null
+        }
+      ]
+    },
+    {
+      "name": "https and label merge into the first row",
+      "targets": [
+        {
+          "dns": false,
+          "https": false,
+          "icmp": true,
+          "label": null,
+          "target": "1.1.1.1",
+          "tcp": null,
+          "trace": false,
+          "udp": null
+        },
+        {
+          "dns": false,
+          "https": true,
+          "icmp": false,
+          "label": "Cloudflare IPv4",
+          "target": "1.1.1.1",
+          "tcp": null,
+          "trace": false,
+          "udp": null
+        },
+        {
+          "dns": false,
+          "https": false,
+          "icmp": false,
+          "label": "other",
+          "target": "1.1.1.1",
+          "tcp": null,
+          "trace": false,
+          "udp": null
+        }
+      ],
+      "expected": [
+        {
+          "dns": false,
+          "https": true,
+          "icmp": true,
+          "label": "Cloudflare IPv4",
+          "target": "1.1.1.1",
+          "tcp": null,
+          "trace": false,
+          "udp": null
+        }
+      ]
+    },
+    {
+      "name": "gateway and system-dns send no https",
+      "targets": [
+        {
+          "dns": false,
+          "https": true,
+          "icmp": true,
+          "label": null,
+          "target": "gateway",
+          "tcp": null,
+          "trace": false,
+          "udp": null
+        },
+        {
+          "dns": true,
+          "https": true,
+          "icmp": false,
+          "label": null,
+          "target": "system-dns",
+          "tcp": null,
+          "trace": false,
+          "udp": null
+        }
+      ],
+      "expected": [
+        {
+          "dns": false,
+          "https": false,
+          "icmp": true,
+          "label": null,
+          "target": "gateway",
+          "tcp": null,
+          "trace": false,
+          "udp": null
+        },
+        {
+          "dns": true,
+          "https": false,
+          "icmp": false,
+          "label": null,
           "target": "system-dns",
           "tcp": null,
           "trace": false,

@@ -4,7 +4,7 @@ How each platform turns a Probe's results into the stats the Verdict and the Pan
 
 ## Results
 
-A Probe result is `(at, rtt_ms)`, where `at` is its Round's whole Unix second ([`history.md`](history.md), "Rounds") and `rtt_ms` is absent when the Probe got no reply before its timeout. The timeout is `min(interval, max_timeout_ms)` from `defaults.json`.
+A Probe result is `(at, rtt_ms, failed)`, where `at` is its Round's whole Unix second ([`history.md`](history.md), "Rounds") and `rtt_ms` is absent when the Probe got no reply before its timeout. `failed`, true only for an HTTPS Probe whose TLS handshake or certificate check failed ([`probe-group.md`](probe-group.md)), is absent or false otherwise; a failed result has no `rtt_ms`. The timeout is `min(interval, max_timeout_ms)` from `defaults.json`.
 
 `rtt_ms` is a whole number of milliseconds: the measured round trip `d`, in milliseconds, recorded as `⌊d + 0.5⌋`. A reply faster than 0.5 ms records 0 and displays as "< 1 ms". Finer resolution tells a user nothing, and whole numbers keep every platform's stored values, ranks and Minutes identical. Stats and aggregates computed from them, such as `jitter_ms` or avg, can still have fractions; displays show whole milliseconds. `vectors/rtt/whole-ms.json` covers the rounding.
 
@@ -26,7 +26,8 @@ Let *window* be the results with `at > now − window_s`, where `window_s` is `d
 
 | Stat | Definition |
 |---|---|
-| `loss` | `1 − replies / window` |
+| `loss` | `1 − (replies + failures) / window`: the share that timed out |
+| `failed` | `failures / window`, where *failures* are the window's failed results. A share of its own, not a loss |
 | `rtt_ms` | Median of replies: sorted ascending, the element at index `⌊(n − 1) / 2⌋`. Absent when there are no replies |
 | `baseline_ms` | 10th percentile of every RTT in Raw (`at > now − raw_s`), not only the window: sorted ascending, the element at index `⌊(n − 1) × 10 / 100⌋`. Absent when there are none |
 | `jitter_ms` | Mean absolute difference between consecutive replies. Absent with fewer than two |

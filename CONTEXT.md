@@ -33,7 +33,7 @@ _Avoid_: interface (overloaded), NIC
 ### Measuring the network
 
 **Target**:
-A host that blinkengraphs measures reachability to, such as the Gateway, 1.1.1.1, 2606:4700:4700::1111 or example.com. Each IP address Target has one IP version. A Target given as a name is resolved, and resolved again at most every 30 seconds; it takes the IP version of the address it resolves to, and its Probes are skipped while it doesn't resolve. Which address a platform picks when a name has both versions is the platform's choice.
+A host that blinkengraphs measures reachability to, such as the Gateway, 1.1.1.1, 2606:4700:4700::1111 or example.com. Each IP address Target has one IP version. A Target given as a name is resolved, and resolved again every 60 seconds and whenever the followed Link changes; it takes the IP version of the address it resolves to, and its Probes are skipped while it doesn't resolve. Which address a platform picks when a name has both versions is the platform's choice.
 _Avoid_: host, endpoint, server
 
 **Gateway**:
@@ -61,11 +61,11 @@ An Access Point the user chose to skip. Where the OS allows choosing, blinkengra
 _Avoid_: blocklist, banned AP
 
 **Probe**:
-One kind of reachability measurement against one Target, over one protocol: ICMP echo, TCP handshake to a port, UDP datagram to a port (a reply or port-unreachable counts as alive), or DNS query. A Probe yields a round-trip time, a loss, or `denied` when the OS refuses to send it (iOS and macOS Local Network Privacy). Denied is not a loss.
+One kind of reachability measurement against one Target, over one protocol: ICMP echo, TCP handshake to a port, UDP datagram to a port (a reply or port-unreachable counts as alive), DNS query, or HTTPS request. A Probe is written as a URL naming both: `icmp://1.1.1.1`, `tcp://1.1.1.1:443`, `udp://1.1.1.1:53`, `dns://1.1.1.1`, `https://1.1.1.1`. A Probe yields a round-trip time, a loss, `failed` when an HTTPS Probe's TLS handshake or certificate check fails, or `denied` when the OS refuses to send it (iOS and macOS Local Network Privacy). Neither failed nor denied is a loss.
 _Avoid_: ping (only ICMP is a ping), check, test
 
 **Probe Group**:
-A named table of Targets, each in one row, and what to measure on each: ICMP, a TCP port, a UDP port, DNS, Hop Trace. Latency, DNS and Hop Traces each run on their own interval. Every config starts with one group, "Default".
+A named table of Targets, each in one row, and what to measure on each: ICMP, a TCP port, a UDP port, DNS, HTTPS, Hop Trace. Latency, DNS and Hop Traces each run on their own interval. Every config starts with one group, "Default".
 _Avoid_: schedule, batch
 
 **Round**:

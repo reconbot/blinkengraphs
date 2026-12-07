@@ -4,13 +4,13 @@ The Verdict is an ordered list of Findings, most severe first, and is never empt
 
 ## Input
 
-- **Probe stats** of the Followed Adapter's Link (`CONTEXT.md`): the Link carrying the default route, or the pinned adapter's when the user pinned one. Per Probe, as defined in [`probe-stats.md`](probe-stats.md): `loss` (0–1), `rtt_ms`, `baseline_ms`, `jitter_ms`. Denied Probes, and Probes with an empty window, are absent. Other active Links show their state in the Panel, not in the Verdict.
+- **Probe stats** of the Followed Adapter's Link (`CONTEXT.md`): the Link carrying the default route, or the pinned adapter's when the user pinned one. Per Probe, as defined in [`probe-stats.md`](probe-stats.md): `loss` (0–1), `failed` (0–1, optional, default 0), `rtt_ms`, `baseline_ms`, `jitter_ms`. Denied Probes, and Probes with an empty window, are absent. Other active Links show their state in the Panel, not in the Verdict.
 - **The last Sample**, optional: the Metrics the Local rules read, and `NetUp` and `NetDown` in bytes/s. A vector's Sample holds only these.
 - **`upload_peak_bps`**: the highest upload rate seen recently. It stands in for the link capacity, which is unknown.
 - **`path_up`**, optional, default `true`: whether the OS reports any usable network path. It is `false` in airplane mode, with every radio off, or with the cable out.
 - **`via_vpn`**, optional, default `false`: whether the traffic goes through a VPN tunnel, such as a VPN app or a Tailscale exit node. The tunnel has no Gateway of its own, so when `via_vpn` the Gateway Probes are those of the Link carrying the tunnel: the first active Link that is not a tunnel.
 - **`since_pause_s`**, optional: seconds since the last Pause ended ([`history.md`](history.md), "Pauses"). Absent when there has been none since launch.
-- **`captive_portal`**, optional, default `false`: whether a sign-in page holds back the internet. It is `true` when the OS reports a captive network, or when a plain-HTTP GET of `captive_portal_url` (`defaults.json`) answers with anything but status 204 and an empty body. Plain HTTP because a portal can intercept it but cannot answer HTTPS without a certificate error.
+- **`captive_portal`**, optional, default `false`: whether a sign-in page holds back the internet. It is `true` when the OS reports a captive network, or when a plain-HTTP GET of `captive_portal_url` (`defaults.json`) answers with anything but status 204 and an empty body. Plain HTTP because a portal can intercept it but cannot answer HTTPS without a certificate error. For the same reason, when there are HTTPS Internet Probes and each has `failed` ≥ 50%, the rules run as if `captive_portal` were `true`.
 
 ## Resuming
 
@@ -37,7 +37,7 @@ When `path_up` is `false`, the only network Finding is Crit `Offline` "No networ
 | 1 | Gateway loss ≥ 50% and every Internet Probe loss ≥ 50% | Crit `Lan` "Gateway unreachable: Wi-Fi or LAN problem". Stop evaluating network rules. |
 | 2 | Gateway loss ≥ 5% | Warn `Lan` "Local network unstable: gateway losing {loss}" |
 | 3 | Best Internet loss ≥ 50% | Crit `Isp` "Gateway OK, internet unreachable: ISP or WAN problem". With no Gateway Probe: "Internet unreachable, gateway not measured: ISP or WAN problem" |
-| 4 | Every ICMP Internet Probe loss ≥ 50% and some TCP Internet Probe loss < 5% | Warn `IcmpFiltering` "ICMP blocked; TCP gets through: something filters ping" |
+| 4 | Every ICMP Internet Probe loss ≥ 50% and some TCP or HTTPS Internet Probe loss < 5% | Warn `IcmpFiltering` "ICMP blocked; TCP gets through: something filters ping" |
 | 5 | The worst Internet Probe has loss ≥ 5%, and every Internet Probe has loss ≥ 5% | `Isp` "Gateway OK, {target} losing {loss}: ISP problem", without "Gateway OK, " when there is no Gateway Probe. Crit when loss ≥ 20%, otherwise Warn. |
 | 6 | The worst Internet Probe has loss ≥ 5%, and another one has loss < 5% | Warn `Remote` "{bad} losing {loss}, {good} fine: problem is on their side" |
 | 7 | Otherwise: some Internet RTT > 3 × its baseline and more than 30 ms above it, while upload > 1 MB/s and ≥ 80% of `upload_peak_bps` | Warn `SelfSaturation` "Upload saturated ({upload}/s): {rtt} ms vs {baseline} ms normal" |
