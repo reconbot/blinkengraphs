@@ -1,0 +1,57 @@
+{
+  "description": "Each run folds on its own; a hop that answered between them stays",
+  "expected": [
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "ttl": 3
+    },
+    {
+      "ttl": 4
+    },
+    {
+      "ttl": 5
+    },
+    {
+      "from": 6,
+      "to": 8
+    }
+  ],
+  "hops": [
+    {
+      "addr": null,
+      "ttl": 1
+    },
+    {
+      "addr": null,
+      "ttl": 2
+    },
+    {
+      "addr": "10.0.0.1",
+      "ttl": 3
+    },
+    {
+      "addr": null,
+      "ttl": 4
+    },
+    {
+      "addr": "10.0.0.2",
+      "ttl": 5
+    },
+    {
+      "addr": null,
+      "ttl": 6
+    },
+    {
+      "addr": null,
+      "ttl": 7
+    },
+    {
+      "addr": null,
+      "ttl": 8
+    }
+  ],
+  "name": "runs"
+}

@@ -1,0 +1,29 @@
+{
+  "description": "A single silent hop keeps its own row",
+  "expected": [
+    {
+      "ttl": 1
+    },
+    {
+      "ttl": 2
+    },
+    {
+      "ttl": 3
+    }
+  ],
+  "hops": [
+    {
+      "addr": "192.168.1.1",
+      "ttl": 1
+    },
+    {
+      "addr": null,
+      "ttl": 2
+    },
+    {
+      "addr": "1.1.1.1",
+      "ttl": 3
+    }
+  ],
+  "name": "single"
+}

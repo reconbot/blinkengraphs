@@ -54,6 +54,7 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`vectors/verdict/`](vectors/verdict/) | Test vectors: inputs and the Findings each platform must produce |
 | [`vectors/probe-stats/`](vectors/probe-stats/) | Raw results → Probe stats |
 | [`vectors/hop-trace/`](vectors/hop-trace/) | Hop results → hop table |
+| [`vectors/hop-display/`](vectors/hop-display/) | Hop table → rows shown, silent runs folded |
 | [`vectors/defaults/`](vectors/defaults/) | Defaults and overrides → merged defaults |
 | [`vectors/sketch/`](vectors/sketch/) | Histogram index, encoding and merged aggregates |
 | [`vectors/meters/`](vectors/meters/) | Meter normalization vectors (network cube root, latency scale) |

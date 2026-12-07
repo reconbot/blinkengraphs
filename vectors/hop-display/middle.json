@@ -1,0 +1,41 @@
+{
+  "description": "Two silent hops between answering routers fold into one row",
+  "expected": [
+    {
+      "ttl": 1
+    },
+    {
+      "from": 2,
+      "to": 3
+    },
+    {
+      "ttl": 4
+    },
+    {
+      "ttl": 5
+    }
+  ],
+  "hops": [
+    {
+      "addr": "192.168.1.1",
+      "ttl": 1
+    },
+    {
+      "addr": null,
+      "ttl": 2
+    },
+    {
+      "addr": null,
+      "ttl": 3
+    },
+    {
+      "addr": "10.0.0.1",
+      "ttl": 4
+    },
+    {
+      "addr": "1.1.1.1",
+      "ttl": 5
+    }
+  ],
+  "name": "middle"
+}
