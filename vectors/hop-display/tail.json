@@ -1,0 +1,135 @@
+{
+  "description": "A Target never reached leaves silent hops up to max_ttl, folded into one row",
+  "expected": [
+    {
+      "ttl": 1
+    },
+    {
+      "from": 2,
+      "to": 30
+    }
+  ],
+  "hops": [
+    {
+      "addr": "100.68.70.116",
+      "ttl": 1
+    },
+    {
+      "addr": null,
+      "ttl": 2
+    },
+    {
+      "addr": null,
+      "ttl": 3
+    },
+    {
+      "addr": null,
+      "ttl": 4
+    },
+    {
+      "addr": null,
+      "ttl": 5
+    },
+    {
+      "addr": null,
+      "ttl": 6
+    },
+    {
+      "addr": null,
+      "ttl": 7
+    },
+    {
+      "addr": null,
+      "ttl": 8
+    },
+    {
+      "addr": null,
+      "ttl": 9
+    },
+    {
+      "addr": null,
+      "ttl": 10
+    },
+    {
+      "addr": null,
+      "ttl": 11
+    },
+    {
+      "addr": null,
+      "ttl": 12
+    },
+    {
+      "addr": null,
+      "ttl": 13
+    },
+    {
+      "addr": null,
+      "ttl": 14
+    },
+    {
+      "addr": null,
+      "ttl": 15
+    },
+    {
+      "addr": null,
+      "ttl": 16
+    },
+    {
+      "addr": null,
+      "ttl": 17
+    },
+    {
+      "addr": null,
+      "ttl": 18
+    },
+    {
+      "addr": null,
+      "ttl": 19
+    },
+    {
+      "addr": null,
+      "ttl": 20
+    },
+    {
+      "addr": null,
+      "ttl": 21
+    },
+    {
+      "addr": null,
+      "ttl": 22
+    },
+    {
+      "addr": null,
+      "ttl": 23
+    },
+    {
+      "addr": null,
+      "ttl": 24
+    },
+    {
+      "addr": null,
+      "ttl": 25
+    },
+    {
+      "addr": null,
+      "ttl": 26
+    },
+    {
+      "addr": null,
+      "ttl": 27
+    },
+    {
+      "addr": null,
+      "ttl": 28
+    },
+    {
+      "addr": null,
+      "ttl": 29
+    },
+    {
+      "addr": null,
+      "ttl": 30
+    }
+  ],
+  "name": "tail"
+}

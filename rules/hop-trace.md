@@ -30,6 +30,12 @@ Per TTL, over that hop's kept results:
 | `last_ms` | The newest result's RTT, absent if it timed out |
 | `best_ms`, `avg_ms`, `worst_ms` | Minimum, mean and maximum of the replies |
 
+## Silent hops
+
+A hop with no `addr` is *silent*: no router has answered at that TTL. Firewalls, VPNs and routers that drop TTL-expired packets leave runs of them, often up to `max_ttl` when the Target is never reached.
+
+The hop table shows each run of two or more consecutive silent hops as one row naming its TTLs, such as `hops 4–7 · no reply`. A single silent hop keeps its own row. A hop that has answered even once has an `addr` and is never folded in. This is display only: the table above, and its vectors, keep one row per TTL. `vectors/hop-display/*.json` gives each vector's `hops` (`ttl`, `addr`) and the rows to show, where a folded run is `{"from", "to"}`.
+
 ## Names
 
 When `hop_trace.reverse_dns` is true (`defaults.json`), each Hop's address is looked up by reverse DNS (a PTR query) through the system resolver, as mtr does.
