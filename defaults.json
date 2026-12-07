@@ -1,7 +1,7 @@
 {
-  "description": "Shared defaults for every platform. Each platform deep-merges its own defaults.override.json over this file (rules/defaults.md). Probe intervals are in ms; a Probe's timeout is min(interval, max_timeout_ms).",
   "appearance": "system",
   "captive_portal_url": "http://cp.cloudflare.com/generate_204",
+  "description": "Shared defaults for every platform. Each platform deep-merges its own defaults.override.json over this file (rules/defaults.md). Probe intervals are in ms; a Probe's timeout is min(interval, max_timeout_ms).",
   "dns_query_name": "cloudflare.com",
   "graph_aggregate": "p95",
   "history": {
@@ -40,47 +40,39 @@
     "targets": [
       {
         "dns": false,
+        "https": false,
         "icmp": true,
+        "label": null,
         "target": "gateway",
         "tcp": null,
         "trace": false,
         "udp": null
       },
       {
-        "dns": true,
+        "dns": false,
+        "https": true,
         "icmp": true,
+        "label": "Cloudflare IPv4",
         "target": "1.1.1.1",
-        "tcp": 443,
+        "tcp": null,
         "trace": true,
         "udp": null
       },
       {
         "dns": false,
+        "https": true,
         "icmp": true,
-        "target": "9.9.9.9",
-        "tcp": 443,
-        "trace": false,
-        "udp": null
-      },
-      {
-        "dns": true,
-        "icmp": true,
+        "label": "Cloudflare IPv6",
         "target": "2606:4700:4700::1111",
-        "tcp": 443,
+        "tcp": null,
         "trace": true,
         "udp": null
       },
       {
-        "dns": false,
-        "icmp": true,
-        "target": "2620:fe::fe",
-        "tcp": 443,
-        "trace": false,
-        "udp": null
-      },
-      {
         "dns": true,
+        "https": false,
         "icmp": false,
+        "label": null,
         "target": "system-dns",
         "tcp": null,
         "trace": false,
