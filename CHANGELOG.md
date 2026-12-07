@@ -1,5 +1,18 @@
 # Changelog
 
+## [9.0.0](https://github.com/reconbot/blinkengraphs/compare/v8.0.0...v9.0.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* Probe Group rows gain `https` and `label`, so every vectors/probe-group/normalize.json case's `expected` changes.
+
+### Features
+
+* a Windows 95 Theme ([#66](https://github.com/reconbot/blinkengraphs/issues/66)) ([e2e3dbe](https://github.com/reconbot/blinkengraphs/commit/e2e3dbea76b71e6744bedecc93ce0008a1a70b93))
+* fold runs of silent hops into one row ([#68](https://github.com/reconbot/blinkengraphs/issues/68)) ([7a3689a](https://github.com/reconbot/blinkengraphs/commit/7a3689afcf5c543c17cd76642945bd47e4cdb858))
+* HTTPS Probe, labels, and a smaller default Probe Group ([#69](https://github.com/reconbot/blinkengraphs/issues/69)) ([e2a6054](https://github.com/reconbot/blinkengraphs/commit/e2a6054d089b8f9cdd1cad4dabc9ad5c1b159ef0))
+
 ## [8.0.0](https://github.com/reconbot/blinkengraphs/compare/v7.0.0...v8.0.0) (2026-12-03)
 
 
