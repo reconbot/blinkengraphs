@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.2.0](https://github.com/reconbot/blinkengraphs/compare/v10.1.0...v10.2.0) (2026-12-08)
+
+
+### Features
+
+* a cellular Link has no Gateway ([#74](https://github.com/reconbot/blinkengraphs/issues/74)) ([a2802fa](https://github.com/reconbot/blinkengraphs/commit/a2802fa1d5a090f3fe2e2c00fa0a9eaf3a0ccd07))
+
 ## [10.1.0](https://github.com/reconbot/blinkengraphs/compare/v10.0.0...v10.1.0) (2026-12-08)
 
 
