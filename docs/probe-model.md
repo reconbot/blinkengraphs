@@ -123,6 +123,22 @@ In the vocabulary:
 - Metric stays, as a series a local Probe yields.
 - Sample is retired.
 
+## Sections
+
+The five Sections stay, and each Probe belongs to one by kind:
+
+| Section | Probes |
+|---|---|
+| CPU | `cpu://` |
+| Memory | `memory://` |
+| Disk | `disk://` |
+| Network | `net://` |
+| Latency | `icmp`, `tcp`, `dns`, `http`, `https`, `trace` |
+
+`public://` has no Section yet.
+
+A Round is one firing of one Probe, since each Probe has its own interval.
+
 ## Display options
 
 Every Probe has:
