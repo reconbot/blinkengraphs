@@ -31,7 +31,7 @@ Screenshots are rendered by each app's CI from demo data.
 - **Meters:** small always-visible graphs, as tray icons or a strip in the taskbar.
   ![Taskbar Strip](https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/strip-upload-saturation.png)
 - **Verdict:** names the fault: your LAN or Wi-Fi, your ISP, IPv4 or IPv6 broken, DNS, ping filtering, a remote host, a VPN, a captive portal, your own upload filling the link, or local CPU, memory or disk load.
-- **Probes:** ICMP, TCP and DNS latency to the gateway, Cloudflare and Quad9 over IPv4 and IPv6, graphed like gping, plus an mtr-style hop trace.
+- **Probes:** anything written as a URL: ICMP, TCP, DNS, HTTP(S), an mtr-style hop trace, the Public Address, and the machine's CPU, memory, disk and network. Latency is graphed like gping.
 - **Public Address:** your IPv4 and IPv6 as the internet sees them, from two independent lookups.
 - **Footprint:** a feature in its own right. The Windows version uses under 1% of one core, about 16 MB of RAM and a 6.5 MB exe.
 
@@ -45,13 +45,15 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`rules/verdict.md`](rules/verdict.md) | The Verdict rules |
 | [`rules/probe-stats.md`](rules/probe-stats.md) | Loss, RTT, baseline and jitter from raw Probe results |
 | [`rules/hop-trace.md`](rules/hop-trace.md) | Hop Trace sweeping and the hop table |
-| [`rules/probe-group.md`](rules/probe-group.md) | One row per Target, `system-dns` measuring DNS only, and what its lookup asks |
+| [`rules/probe.md`](rules/probe.md) | A Probe as a URL: schemes, hosts, parameters, options, results and normalizing |
+| [`rules/probe-group.md`](rules/probe-group.md) | Probe Groups, and Diagnostics: the fixed members the Verdict reads |
 | [`rules/defaults.md`](rules/defaults.md) | How a platform's overrides merge over `defaults.json` |
-| [`rules/history.md`](rules/history.md) | Probe timing, RAM retention, minute Rollups, graph ranges and buckets |
+| [`rules/history.md`](rules/history.md) | Rounds, Raw, Archives, graph ranges and buckets |
 | [`rules/graph-aggregate.md`](rules/graph-aggregate.md) | What a Row holds, and p50/p95/p99/avg/max per graph bucket |
 | [`rules/public-address.md`](rules/public-address.md) | The Public Address per IP version, from a DNS and an HTTPS lookup |
-| [`defaults.json`](defaults.json) | Shared defaults: Probe Group, intervals, timeouts and history lengths. Platforms override it per [`rules/defaults.md`](rules/defaults.md) |
+| [`defaults.json`](defaults.json) | Shared defaults: Diagnostics, Probe Groups, intervals, timeouts and history lengths. Platforms override it per [`rules/defaults.md`](rules/defaults.md) |
 | [`vectors/verdict/`](vectors/verdict/) | Test vectors: inputs and the Findings each platform must produce |
+| [`vectors/probe-url/`](vectors/probe-url/) | Probe URLs → normalized URLs |
 | [`vectors/probe-stats/`](vectors/probe-stats/) | Raw results → Probe stats |
 | [`vectors/hop-trace/`](vectors/hop-trace/) | Hop results → hop table |
 | [`vectors/hop-display/`](vectors/hop-display/) | Hop table → rows shown, silent runs folded |

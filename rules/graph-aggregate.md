@@ -1,6 +1,6 @@
 # Graph aggregate
 
-What each point of a history graph shows when it covers several samples: p50, p95, p99, avg or max, chosen once for all graphs. The user picks it in Settings, starting at `defaults.json` `graph_aggregate` (`p95`: it shows the slow tail a median hides). A graph's legend names the aggregate it shows. `vectors/sketch/*.json` is the authority, and f64 results must match their `bits` exactly.
+What each point of a history graph shows when it covers several values: p50, p95, p99, avg or max, chosen once for all graphs. The user picks it in Settings, starting at `defaults.json` `graph_aggregate` (`p95`: it shows the slow tail a median hides). A graph's legend names the aggregate it shows. `vectors/sketch/*.json` is the authority, and f64 results must match their `bits` exactly.
 
 ## A Row
 
@@ -9,7 +9,7 @@ A Row ([`history.md`](history.md), "Archives") summarises one key over one step:
 | Field | Definition |
 |---|---|
 | `n` | Values recorded |
-| `lost` | Probes lost (Probes only) |
+| `lost` | Rounds failed (network Probes only) |
 | `sum` | f64 sum of the values in arrival order |
 | `min`, `max` | Exact |
 | `sk` | Log-linear histogram, below |
@@ -40,4 +40,4 @@ A bucket is the merge of Rows from one Archive, or the raw values from Raw ([`hi
   3. Otherwise walk the buckets upward. At the first bucket whose cumulative count exceeds `r`, the value is its representative, clamped to `[min, max]`.
 - **Raw values:** `n`, `lost`, `min`, `max` and `sum` (in ascending `at` order, then arrival order) as above; pX uses the same rank on the sorted values, with no histogram.
 
-The Verdict and the per-Probe readouts do not use this. They follow `probe-stats.md` and each Probe's own window; readouts have their own choice of aggregate (`probe-stats.md`, "Readouts").
+The Verdict and each Probe card's latency do not use this. They follow `probe-stats.md` and each Probe's own window; the card has its own choice of aggregate (`probe-stats.md`, "Shown latency").

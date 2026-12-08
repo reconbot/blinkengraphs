@@ -7,113 +7,101 @@
     }
   ],
   "input": {
-    "probes": [
+    "diagnostics": [
       {
-        "probe": {
-          "protocol": "dns",
-          "target": "1.1.1.1"
-        },
-        "stat": {
-          "baseline_ms": 13.12,
-          "jitter_ms": 1.2,
-          "loss": 0.0,
-          "rtt_ms": 14.71
-        }
-      },
-      {
-        "probe": {
-          "protocol": "dns",
-          "target": "system-dns"
-        },
-        "stat": {
-          "baseline_ms": 18.32,
-          "jitter_ms": 1.2,
-          "loss": 0.0,
-          "rtt_ms": 19.91
-        }
-      },
-      {
-        "probe": {
-          "protocol": "icmp",
-          "target": "1.1.1.1"
-        },
-        "stat": {
-          "baseline_ms": 12.32,
-          "jitter_ms": 1.2,
-          "loss": 0.0,
-          "rtt_ms": 13.91
-        }
-      },
-      {
-        "probe": {
-          "protocol": "icmp",
-          "target": "8.8.8.8"
-        },
-        "stat": {
-          "baseline_ms": 14.82,
-          "jitter_ms": 1.2,
-          "loss": 0.0,
-          "rtt_ms": 16.41
-        }
-      },
-      {
-        "probe": {
-          "protocol": "icmp",
-          "target": "gateway"
-        },
+        "role": "gateway",
         "stat": {
           "baseline_ms": 1.72,
           "jitter_ms": 1.11,
           "loss": 0.0,
           "rtt_ms": 2.43
-        }
+        },
+        "url": "icmp://gateway"
       },
       {
-        "probe": {
-          "protocol": "tcp:443",
-          "target": "1.1.1.1"
+        "role": "icmp-ip4",
+        "stat": {
+          "baseline_ms": 12.32,
+          "jitter_ms": 1.2,
+          "loss": 0.0,
+          "rtt_ms": 13.91
         },
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "role": "https-ip4",
         "stat": {
           "baseline_ms": 13.52,
           "jitter_ms": 1.2,
           "loss": 0.0,
           "rtt_ms": 15.11
-        }
+        },
+        "url": "https://1.1.1.1/"
       },
       {
-        "probe": {
-          "protocol": "tcp:443",
-          "target": "8.8.8.8"
-        },
+        "role": "system-dns",
         "stat": {
-          "baseline_ms": 15.42,
+          "baseline_ms": 18.32,
           "jitter_ms": 1.2,
           "loss": 0.0,
-          "rtt_ms": 17.01
-        }
+          "rtt_ms": 19.91
+        },
+        "url": "dns://system"
+      },
+      {
+        "role": "direct-dns",
+        "stat": {
+          "baseline_ms": 13.12,
+          "jitter_ms": 1.2,
+          "loss": 0.0,
+          "rtt_ms": 14.71
+        },
+        "url": "dns://1.1.1.1"
+      },
+      {
+        "last": {
+          "busy": 9.94
+        },
+        "role": "cpu",
+        "url": "cpu://"
+      },
+      {
+        "last": {
+          "page_ins": 81920.0,
+          "pressure": "normal"
+        },
+        "role": "memory",
+        "url": "memory://"
+      },
+      {
+        "last": {
+          "disks": [
+            {
+              "busy": 4.0,
+              "response_ms": 0.8
+            },
+            {
+              "busy": 93.4,
+              "response_ms": 61.7
+            },
+            {
+              "busy": 100.0,
+              "response_ms": 12.0
+            }
+          ]
+        },
+        "role": "disk",
+        "url": "disk://all"
+      },
+      {
+        "last": {
+          "down": 77367.91,
+          "up": 10923.47
+        },
+        "role": "net",
+        "url": "net://auto"
       }
     ],
-    "sample": {
-      "CpuBusy": 9.94,
-      "Disks": [
-        {
-          "DiskBusy": 4.0,
-          "DiskResponse": 0.8
-        },
-        {
-          "DiskBusy": 93.4,
-          "DiskResponse": 61.7
-        },
-        {
-          "DiskBusy": 100.0,
-          "DiskResponse": 12.0
-        }
-      ],
-      "MemPageIns": 81920.0,
-      "MemPressure": "normal",
-      "NetDown": 77367.91,
-      "NetUp": 10923.47
-    },
     "upload_peak_bps": 12448.0
   },
   "name": "disk-saturated"

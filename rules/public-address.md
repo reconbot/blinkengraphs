@@ -1,6 +1,6 @@
 # Public Address
 
-Every platform shows the Public Address for IPv4 and IPv6, found two independent ways. The hosts and refresh interval are `defaults.json` `public_address`. `vectors/public-address/*.json` is the authority for reading the answers: for each vector's `input`, an implementation produces the `expected` reading.
+The Public Address is a Probe per IP version, `public://ip4` and `public://ip6` ([`probe.md`](probe.md)), found two independent ways inside each Round. The lookup hosts are `defaults.json` `public_address`; the interval is the Probe's (300 s in Diagnostics). A Round succeeds when the reading below is anything but `none`, and fails otherwise. `vectors/public-address/*.json` is the authority for reading the answers: for each vector's `input`, an implementation produces the `expected` reading.
 
 ## Two lookups
 
@@ -42,7 +42,7 @@ States are checked in this order. Addresses in the output are written in their c
 
 None of these feed the Verdict: a DNS/HTTPS mismatch has a harmless carrier cause, so it is shown, not judged.
 
-Refresh on start, when the Link changes, and every `refresh_s`.
+A Round also runs on start and when the Link changes.
 
 ## Evidence
 

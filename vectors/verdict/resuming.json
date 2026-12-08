@@ -7,7 +7,7 @@
     }
   ],
   "input": {
-    "probes": [],
+    "diagnostics": [],
     "since_pause_s": 4,
     "upload_peak_bps": 0.0
   },

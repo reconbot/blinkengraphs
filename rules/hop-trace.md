@@ -1,15 +1,15 @@
 # Hop Trace
 
-A Hop Trace sends one Probe per TTL towards its Target every trace interval, in the style of mtr. `vectors/hop-trace/*.json` is the authority: feeding each vector's `ticks` in order must produce the `expected` hop table, to within 0.01.
+A Hop Trace is a `trace://` Probe ([`probe.md`](probe.md)): each Round sends one packet per TTL towards its host, in the style of mtr. The Round succeeds when the host answered, with `rtt_ms` the host's RTT, and fails when it didn't; that result feeds the Probe's stats ([`probe-stats.md`](probe-stats.md)) like any other. The hop table below is its details. `vectors/hop-trace/*.json` is the authority: feeding each vector's `ticks` in order must produce the `expected` hop table, to within 0.01.
 
 ## Sweeping
 
-- A sweep sends TTL 1 up to `max_ttl` (30) in parallel and waits up to the Probe timeout.
-- A reply from the Target itself marks that TTL `reached`. The path length is the lowest reached TTL.
+- A sweep, one per Round, sends TTL 1 up to `max_ttl` (30) in parallel and waits up to the Probe's `timeout_ms`.
+- A reply from the host itself marks that TTL `reached`. The path length is the lowest reached TTL.
 - Once the path length is known, later sweeps stop at it. Every `full_sweep_every_s` (30) one sweep goes back to `max_ttl` in case the path grew.
-- ICMP needs no privilege on any platform. TCP uses a TTL-limited connect and reads the ICMP error the OS reports. UDP needs raw sockets and is an Elevated Extra.
+- `proto=icmp`, the default, needs no privilege on any platform. `proto=tcp:<port>` uses a TTL-limited connect and reads the ICMP error the OS reports.
 
-A Hop Trace runs only over an IP version the path carries natively. Through translation (464XLAT, NAT64) the routers before the translator can't answer: on an IPv6-only path the IPv4 trace shows nothing but its Target, so it is not run, and the IPv6 trace shows that path instead.
+A Hop Trace runs only over an IP version the path carries natively. Through translation (464XLAT, NAT64) the routers before the translator can't answer: on an IPv6-only path the IPv4 trace shows nothing but its host, so it is not sent, and the IPv6 trace shows that path instead.
 
 ## Recording
 

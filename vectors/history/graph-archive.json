@@ -343,6 +343,6 @@
       ]
     }
   ],
-  "description": "Graph points drawn from an Archive (history.md, Graph ranges and Drawing). Each Row is built from its values; the unfinished bucket is built from the Rows and Raw that exist, and is provisional. max_timeout_ms is 1000, so g = 2.",
-  "max_timeout_ms": 1000
+  "description": "Graph points drawn from an Archive (history.md, Graph ranges and Drawing). Each Row is built from its values; the unfinished bucket is built from the Rows and Raw that exist, and is provisional. the Probe's timeout_ms is 1000, so g = 2.",
+  "timeout_ms": 1000
 }

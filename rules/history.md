@@ -2,21 +2,21 @@
 
 How results are timed, kept, summarised and drawn, so the same measurements give the same graphs and numbers on every platform. History is Raw plus three Archives ([ADR 0001](../docs/adr/0001-rrd-style-history.md)). `vectors/history/*.json` is the authority. Probe stats over a window are in [`probe-stats.md`](probe-stats.md), and what a Row holds is in [`graph-aggregate.md`](graph-aggregate.md).
 
-A *key* is one Metric or one Probe on one Link. Times are Unix seconds. `g = ⌈max_timeout_ms / 1000⌉ + 1` seconds is how long after its `at` a result can still arrive.
+A *key* is one series of one Probe on one Link, named `<url>#<series>`: `cpu://#busy`, `icmp://1.1.1.1#latency`. A network Probe has the one key `<url>#latency`, whose Rows count its losses too, so its `loss` series is drawn from the same key ([`graph-aggregate.md`](graph-aggregate.md)). `disk://all` has a key per disk and Metric, `disk://all#<id>/busy`. Times are Unix seconds. `g = ⌈timeout_ms / 1000⌉ + 1` seconds, with the Probe's `timeout_ms`, is how long after its `at` a result can still arrive.
 
 ## Rounds
 
-A Probe Group runs in Rounds at a fixed rate: Round *k* starts at `start + k × interval`, however long earlier Rounds took. A Round that comes due while the previous one is still running starts when that one ends. Rounds it missed are skipped, not queued.
+Each Probe runs in Rounds at its own fixed rate: Round *k* starts at `start + k × interval`, however long earlier Rounds took. A Round that comes due while the previous one is still running starts when that one ends. Rounds it missed are skipped, not queued.
 
-Every result of a Round carries the Round's `at`: whole Unix seconds, rounded down, when the Round started. A Sample's `at` is whole Unix seconds when it was taken.
+A Round's result carries its `at`: whole Unix seconds, rounded down, when the Round started.
 
 ## Pauses
 
 A Pause is a stretch `[begin, end)` when blinkengraphs was not measuring, for any reason: the app suspended, the machine asleep, the process killed, or resting while idle.
 
-- **Begin:** when the platform stops measuring. After a kill, it is one second after the newest record of any kind in Raw (a result, a Sample, a mark or a Link change), found on the next launch. A launch with nothing in Raw begins with a Pause from the launch, so the Verdict says measurements are resuming rather than all clear before any Probe has stats.
+- **Begin:** when the platform stops measuring. After a kill, it is one second after the newest record of any kind in Raw (a result, a mark or a Link change), found on the next launch. A launch with nothing in Raw begins with a Pause from the launch, so the Verdict says measurements are resuming rather than all clear before any Probe has stats.
 - **End:** when measuring resumes, plus the platform's settle time. The settle time covers the network becoming usable again; each platform sets it from its own device tests and records it in an ADR.
-- **Cut Rounds:** a Round records nothing if any part of it, from its start to the end of its last Probe, falls in a Pause. Only a Round that ran its full timeout while measuring records a loss.
+- **Cut Rounds:** a Round records nothing if any part of it, from its start to its result, falls in a Pause. Only a Round that ran its full timeout while measuring records a loss.
 
 Each platform offers a Setting for resting while idle on desktops (display off, locked, screen saver); its default is the platform's, in an ADR.
 
@@ -26,7 +26,7 @@ A Link that appears, or whose Gateway or IP versions change, waits the settle ti
 
 ## Raw
 
-Raw holds every result and Sample, Pause and Link change, each with its Link. It keeps those with `at > now − raw_s`, where `raw_s` is `defaults.json` `history.raw_minutes × 60`. Raw reaches disk at most 10 seconds after each result, and when a Pause begins; on the next launch, anything newer than the last write is part of the Pause.
+Raw holds every result, Pause and Link change, each with its Link. It keeps those with `at > now − raw_s`, where `raw_s` is `defaults.json` `history.raw_minutes × 60`. Raw reaches disk at most 10 seconds after each result, and when a Pause begins; on the next launch, anything newer than the last write is part of the Pause.
 
 A write with nothing else in it, such as while Offline, records a *mark*: measuring went on. Without one, a kill after a long Offline stretch would turn that stretch into a Pause.
 

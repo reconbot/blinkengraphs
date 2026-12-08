@@ -216,7 +216,7 @@
     }
   ],
   "description": "A1 Rows built from Raw, and Paused seconds per step, written once now ≥ m + 300 + g (history.md, Archives). Each check lists everything written by its now.",
-  "max_timeout_ms": 1000,
+  "timeout_ms": 1000,
   "pauses": [
     {
       "begin": 1800000400.5,

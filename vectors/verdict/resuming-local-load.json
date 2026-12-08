@@ -17,20 +17,43 @@
     }
   ],
   "input": {
-    "probes": [],
-    "sample": {
-      "CpuBusy": 96.22,
-      "Disks": [
-        {
-          "DiskBusy": 68.89,
-          "DiskResponse": 41.34
-        }
-      ],
-      "MemPageIns": 5734400.0,
-      "MemPressure": "warn",
-      "NetDown": 819.12,
-      "NetUp": 1014.01
-    },
+    "diagnostics": [
+      {
+        "last": {
+          "busy": 96.22
+        },
+        "role": "cpu",
+        "url": "cpu://"
+      },
+      {
+        "last": {
+          "page_ins": 5734400.0,
+          "pressure": "warn"
+        },
+        "role": "memory",
+        "url": "memory://"
+      },
+      {
+        "last": {
+          "disks": [
+            {
+              "busy": 68.89,
+              "response_ms": 41.34
+            }
+          ]
+        },
+        "role": "disk",
+        "url": "disk://all"
+      },
+      {
+        "last": {
+          "down": 819.12,
+          "up": 1014.01
+        },
+        "role": "net",
+        "url": "net://auto"
+      }
+    ],
     "since_pause_s": 4,
     "upload_peak_bps": 1495.0
   },

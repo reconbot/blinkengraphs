@@ -1,4 +1,5 @@
 {
+  "description": "Two Internet members lose 23.1% and 23.4%. Both show 23%, so the first in role order is named, not the one a fraction worse",
   "expected": [
     {
       "domain": "Isp",
@@ -7,42 +8,36 @@
     }
   ],
   "input": {
-    "probes": [
+    "diagnostics": [
       {
-        "probe": {
-          "protocol": "icmp",
-          "target": "gateway"
-        },
+        "role": "gateway",
         "stat": {
           "baseline_ms": 2.0,
           "jitter_ms": null,
           "loss": 0.0,
           "rtt_ms": 2.0
-        }
+        },
+        "url": "icmp://gateway"
       },
       {
-        "probe": {
-          "protocol": "icmp",
-          "target": "1.1.1.1"
-        },
+        "role": "icmp-ip4",
         "stat": {
           "baseline_ms": 12.0,
           "jitter_ms": null,
           "loss": 0.231,
           "rtt_ms": 90.0
-        }
+        },
+        "url": "icmp://1.1.1.1"
       },
       {
-        "probe": {
-          "protocol": "icmp",
-          "target": "9.9.9.9"
-        },
+        "role": "https-ip4",
         "stat": {
           "baseline_ms": 14.0,
           "jitter_ms": null,
           "loss": 0.234,
           "rtt_ms": 92.0
-        }
+        },
+        "url": "https://9.9.9.9/"
       }
     ]
   },

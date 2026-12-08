@@ -1,6 +1,6 @@
-# One Probe model (proposal for 10.0.0)
+# One Probe model (10.0.0)
 
-Status: proposed. Once the open questions are settled, this becomes rule prose and vectors, as one breaking release.
+Status: accepted. The rules now carry it: [`rules/probe.md`](../rules/probe.md), [`rules/probe-group.md`](../rules/probe-group.md), [`rules/probe-stats.md`](../rules/probe-stats.md), [`rules/verdict.md`](../rules/verdict.md). Where this record and the rules differ, the rules win. It keeps the reasons.
 
 Today each kind of measurement has its own special cases:
 
@@ -93,9 +93,7 @@ Rule order, thresholds and headlines stay as they are, except where the open que
 
 ## Migration
 
-- Each old row becomes one Probe per ticked column: `icmp://t`, `tcp://t:p`, `dns://t`, `https://t/`, `trace://t`. A UDP column is dropped, and the app says so.
-- `system-dns` becomes `dns://system`.
-- History is cleared on upgrade.
+Nothing is migrated. Upgrading to a platform release on 10.0.0 resets the config to the defaults and clears History.
 
 ## Decided
 
@@ -171,3 +169,24 @@ Every Probe has:
 - `meter`: drawn on the Taskbar Strip or as a Tray Icon.
 
 Both default per scheme, so a new config looks as it does today.
+
+## Settled in grilling, round 3
+
+- **Upgrade:** the config resets as well as History. Old rows are not converted.
+- **Canonical URL:** lowercase scheme and network host, RFC 5952 IPv6 in brackets, default ports dropped, an empty `https` path becomes `/`, default parameters dropped and the rest sorted. `vectors/probe-url/normalize.json` holds the cases.
+- **Family by role:** a Diagnostics member's family is fixed by its role; its host can change.
+- **Absent `via`:** when Diagnostics' `via` names an adapter that isn't there, the Verdict is Offline "{adapter} not connected".
+- **Diagnostics off:** the Verdict line reads "Diagnostics off" and the Menu Icon draws uncolored.
+- **iOS:** no local Probes. iOS records that as a departure in its ADR 0014 and skips the local vectors by name.
+- **Rollout:** this release, then Windows, then the Swift kit, macOS and iOS.
+
+## Decided while writing the rules
+
+These were not put to the owner; each is the smallest rule that kept a vector meaningful.
+
+- **Rule 6 compares hosts.** Fixed roles put ICMP and HTTPS on one host, so "1.1.1.1 losing 40%, 1.1.1.1 fine" became possible. `{good}` must have another host; otherwise rule 6 doesn't fire (`vectors/verdict/remote-same-host.json`).
+- **Headlines name hosts.** `{target}`, `{bad}`, `{good}` and the DNS rule's "{host} answers fine" are the member's URL host, not its label.
+- **Internet roles** are the ICMP and HTTPS members. Hop Trace and Public Address members feed the Panel only, as before.
+- **Verdict vectors** became the `diagnostics` input shape. Extra hosts the old vectors carried (8.8.8.8, 9.9.9.9, 2620:fe::fe) were dropped, except where a vector needs a second host: `remote-loss` points the ICMP member at 8.8.8.8, `isp-loss-tie` points the HTTPS member at 9.9.9.9.
+- **`https-failed-portal`** became `captive-portal-redirect`: the Captive-portal member's 302 alone says portal.
+- **`system_interval_ms`, `primary`, `captive_portal_url` and `public_address.refresh_s`** left `defaults.json`: Probe options replace them. `readout_aggregate` stays, as the latency a Probe card shows.

@@ -8,78 +8,46 @@
   ],
   "input": {
     "captive_portal": true,
-    "probes": [
+    "diagnostics": [
       {
-        "probe": {
-          "protocol": "icmp",
-          "target": "gateway"
-        },
+        "role": "gateway",
         "stat": {
           "baseline_ms": 2.0,
           "jitter_ms": null,
           "loss": 1.0,
           "rtt_ms": null
-        }
+        },
+        "url": "icmp://gateway"
       },
       {
-        "probe": {
-          "protocol": "icmp",
-          "target": "1.1.1.1"
-        },
+        "role": "icmp-ip4",
         "stat": {
           "baseline_ms": 12.0,
           "jitter_ms": null,
           "loss": 1.0,
           "rtt_ms": null
-        }
+        },
+        "url": "icmp://1.1.1.1"
       },
       {
-        "probe": {
-          "protocol": "tcp:443",
-          "target": "1.1.1.1"
-        },
+        "role": "https-ip4",
         "stat": {
           "baseline_ms": 12.0,
           "jitter_ms": null,
           "loss": 1.0,
           "rtt_ms": null
-        }
+        },
+        "url": "https://1.1.1.1/"
       },
       {
-        "probe": {
-          "protocol": "icmp",
-          "target": "9.9.9.9"
-        },
-        "stat": {
-          "baseline_ms": 12.0,
-          "jitter_ms": null,
-          "loss": 1.0,
-          "rtt_ms": null
-        }
-      },
-      {
-        "probe": {
-          "protocol": "tcp:443",
-          "target": "9.9.9.9"
-        },
-        "stat": {
-          "baseline_ms": 12.0,
-          "jitter_ms": null,
-          "loss": 1.0,
-          "rtt_ms": null
-        }
-      },
-      {
-        "probe": {
-          "protocol": "dns",
-          "target": "system-dns"
-        },
+        "role": "system-dns",
         "stat": {
           "baseline_ms": 15.0,
           "jitter_ms": null,
           "loss": 1.0,
           "rtt_ms": null
-        }
+        },
+        "url": "dns://system"
       }
     ],
     "upload_peak_bps": 0.0

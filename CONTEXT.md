@@ -14,26 +14,22 @@ _Avoid_: category, widget, module
 One named series of numbers a local Probe yields, such as CPU busy, page-ins, or download throughput. A Metric means the same on every platform; each platform maps its own counters to it.
 _Avoid_: counter, stat, sensor
 
-**Readout**:
-Something a Section can show: one of a local Probe's Metrics, or a network Probe's latency or loss. The user picks the Readouts each Surface and the Panel show, per Section. A Section with none is hidden there.
-_Avoid_: field, item
-
 **Memory Pressure**:
 How close the machine is to running out of memory, as a level the OS judges: normal, warn or critical. It is not "% of RAM used", and not paging, which is its own Metric.
 _Avoid_: memory usage, RAM %
 
 **Followed Adapter**:
-The network adapter whose traffic the Network Section shows and whose Link the Verdict judges: either the one that currently carries the default route, or one the user pinned.
+The network adapter whose Link the Verdict judges: Diagnostics' `via`, either the adapter that currently carries the default route (`auto`) or one the user named.
 _Avoid_: interface (overloaded), NIC
 
 ### Measuring the network
 
 **Target**:
-The host a network Probe measures: an IP address, a name, the Gateway, or, for DNS only, the system resolver. A name is resolved again every 60 seconds and whenever its Link changes, for every kind of Probe alike. A Probe's IP version is automatic, IPv4 or IPv6: automatic takes the first address the resolver returns, and an IP address fixes its own version. A Probe is skipped while its Target doesn't resolve.
+The host a network Probe measures: an IP address, a name, the Gateway, or, for DNS only, the system resolver. A name is resolved again every 60 seconds and whenever its Link changes, for every kind of Probe alike. A Probe's IP version is its `family`: `auto` takes the first address the resolver returns, and an IP address fixes its own version. A Probe is skipped while its Target doesn't resolve.
 _Avoid_: host, endpoint, server
 
 **Gateway**:
-The first-hop router on the Followed Adapter's default route.
+The first-hop router on a Link's default route. Behind a VPN tunnel, which has none, the Gateway is that of the Link carrying the tunnel.
 _Avoid_: router, default gateway IP
 
 **Link**:
@@ -101,7 +97,7 @@ _Avoid_: blame log, process history
 ### Showing
 
 **Meter**:
-The always-visible small graph of one Section's enabled Metrics.
+The always-visible small graph of the series one Section's Probes put on a Meter (their `meter` option).
 _Avoid_: icon (that's one Surface), sparkline, gauge
 
 **Surface**:
@@ -145,13 +141,13 @@ The results exactly as measured, kept for the last two hours. Short graph ranges
 _Avoid_: RAM, recent buffer, live data
 
 **Archive**:
-History at one fixed step: one Row per step for each Metric and Probe, and how much of each step was Paused, for a fixed span. Each long graph range draws from exactly one Archive.
+History at one fixed step: one Row per step for each series of each Probe, and how much of each step was Paused, for a fixed span. Each long graph range draws from exactly one Archive.
 _Avoid_: rollup, RRA, tier
 
 **Row**:
-The summary of one step of one Metric or Probe in an Archive: its count, losses, sum, min, max and a histogram for percentiles. Written once, when its step ends, and never changed.
+The summary of one step of one series in an Archive: its count, losses, sum, min, max and a histogram for percentiles. Written once, when its step ends, and never changed.
 _Avoid_: rollup, bucket, minute, consolidated data point
 
 **Elevated Extras**:
-Measurements that need privileges the app itself never has: bytes per process on the network, and UDP Hop Traces. Both come from an optional LocalSystem companion service.
+Measurements that need privileges the app itself never has, such as bytes per process on the network. They come from an optional LocalSystem companion service.
 _Avoid_: admin mode, pro features
