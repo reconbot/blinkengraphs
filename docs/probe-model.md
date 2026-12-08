@@ -1,0 +1,108 @@
+# One Probe model (proposal for 10.0.0)
+
+Status: proposed. Once the open questions are settled, this becomes rule prose and vectors, as one breaking release.
+
+Today each kind of measurement has its own special cases:
+
+- Probe Group rows carry protocol columns.
+- The captive-portal check and Public Address sit outside the Probe model.
+- `system-dns` and `gateway` have their own normalizing rules.
+- The Verdict classifies Probes by target name.
+- HTTPS alone has `failed`.
+- The tray and the CLI parse targets differently.
+
+This proposal gives every measurement one shape.
+
+## Probe
+
+A Probe is a URL plus display options. The normalized URL is its identity: its History key, and what the CLI takes.
+
+| Scheme | URL | Success | Details |
+|---|---|---|---|
+| `icmp` | `icmp://host` | An echo reply from the host | Reply TTL; on failure, the ICMP status |
+| `tcp` | `tcp://host:port` | The handshake completes, or the host resets it | `open` or `closed` |
+| `udp` | `udp://host:port` | A reply, or ICMP port-unreachable | `reply` or `unreachable` |
+| `dns` | `dns://host` | Any DNS response | rcode |
+| `http`, `https` | `https://host[:port]/path` | Any HTTP response | Status, version, phase timings; on failure, the TLS or connection error |
+| `trace` | `trace://host` | The host answered this Round | Every Hop's TTL, address and RTT |
+| `public` | `public://ip4`, `public://ip6` | An address was found | Address, ASN, and how the DNS and HTTPS lookups compare (`rules/public-address.md`) |
+
+Every scheme takes the same host forms and the same options.
+
+**Host forms:**
+- an IP literal (an IPv6 one in brackets);
+- a name;
+- `gateway`, the Link's Gateway;
+- `system`, valid only in `dns://system`: the OS resolver, asked a random name (ADR 0004).
+
+**Query parameters**, part of the identity because they change what is measured:
+- `family=auto|ip4|ip6`, default `auto`. An IP literal fixes its own family. `auto` takes the first address the OS resolver returns, in its RFC 6724 order. It is no longer "the platform's choice".
+- `via=auto|<adapter>`, default `auto`, which follows the default route. A Probe runs on one Link at a time.
+- Scheme-specific parameters: `dns` takes `name=` and `type=`, defaulting to `dns_query_name` and `A`; `trace` takes `proto=icmp|tcp:<port>`.
+
+**Display options**, outside the URL: `label`, and `graph` (whether the Panel draws it).
+
+**Interval:** each Probe has an interval, defaulting to its group's. The timeout is `min(interval, max_timeout_ms)`.
+
+**Names:** every Probe looks its name up again every 60 s and whenever its Link changes. No scheme lets a library resolve the name on its own.
+
+## Result
+
+Each Round records one result per Probe: `at`, `status` (`success` or `failure`), `rtt_ms` on success, and the scheme's details. A Probe that sends nothing records nothing and keeps no window: denied by the OS, unresolved, or no route for its family on its Link. The platform shows why outside the Verdict.
+
+`loss` is `failures / window`. `failed` is removed: a TLS failure is a failure, with its reason in the details.
+
+## Probe Groups
+
+A Probe Group has a name, an on/off switch, a default interval, and a list of Probes. Users add, remove and reorder Probes in their own groups.
+
+**Diagnostics** is a built-in group. Its members are fixed: they can't be added or removed. Their options can be changed. Turning the group off stops every member and removes the Verdict.
+
+| Role | Default |
+|---|---|
+| Gateway | `icmp://gateway` |
+| Internet ICMP, IPv4 | `icmp://1.1.1.1` |
+| Internet ICMP, IPv6 | `icmp://[2606:4700:4700::1111]` |
+| Internet HTTPS, IPv4 | `https://1.1.1.1/` |
+| Internet HTTPS, IPv6 | `https://[2606:4700:4700::1111]/` |
+| Hop Trace, IPv4 | `trace://1.1.1.1` |
+| Hop Trace, IPv6 | `trace://[2606:4700:4700::1111]` |
+| System DNS | `dns://system` |
+| Direct DNS | `dns://1.1.1.1` |
+| Captive portal | `http://cp.cloudflare.com/generate_204` |
+| Public Address, IPv4 | `public://ip4` |
+| Public Address, IPv6 | `public://ip6` |
+
+## The Verdict
+
+The Verdict is the outcome of the Diagnostics Probes. It reads them by **role**, never by target name:
+
+| Today | With roles |
+|---|---|
+| "target is `gateway`" | the Gateway role |
+| "any other target except `system-dns`" | the Internet roles |
+| An IP literal's version | each role's family, so a name counts too |
+| `system-dns` | the System DNS role |
+| The rule ending "; 1.1.1.1 answers fine" | the Direct DNS role |
+| A separate GET of `captive_portal_url` | the Captive-portal role. Its last result's status ≠ 204, or a non-empty body, sets `captive_portal`. The OS's own captive signal still counts too |
+
+Rule order, thresholds and headlines stay as they are, except where the open questions below change them.
+
+## CLI
+
+`blinkengraphs ping` takes the same URLs; a bare host means `icmp://host`. A Hop Trace is a `trace://` Probe with its own result each Round. That replaces the CLI's trace-alongside-a-ping. The tray records every Probe in History. The CLI records nothing unless given `--log`, which writes the same result records.
+
+## Migration
+
+- Each old row becomes one Probe per ticked column: `icmp://t`, `tcp://t:p`, `udp://t:p`, `dns://t`, `https://t/`, `trace://t`.
+- `system-dns` becomes `dns://system`.
+- History keys are renamed to the new URLs, so no series is lost.
+
+## Open questions
+
+1. **Local Findings.** CPU, memory, paging and disk read the Sample, not Probes. With Diagnostics off, do they still show? Or is the Verdict network-only, with Local Findings as their own list?
+2. **Changing a Diagnostics member.** May the user change a member's host, such as `1.1.1.1` → `9.9.9.9`? Or only its interval, label, graph, family and `via`?
+3. **`via` within Diagnostics.** The Verdict judges one Link. Should Diagnostics set `via` once for the whole group, rather than per member? Two members on different adapters would judge two networks as one.
+4. **HTTPS and the portal.** With TLS failures now counted as loss, should "every HTTPS Internet Probe failing ≥ 50% means a portal" stay, now based on a TLS error in the details? Or does the Captive-portal role alone decide?
+5. **Public Address as one Probe per family.** Its two lookups stay inside one `public://` Probe, and agreement between them is a detail. Or should each lookup be its own Probe, with the comparison made in the Panel?
+6. **UDP payload.** A UDP Probe to an open service usually gets no answer, so `udp://1.1.1.1:53` reads as loss. Add a `payload=` parameter, or document that `udp://` is for closed ports, leaving `dns://` for DNS servers?
