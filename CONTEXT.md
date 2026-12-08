@@ -29,7 +29,7 @@ The host a network Probe measures: an IP address, a name, the Gateway, or, for D
 _Avoid_: host, endpoint, server
 
 **Gateway**:
-The first-hop router on a Link's default route. Behind a VPN tunnel, which has none, the Gateway is that of the Link carrying the tunnel.
+The first-hop router on a Link's default route. Behind a VPN tunnel, which has none, the Gateway is that of the Link carrying the tunnel. A cellular Link has none: its first hop is the carrier's router, not part of the user's network.
 _Avoid_: router, default gateway IP
 
 **Link**:
