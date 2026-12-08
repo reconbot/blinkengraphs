@@ -21,11 +21,10 @@ A Probe is a URL plus display options. The normalized URL is its identity: its H
 |---|---|---|---|
 | `icmp` | `icmp://host` | An echo reply from the host | Reply TTL; on failure, the ICMP status |
 | `tcp` | `tcp://host:port` | The handshake completes, or the host resets it | `open` or `closed` |
-| `udp` | `udp://host:port` | A reply, or ICMP port-unreachable | `reply` or `unreachable` |
 | `dns` | `dns://host` | Any DNS response | rcode |
 | `http`, `https` | `https://host[:port]/path` | Any HTTP response | Status, version, phase timings; on failure, the TLS or connection error |
 | `trace` | `trace://host` | The host answered this Round | Every Hop's TTL, address and RTT |
-| `public` | `public://ip4`, `public://ip6` | An address was found | Address, ASN, and how the DNS and HTTPS lookups compare (`rules/public-address.md`) |
+| `public` | `public://ip4`, `public://ip6` | An address was found | Address and ASN. Both lookups (`rules/public-address.md`) run inside the one Probe; how they compare is a detail |
 
 Every scheme takes the same host forms and the same options.
 
@@ -37,7 +36,7 @@ Every scheme takes the same host forms and the same options.
 
 **Query parameters**, part of the identity because they change what is measured:
 - `family=auto|ip4|ip6`, default `auto`. An IP literal fixes its own family. `auto` takes the first address the OS resolver returns, in its RFC 6724 order. It is no longer "the platform's choice".
-- `via=auto|<adapter>`, default `auto`, which follows the default route. A Probe runs on one Link at a time.
+- `via=auto|<adapter>`, default `auto`, which follows the default route. A Probe runs on one Link at a time. Diagnostics sets `via` once for the whole group, because the Verdict judges one Link.
 - Scheme-specific parameters: `dns` takes `name=` and `type=`, defaulting to `dns_query_name` and `A`; `trace` takes `proto=icmp|tcp:<port>`.
 
 **Display options**, outside the URL: `label`, and `graph` (whether the Panel draws it).
@@ -56,7 +55,7 @@ Each Round records one result per Probe: `at`, `status` (`success` or `failure`)
 
 A Probe Group has a name, an on/off switch, a default interval, and a list of Probes. Users add, remove and reorder Probes in their own groups.
 
-**Diagnostics** is a built-in group. Its members are fixed: they can't be added or removed. Their options can be changed. Turning the group off stops every member and removes the Verdict.
+**Diagnostics** is a built-in group. Its members are fixed: they can't be added or removed. Their hosts and options can be changed, and the group has one `via`. Turning the group off stops every member and removes the Verdict.
 
 | Role | Default |
 |---|---|
@@ -84,7 +83,7 @@ The Verdict is the outcome of the Diagnostics Probes. It reads them by **role**,
 | An IP literal's version | each role's family, so a name counts too |
 | `system-dns` | the System DNS role |
 | The rule ending "; 1.1.1.1 answers fine" | the Direct DNS role |
-| A separate GET of `captive_portal_url` | the Captive-portal role. Its last result's status ≠ 204, or a non-empty body, sets `captive_portal`. The OS's own captive signal still counts too |
+| A separate GET of `captive_portal_url` | the Captive-portal role. Its last result's status ≠ 204, or a non-empty body, sets `captive_portal`. The OS's own captive signal still counts too. HTTPS failures no longer imply a portal: the Captive-portal role alone decides |
 
 Rule order, thresholds and headlines stay as they are, except where the open questions below change them.
 
@@ -94,15 +93,27 @@ Rule order, thresholds and headlines stay as they are, except where the open que
 
 ## Migration
 
-- Each old row becomes one Probe per ticked column: `icmp://t`, `tcp://t:p`, `udp://t:p`, `dns://t`, `https://t/`, `trace://t`.
+- Each old row becomes one Probe per ticked column: `icmp://t`, `tcp://t:p`, `dns://t`, `https://t/`, `trace://t`. A UDP column is dropped, and the app says so.
 - `system-dns` becomes `dns://system`.
 - History keys are renamed to the new URLs, so no series is lost.
 
-## Open questions
+## Decided
 
-1. **Local Findings.** CPU, memory, paging and disk read the Sample, not Probes. With Diagnostics off, do they still show? Or is the Verdict network-only, with Local Findings as their own list?
-2. **Changing a Diagnostics member.** May the user change a member's host, such as `1.1.1.1` → `9.9.9.9`? Or only its interval, label, graph, family and `via`?
-3. **`via` within Diagnostics.** The Verdict judges one Link. Should Diagnostics set `via` once for the whole group, rather than per member? Two members on different adapters would judge two networks as one.
-4. **HTTPS and the portal.** With TLS failures now counted as loss, should "every HTTPS Internet Probe failing ≥ 50% means a portal" stay, now based on a TLS error in the details? Or does the Captive-portal role alone decide?
-5. **Public Address as one Probe per family.** Its two lookups stay inside one `public://` Probe, and agreement between them is a detail. Or should each lookup be its own Probe, with the comparison made in the Panel?
-6. **UDP payload.** A UDP Probe to an open service usually gets no answer, so `udp://1.1.1.1:53` reads as loss. Add a `payload=` parameter, or document that `udp://` is for closed ports, leaving `dns://` for DNS servers?
+- A user may change a Diagnostics member's host.
+- Diagnostics has one `via` for the group.
+- Only the Captive-portal role decides `captive_portal`.
+- Public Address is one Probe per IP version.
+- `udp://` is dropped. A generic UDP datagram gets a dependable answer only from a closed port, as ICMP port-unreachable, which hosts rate-limit and firewalls drop. A protocol-specific Probe (`dns://`; later NTP, STUN or QUIC as needed) is the way to test a UDP service.
+
+## Open question: local Probes
+
+Should the Sample's Metrics become Probes too, so that Diagnostics also holds CPU, memory, disk and network traffic, and every Finding comes from Diagnostics?
+
+| URL | Yields |
+|---|---|
+| `cpu://` | busy, kernel, run queue |
+| `memory://` | pressure, commit charge, page-ins |
+| `disk://<id>`, `disk://all` | busy, response time |
+| `net://auto`, `net://<adapter>` | down and up bytes/s, errors and discards |
+
+A local Probe succeeds when its counters were read, and its result carries a value per Metric instead of an RTT. Archive Rows already store Metrics and Probes alike. In the vocabulary: Probe becomes anything measured each Round, in two families, network and local. Metric stays, as a series a local Probe yields. Sample is retired.
