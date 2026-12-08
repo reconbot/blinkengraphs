@@ -95,7 +95,7 @@ Rule order, thresholds and headlines stay as they are, except where the open que
 
 - Each old row becomes one Probe per ticked column: `icmp://t`, `tcp://t:p`, `dns://t`, `https://t/`, `trace://t`. A UDP column is dropped, and the app says so.
 - `system-dns` becomes `dns://system`.
-- History keys are renamed to the new URLs, so no series is lost.
+- History is cleared on upgrade.
 
 ## Decided
 
@@ -118,6 +118,16 @@ Rule order, thresholds and headlines stay as they are, except where the open que
   - every local Probe has both on;
   - network Probes graph, except `dns://` and `public://`;
   - only the Internet ICMP IPv4 member has a meter. It replaces `primary`.
+
+## Settled in grilling, round 2
+
+- **Followed Adapter:** it is Diagnostics' `via`, with `auto` meaning the default route. The adapter pin becomes that `via`, and `net://auto` follows it.
+- **Timeout:** each Probe has a `timeout` option, defaulting to `min(interval, max_timeout_ms)`. History's grace for late results is per Probe: `⌈timeout⌉ + 1` seconds.
+- **Window:** `max(recent_window_s, 3 × interval)`.
+- **Default intervals:** the captive-portal Probe every 60 s, `public://` every 300 s, every other default Probe every 1 s.
+- **Readouts:** merged into `graph` and `meter`, which name the Probe's series: Metrics for a local Probe, `latency` or `loss` for a network Probe. Readout leaves the vocabulary.
+- **History keys:** one series of one Probe on one Link, named `<url>#<series>`, such as `cpu://#busy`. History is cleared on upgrading to 10.0.0; nothing is migrated.
+- **Local rules:** each reads its Probe's last successful result. A failed counter read raises no Finding.
 
 ## Local Probes
 
