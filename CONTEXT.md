@@ -129,8 +129,12 @@ A named set of colors for Sections, severity, loss and the Panel's surfaces, in 
 _Avoid_: palette, skin, color scheme
 
 **Pause**:
-A stretch of time when blinkengraphs was not measuring: the app suspended or choosing to rest while the machine is idle, the machine asleep, the process killed or not yet started. It lasts until a settle time after measuring resumes, so Probes sent before the network is usable again are not counted. A Pause is not loss and not Offline (Offline is measured: no network path); History shows it as its own state.
+A stretch of time when blinkengraphs was not measuring: the app suspended or choosing to rest while the machine is idle, the machine asleep, the process killed or not yet started. It lasts until a settle time after measuring resumes, so Probes sent before the network is usable again are not counted. On a desktop that wakes from sleep or starts blinkengraphs at sign-in, it lasts until the Wake Delay ends instead. A Pause is not loss and not Offline (Offline is measured: no network path); History shows it as its own state.
 _Avoid_: gap, sleep, downtime, outage
+
+**Wake Delay**:
+The seconds after a desktop wakes from sleep, or starts blinkengraphs at sign-in, when nothing is measured, so the machine starts up without blinkengraphs adding to its load. Part of the Pause; it replaces the settle time there.
+_Avoid_: startup delay, grace, cooldown
 
 **History**:
 Every Probe result and Hop statistic kept for later viewing: Raw for the recent past, Archives beyond it.

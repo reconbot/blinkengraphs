@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "at": 1800003700.5,
+      "begin": 1800000100.0,
+      "event": "wake",
+      "expected": {
+        "begin": 1800000100.0,
+        "end": 1800003710.5
+      },
+      "name": "waking from sleep: the Pause ends wake_delay_s after the wake, with no settle time after it",
+      "settle_s": 2.0,
+      "wake_delay_s": 10
+    },
+    {
+      "at": 1800003700.5,
+      "begin": 1800000100.0,
+      "event": "rest_end",
+      "expected": {
+        "begin": 1800000100.0,
+        "end": 1800003702.5
+      },
+      "name": "resuming from idle rest keeps the settle time",
+      "settle_s": 2.0,
+      "wake_delay_s": 10
+    },
+    {
+      "at": 1800000400.5,
+      "at_sign_in": true,
+      "event": "launch",
+      "expected": {
+        "begin": 1800000400.5,
+        "end": 1800000410.5
+      },
+      "name": "a launch at sign-in with nothing in Raw is a Pause from the launch to wake_delay_s after it",
+      "records": [],
+      "settle_s": 2.0,
+      "wake_delay_s": 10
+    },
+    {
+      "at": 1800000400.5,
+      "at_sign_in": true,
+      "event": "launch",
+      "expected": {
+        "begin": 1800000038.0,
+        "end": 1800000410.5
+      },
+      "name": "a launch at sign-in after a kill begins the Pause after the newest record and ends it wake_delay_s after launch",
+      "records": [
+        {
+          "at": 1800000037,
+          "kind": "result"
+        }
+      ],
+      "settle_s": 2.0,
+      "wake_delay_s": 10
+    },
+    {
+      "at": 1800000400.5,
+      "at_sign_in": false,
+      "event": "launch",
+      "expected": {
+        "begin": 1800000400.5,
+        "end": 1800000402.5
+      },
+      "name": "a launch not at sign-in keeps the settle time",
+      "records": [],
+      "settle_s": 2.0,
+      "wake_delay_s": 10
+    }
+  ],
+  "description": "When a desktop's Pause ends (history.md, Pauses, Wake delay). Windows and macOS run these; iOS has no wake or sign-in event and skips this file. event is wake (from sleep), rest_end (resuming from idle rest) or launch; begin is when measuring stopped, and a launch finds its begin from records as launch.json does. Nothing is measured in [begin, expected.end)."
+}
