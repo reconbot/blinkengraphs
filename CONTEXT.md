@@ -11,16 +11,12 @@ One of the five things blinkengraphs watches: CPU, Memory, Network, Disk, Latenc
 _Avoid_: category, widget, module
 
 **Metric**:
-One named series of numbers within a Section, such as CPU busy, page-ins, or download throughput. A Metric means the same on every platform; each platform maps its own counters to it.
+One named series of numbers a local Probe yields, such as CPU busy, page-ins, or download throughput. A Metric means the same on every platform; each platform maps its own counters to it.
 _Avoid_: counter, stat, sensor
 
 **Readout**:
-Something a Section can show: one of its Metrics, or for Latency the Probe's latency or loss. The user picks the Readouts each Surface and the Panel show, per Section. A Section with none is hidden there.
+Something a Section can show: one of a local Probe's Metrics, or a network Probe's latency or loss. The user picks the Readouts each Surface and the Panel show, per Section. A Section with none is hidden there.
 _Avoid_: field, item
-
-**Sample**:
-The values of every enabled Metric at one instant.
-_Avoid_: reading, tick, datapoint
 
 **Memory Pressure**:
 How close the machine is to running out of memory, as a level the OS judges: normal, warn or critical. It is not "% of RAM used", and not paging, which is its own Metric.
@@ -33,7 +29,7 @@ _Avoid_: interface (overloaded), NIC
 ### Measuring the network
 
 **Target**:
-A host that blinkengraphs measures reachability to, such as the Gateway, 1.1.1.1, 2606:4700:4700::1111 or example.com. Each IP address Target has one IP version. A Target given as a name is resolved, and resolved again every 60 seconds and whenever the followed Link changes; it takes the IP version of the address it resolves to, and its Probes are skipped while it doesn't resolve. Which address a platform picks when a name has both versions is the platform's choice.
+The host a network Probe measures: an IP address, a name, the Gateway, or, for DNS only, the system resolver. A name is resolved again every 60 seconds and whenever its Link changes, for every kind of Probe alike. A Probe's IP version is automatic, IPv4 or IPv6: automatic takes the first address the resolver returns, and an IP address fixes its own version. A Probe is skipped while its Target doesn't resolve.
 _Avoid_: host, endpoint, server
 
 **Gateway**:
@@ -61,15 +57,19 @@ An Access Point the user chose to skip. Where the OS allows choosing, blinkengra
 _Avoid_: blocklist, banned AP
 
 **Probe**:
-One kind of reachability measurement against one Target, over one protocol: ICMP echo, TCP handshake to a port, UDP datagram to a port (a reply or port-unreachable counts as alive), DNS query, or HTTPS request. A Probe is written as a URL naming both: `icmp://1.1.1.1`, `tcp://1.1.1.1:443`, `udp://1.1.1.1:53`, `dns://1.1.1.1`, `https://1.1.1.1`. A Probe yields a round-trip time, a loss, `failed` when an HTTPS Probe's TLS handshake or certificate check fails, or `denied` when the OS refuses to send it (iOS and macOS Local Network Privacy). Neither failed nor denied is a loss.
-_Avoid_: ping (only ICMP is a ping), check, test
+One thing blinkengraphs measures every Round, written as a URL that is also its identity. A network Probe measures a Target: `icmp://1.1.1.1`, `tcp://1.1.1.1:443`, `dns://system`, `https://1.1.1.1/`, `http://…` for the captive-portal check, `trace://1.1.1.1` for a Hop Trace, `public://ip4` for the Public Address. A local Probe measures the machine: `cpu://`, `memory://`, `disk://…`, `net://…` for one interface's traffic. Each Probe runs on one Link at a time, the one carrying the default route unless set to an adapter. Each result is a success or a failure, with details of its own kind. A Probe the OS refuses to send (iOS and macOS Local Network Privacy) records nothing: that is not a failure.
+_Avoid_: ping (only ICMP is a ping), check, test, sensor
 
 **Probe Group**:
-A named table of Targets, each in one row, and what to measure on each: ICMP, a TCP port, a UDP port, DNS, HTTPS, Hop Trace. Latency, DNS and Hop Traces each run on their own interval. Every config starts with one group, "Default".
+A named list of Probes that the user can switch on and off as one, with a default interval each Probe can override. Every config has Diagnostics and starts with one more group, "Default".
 _Avoid_: schedule, batch
 
+**Diagnostics**:
+The built-in Probe Group the Verdict reads. Each member has a role, such as Gateway, Internet ICMP over IPv4, System DNS or Captive Portal. Members can't be added or removed, but their Targets and options can be changed, and the group's Probes all run on one Link. With Diagnostics off, there is no Verdict.
+_Avoid_: core probes, system group
+
 **Round**:
-One firing of a Probe Group's Probes, all stamped with the instant it started. A Round cut short by a Pause records nothing: only a Round that ran its full timeout while measuring can record a loss.
+One firing of a Probe, stamped with the whole second it started. A Round cut short by a Pause records nothing: only a Round that ran its full timeout while measuring can record a loss.
 _Avoid_: tick, cycle, poll
 
 **Hop Trace**:
@@ -87,7 +87,7 @@ One rule-based conclusion: a Fault Domain, a severity, and a one-line headline.
 _Avoid_: alert, issue, problem
 
 **Verdict**:
-The current Findings, most severe first; the top one is the headline, such as "Gateway OK, 1.1.1.1 losing 12% → ISP problem".
+The current Findings, most severe first, drawn from the Diagnostics Probes by their roles; the top one is the headline, such as "Gateway OK, 1.1.1.1 losing 12% → ISP problem".
 _Avoid_: diagnosis, alert, insight
 
 **Fault Domain**:
@@ -137,11 +137,11 @@ A stretch of time when blinkengraphs was not measuring: the app suspended or cho
 _Avoid_: gap, sleep, downtime, outage
 
 **History**:
-Every Sample, Probe result and Hop statistic kept for later viewing: Raw for the recent past, Archives beyond it.
+Every Probe result and Hop statistic kept for later viewing: Raw for the recent past, Archives beyond it.
 _Avoid_: log, timeline
 
 **Raw**:
-The results and Samples exactly as measured, kept for the last two hours. Short graph ranges draw from Raw.
+The results exactly as measured, kept for the last two hours. Short graph ranges draw from Raw.
 _Avoid_: RAM, recent buffer, live data
 
 **Archive**:

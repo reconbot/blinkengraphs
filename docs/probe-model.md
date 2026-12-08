@@ -105,15 +105,29 @@ Rule order, thresholds and headlines stay as they are, except where the open que
 - Public Address is one Probe per IP version.
 - `udp://` is dropped. A generic UDP datagram gets a dependable answer only from a closed port, as ICMP port-unreachable, which hosts rate-limit and firewalls drop. A protocol-specific Probe (`dns://`; later NTP, STUN or QUIC as needed) is the way to test a UDP service.
 
-## Open question: local Probes
+## Local Probes
 
-Should the Sample's Metrics become Probes too, so that Diagnostics also holds CPU, memory, disk and network traffic, and every Finding comes from Diagnostics?
+The Metrics become Probes as well. Diagnostics holds CPU, memory, disk and network traffic too, so every Finding comes from Diagnostics.
 
 | URL | Yields |
 |---|---|
 | `cpu://` | busy, kernel, run queue |
 | `memory://` | pressure, commit charge, page-ins |
 | `disk://<id>`, `disk://all` | busy, response time |
-| `net://auto`, `net://<adapter>` | down and up bytes/s, errors and discards |
+| `net://auto`, `net://<adapter>` | one interface's down and up bytes/s, errors and discards; `auto` follows the default route |
 
-A local Probe succeeds when its counters were read, and its result carries a value per Metric instead of an RTT. Archive Rows already store Metrics and Probes alike. In the vocabulary: Probe becomes anything measured each Round, in two families, network and local. Metric stays, as a series a local Probe yields. Sample is retired.
+A local Probe succeeds when its counters were read. Its result carries a value per Metric instead of an RTT. Its interval defaults to `system_interval_ms`. Archive Rows already store Metrics and Probes alike.
+
+In the vocabulary:
+- Probe becomes anything measured each Round, in two families: network and local.
+- Metric stays, as a series a local Probe yields.
+- Sample is retired.
+
+## Display options
+
+Every Probe has:
+- `label`;
+- `graph`: drawn in the Panel;
+- `meter`: drawn on the Taskbar Strip or as a Tray Icon.
+
+Both default per scheme, so a new config looks as it does today.
