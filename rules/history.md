@@ -16,6 +16,7 @@ A Pause is a stretch `[begin, end)` when blinkengraphs was not measuring, for an
 
 - **Begin:** when the platform stops measuring. After a kill, it is one second after the newest record of any kind in Raw (a result, a mark or a Link change), found on the next launch. A launch with nothing in Raw begins with a Pause from the launch, so the Verdict says measurements are resuming rather than all clear before any Probe has stats.
 - **End:** when measuring resumes, plus the platform's settle time. The settle time covers the network becoming usable again; each platform sets it from its own device tests and records it in an ADR.
+- **Wake delay:** on a desktop (Windows, macOS), when the machine wakes from sleep or the app launches at sign-in, nothing is measured for `defaults.json` `history.wake_delay_s`: no Probe is sent and no Local Metric is sampled, so blinkengraphs adds no load while the rest of the machine starts up ([ADR 0005](../docs/adr/0005-desktops-measure-nothing-for-a-wake-delay.md)). The Pause ends when the delay does, with no settle time after it. A launch at sign-in after a kill begins its Pause as any launch does. `vectors/history/wake.json` covers it.
 - **Cut Rounds:** a Round records nothing if any part of it, from its start to its result, falls in a Pause. Only a Round that ran its full timeout while measuring records a loss.
 
 Each platform offers a Setting for resting while idle on desktops (display off, locked, screen saver); its default is the platform's, in an ADR.
