@@ -25,7 +25,7 @@ A network Probe's host is one of:
 
 - an IP literal, an IPv6 one in brackets;
 - a name;
-- `gateway`: the Gateway of the Probe's Link or, when that Link is a tunnel, of the Link carrying the tunnel;
+- `gateway`: the Gateway of the Probe's Link or, when that Link is a tunnel, of the Link carrying the tunnel. On a Link with no Gateway it doesn't resolve, so the Probe is not sent ([`probe-stats.md`](probe-stats.md)). A cellular Link has none, whatever first hop the OS reports: a carrier's router often ignores ping, and its loss would read as "Gateway unreachable: Wi-Fi or LAN problem" on a device with no LAN;
 - `system`, in `dns://system` only: the OS resolver, asked a random name ([ADR 0004](../docs/adr/0004-system-dns-asks-a-random-name-under-microsoft-com.md)).
 
 Every scheme takes every host form; `https://gateway/` is allowed and fails where the router's certificate can't be checked. `net://auto` follows the default route; with Diagnostics, its `via` ([`probe-group.md`](probe-group.md)).
