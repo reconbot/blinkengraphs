@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.1.0](https://github.com/reconbot/blinkengraphs/compare/v10.0.0...v10.1.0) (2026-12-08)
+
+
+### Features
+
+* desktops measure nothing for a Wake Delay after waking or starting at sign-in ([#72](https://github.com/reconbot/blinkengraphs/issues/72)) ([dba58b2](https://github.com/reconbot/blinkengraphs/commit/dba58b267754b4d9e1d13de516566dd1b69b2dc4))
+
 ## [10.0.0](https://github.com/reconbot/blinkengraphs/compare/v9.0.0...v10.0.0) (2026-12-08)
 
 
