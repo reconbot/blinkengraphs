@@ -1,5 +1,16 @@
 # Changelog
 
+## [10.0.0](https://github.com/reconbot/blinkengraphs/compare/v9.0.0...v10.0.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* Probe results are success or failure and `failed` is gone; the Verdict input is `diagnostics` members by role; defaults.json replaces probe_group, primary, captive_portal_url and system_interval_ms with diagnostics and probe_groups; History keys are <url>#<series>; vectors/probe-group is replaced by vectors/probe-url.
+
+### Features
+
+* one Probe model ([#70](https://github.com/reconbot/blinkengraphs/issues/70)) ([38b88f9](https://github.com/reconbot/blinkengraphs/commit/38b88f94691ef7f9f369b0e42052b7f53632e1eb))
+
 ## [9.0.0](https://github.com/reconbot/blinkengraphs/compare/v8.0.0...v9.0.0) (2026-12-07)
 
 
