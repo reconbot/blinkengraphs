@@ -89,7 +89,7 @@ Rule order, thresholds and headlines stay as they are, except where the open que
 
 ## CLI
 
-`blinkengraphs ping` takes the same URLs; a bare host means `icmp://host`. A Hop Trace is a `trace://` Probe with its own result each Round. That replaces the CLI's trace-alongside-a-ping. The tray records every Probe in History. The CLI records nothing unless given `--log`, which writes the same result records.
+`blinkengraphs probe URL...` takes any Probe URL, local ones included. `ping` is removed, with no alias. A Hop Trace is a `trace://` Probe with its own result each Round. That replaces the CLI's trace-alongside-a-ping. The tray records every Probe in History. The CLI records nothing unless given `--log`, which writes the same result records.
 
 ## Migration
 
@@ -104,6 +104,20 @@ Rule order, thresholds and headlines stay as they are, except where the open que
 - Only the Captive-portal role decides `captive_portal`.
 - Public Address is one Probe per IP version.
 - `udp://` is dropped. A generic UDP datagram gets a dependable answer only from a closed port, as ICMP port-unreachable, which hosts rate-limit and firewalls drop. A protocol-specific Probe (`dns://`; later NTP, STUN or QUIC as needed) is the way to test a UDP service.
+
+## Settled in grilling, round 1
+
+- **`gateway` behind a tunnel:** the host `gateway` is the Gateway of the Probe's Link, or, when that Link is a tunnel, of the Link carrying the tunnel. The Verdict's VPN exception for Gateway Probes goes.
+- **Verdict context:** `path_up`, `via_vpn`, `since_pause_s` and the OS's captive signal stay inputs the platform supplies. `upload_peak_bps` comes from the `net://` Probe's History.
+- **`trace://` result:** success when the Target answered that Round, with `rtt_ms` the Target's RTT. The Hop table keeps `rules/hop-trace.md`.
+- **Disks:** Diagnostics has one `disk://all` member whose result carries each disk's values.
+- **Members on and off:** each Diagnostics member has an on/off option and can't be deleted. An off member is absent from the Verdict.
+- **Shared URLs:** one URL with one `via` is one measurement and one History series, whichever groups list it. Each group shows it with its own options, and the shortest interval runs.
+- **Default group:** it starts empty.
+- **Defaults for `graph` and `meter`:**
+  - every local Probe has both on;
+  - network Probes graph, except `dns://` and `public://`;
+  - only the Internet ICMP IPv4 member has a meter. It replaces `primary`.
 
 ## Local Probes
 
@@ -135,7 +149,7 @@ The five Sections stay, and each Probe belongs to one by kind:
 | Network | `net://` |
 | Latency | `icmp`, `tcp`, `dns`, `http`, `https`, `trace` |
 
-`public://` has no Section yet.
+`public://` belongs to Network.
 
 A Round is one firing of one Probe, since each Probe has its own interval.
 
