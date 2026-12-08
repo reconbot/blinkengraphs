@@ -6,134 +6,166 @@
     "loss": 0.0,
     "rtt_ms": 20.0
   },
+  "interval_s": 1,
   "name": "raw-edge",
   "now": 1800000000,
   "raw_s": 900,
+  "recent_window_s": 30,
   "results": [
     {
       "at": 1799999100,
-      "rtt_ms": 2.0
+      "rtt_ms": 2.0,
+      "status": "success"
     },
     {
       "at": 1799999971,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999972,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999973,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999974,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999975,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999976,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999977,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999978,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999979,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999980,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999981,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999982,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999983,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999984,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999985,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999986,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999987,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999988,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999989,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999990,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999991,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999992,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999993,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999994,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999995,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999996,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999997,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999998,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1799999999,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     },
     {
       "at": 1800000000,
-      "rtt_ms": 20.0
+      "rtt_ms": 20.0,
+      "status": "success"
     }
-  ],
-  "window_s": 30
+  ]
 }

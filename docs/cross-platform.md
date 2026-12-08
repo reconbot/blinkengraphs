@@ -32,7 +32,7 @@ Each app repo pins a tagged spec version, as a git submodule or a SwiftPM packag
 |---|---|---|
 | `CONTEXT.md` | The vocabulary (Section, Metric, Probe, Verdict, Finding, Fault Domain…), moved here from this repo | Read by people and agents; each repo links to it |
 | `rules/verdict.md` | Each Verdict rule in prose: conditions, thresholds, severity, headline template | The authority the code implements |
-| `vectors/verdict/*.json` | Input (Probe stats, Sample, upload peak) → expected Findings (domain, severity, headline) | Table tests in Rust and Swift |
+| `vectors/verdict/*.json` | Input (Diagnostics members' stats and last results, upload peak) → expected Findings (domain, severity, headline) | Table tests in Rust and Swift |
 | `vectors/meters/*.json` | Raw series → normalized 0–1 values (cube-root network, latency scale, loss marks) | Table tests |
 | `tokens/*.json` | Colors, warn/crit thresholds and spacing, in W3C design-tokens format | Style Dictionary generates Rust consts and Swift `Color`/`CGFloat` |
 | `fixtures/scenarios/*.json` | The scenario histories from `crates/fixtures` (idle, CPU pinned, ISP loss, upload saturation) | Screenshot and preview data on every platform |

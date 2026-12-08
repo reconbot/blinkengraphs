@@ -60,6 +60,6 @@
       ]
     }
   ],
-  "description": "A Raw bucket is Paused only when its Paused seconds exceed half its width (history.md, Graph ranges). graph-raw.json covers buckets mostly Paused; this covers one exactly half Paused, which still draws its data, beside one just over half. max_timeout_ms is 1000, so g = 2.",
-  "max_timeout_ms": 1000
+  "description": "A Raw bucket is Paused only when its Paused seconds exceed half its width (history.md, Graph ranges). graph-raw.json covers buckets mostly Paused; this covers one exactly half Paused, which still draws its data, beside one just over half. the Probe's timeout_ms is 1000, so g = 2.",
+  "timeout_ms": 1000
 }

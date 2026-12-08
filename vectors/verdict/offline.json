@@ -7,82 +7,59 @@
     }
   ],
   "input": {
-    "path_up": false,
-    "probes": [
+    "diagnostics": [
       {
-        "probe": {
-          "protocol": "icmp",
-          "target": "gateway"
-        },
+        "role": "gateway",
         "stat": {
           "baseline_ms": 10.0,
           "jitter_ms": null,
           "loss": 1.0,
           "rtt_ms": null
-        }
+        },
+        "url": "icmp://gateway"
       },
       {
-        "probe": {
-          "protocol": "icmp",
-          "target": "1.1.1.1"
-        },
+        "role": "icmp-ip4",
         "stat": {
           "baseline_ms": 10.0,
           "jitter_ms": null,
           "loss": 1.0,
           "rtt_ms": null
-        }
+        },
+        "url": "icmp://1.1.1.1"
       },
       {
-        "probe": {
-          "protocol": "tcp:443",
-          "target": "1.1.1.1"
-        },
+        "role": "https-ip4",
         "stat": {
           "baseline_ms": 10.0,
           "jitter_ms": null,
           "loss": 1.0,
           "rtt_ms": null
-        }
+        },
+        "url": "https://1.1.1.1/"
       },
       {
-        "probe": {
-          "protocol": "icmp",
-          "target": "8.8.8.8"
-        },
+        "role": "system-dns",
         "stat": {
           "baseline_ms": 10.0,
           "jitter_ms": null,
           "loss": 1.0,
           "rtt_ms": null
-        }
+        },
+        "url": "dns://system"
       },
       {
-        "probe": {
-          "protocol": "dns",
-          "target": "1.1.1.1"
-        },
+        "role": "direct-dns",
         "stat": {
           "baseline_ms": 10.0,
           "jitter_ms": null,
           "loss": 1.0,
           "rtt_ms": null
-        }
-      },
-      {
-        "probe": {
-          "protocol": "dns",
-          "target": "system-dns"
         },
-        "stat": {
-          "baseline_ms": 10.0,
-          "jitter_ms": null,
-          "loss": 1.0,
-          "rtt_ms": null
-        }
+        "url": "dns://1.1.1.1"
       }
     ],
-    "sample": null,
+    "path_up": false,
     "upload_peak_bps": 5000000.0
   },
   "name": "offline"

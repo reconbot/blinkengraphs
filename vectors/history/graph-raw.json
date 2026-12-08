@@ -6204,6 +6204,6 @@
       ]
     }
   ],
-  "description": "Graph points drawn from Raw (history.md, Graph ranges and Drawing). Buckets with no results and not Paused have no point. max_timeout_ms is 1000, so g = 2.",
-  "max_timeout_ms": 1000
+  "description": "Graph points drawn from Raw (history.md, Graph ranges and Drawing). Buckets with no results and not Paused have no point. The Probe's timeout_ms is 1000, so g = 2.",
+  "timeout_ms": 1000
 }

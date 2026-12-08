@@ -1,0 +1,221 @@
+{
+  "cases": [
+    {
+      "expected": "icmp://1.1.1.1",
+      "url": "ICMP://1.1.1.1",
+      "why": "scheme lowercased"
+    },
+    {
+      "expected": "icmp://example.com",
+      "url": "icmp://Example.COM",
+      "why": "name lowercased"
+    },
+    {
+      "expected": "icmp://[2606:4700:4700::1111]",
+      "url": "icmp://[2606:4700:4700:0:0:0:0:1111]",
+      "why": "IPv6 in RFC 5952 form"
+    },
+    {
+      "expected": null,
+      "url": "icmp://2606:4700:4700::1111",
+      "why": "an IPv6 literal needs brackets"
+    },
+    {
+      "expected": "icmp://1.1.1.1",
+      "url": "icmp://1.1.1.1/",
+      "why": "an empty path is dropped outside http and https"
+    },
+    {
+      "expected": "icmp://1.1.1.1",
+      "url": "icmp://1.1.1.1?via=auto&family=auto",
+      "why": "default parameters dropped"
+    },
+    {
+      "expected": "icmp://example.com?family=ip6&via=Wi-Fi",
+      "url": "icmp://example.com?via=Wi-Fi&family=ip6",
+      "why": "parameters sorted by name; an adapter name keeps its case"
+    },
+    {
+      "expected": "icmp://1.1.1.1",
+      "url": "icmp://1.1.1.1?family=ip4",
+      "why": "an IP literal fixes its own family"
+    },
+    {
+      "expected": null,
+      "url": "icmp://1.1.1.1?family=ip6",
+      "why": "family contradicts the literal"
+    },
+    {
+      "expected": null,
+      "url": "icmp://1.1.1.1?ttl=4",
+      "why": "unknown parameter"
+    },
+    {
+      "expected": "icmp://gateway",
+      "url": "icmp://gateway",
+      "why": "the Gateway"
+    },
+    {
+      "expected": "icmp://gateway?family=ip6",
+      "url": "icmp://gateway?family=ip6",
+      "why": "the Gateway takes a family like a name"
+    },
+    {
+      "expected": "https://gateway/",
+      "url": "https://gateway",
+      "why": "every scheme takes the Gateway"
+    },
+    {
+      "expected": null,
+      "url": "icmp://system",
+      "why": "system is for dns only"
+    },
+    {
+      "expected": "tcp://1.1.1.1:443",
+      "url": "tcp://1.1.1.1:443",
+      "why": "tcp keeps its port"
+    },
+    {
+      "expected": null,
+      "url": "tcp://1.1.1.1",
+      "why": "tcp needs a port"
+    },
+    {
+      "expected": "https://1.1.1.1/",
+      "url": "https://1.1.1.1",
+      "why": "an empty https path is /"
+    },
+    {
+      "expected": "https://1.1.1.1/",
+      "url": "https://1.1.1.1:443/",
+      "why": "the default port dropped"
+    },
+    {
+      "expected": "https://[2606:4700:4700::1111]:8443/x",
+      "url": "https://[2606:4700:4700::1111]:8443/x",
+      "why": "another port kept"
+    },
+    {
+      "expected": "https://example.com/A",
+      "url": "https://Example.com/A",
+      "why": "the path keeps its case"
+    },
+    {
+      "expected": "http://cp.cloudflare.com/generate_204",
+      "url": "HTTP://cp.cloudflare.com:80/generate_204",
+      "why": "http's default port dropped"
+    },
+    {
+      "expected": "dns://system",
+      "url": "dns://system",
+      "why": "the OS resolver"
+    },
+    {
+      "expected": null,
+      "url": "dns://system?name=example.com",
+      "why": "dns://system asks a random name, so takes none"
+    },
+    {
+      "expected": "dns://1.1.1.1",
+      "url": "dns://1.1.1.1?type=A&name=cloudflare.com",
+      "why": "name and type at their defaults dropped"
+    },
+    {
+      "expected": "dns://1.1.1.1?type=AAAA",
+      "url": "dns://1.1.1.1?type=aaaa",
+      "why": "the type uppercased"
+    },
+    {
+      "expected": "dns://1.1.1.1",
+      "url": "dns://1.1.1.1:53",
+      "why": "port 53 dropped"
+    },
+    {
+      "expected": "dns://1.1.1.1:5353",
+      "url": "dns://1.1.1.1:5353",
+      "why": "another port kept"
+    },
+    {
+      "expected": "trace://1.1.1.1",
+      "url": "trace://1.1.1.1?proto=icmp",
+      "why": "proto at its default dropped"
+    },
+    {
+      "expected": "trace://1.1.1.1?proto=tcp:443",
+      "url": "trace://1.1.1.1?proto=tcp:443",
+      "why": "a TCP trace names its port"
+    },
+    {
+      "expected": null,
+      "url": "trace://1.1.1.1?proto=udp",
+      "why": "no UDP traces"
+    },
+    {
+      "expected": null,
+      "url": "udp://1.1.1.1:53",
+      "why": "no udp scheme"
+    },
+    {
+      "expected": "public://ip4",
+      "url": "public://IP4",
+      "why": "the IP version lowercased"
+    },
+    {
+      "expected": "public://ip4?via=Ethernet",
+      "url": "public://ip4?via=Ethernet",
+      "why": "public takes via"
+    },
+    {
+      "expected": null,
+      "url": "public://ip4?family=ip6",
+      "why": "the host fixes the family"
+    },
+    {
+      "expected": null,
+      "url": "public://ip5",
+      "why": "ip4 or ip6 only"
+    },
+    {
+      "expected": "cpu://",
+      "url": "CPU://",
+      "why": "a local Probe"
+    },
+    {
+      "expected": null,
+      "url": "cpu://x",
+      "why": "cpu takes no host"
+    },
+    {
+      "expected": null,
+      "url": "cpu://?via=Ethernet",
+      "why": "local Probes take no parameters"
+    },
+    {
+      "expected": "disk://all",
+      "url": "disk://",
+      "why": "an empty disk host is all"
+    },
+    {
+      "expected": "disk://PhysicalDrive1",
+      "url": "disk://PhysicalDrive1",
+      "why": "a disk id keeps its case"
+    },
+    {
+      "expected": "net://auto",
+      "url": "net://",
+      "why": "an empty net host is auto"
+    },
+    {
+      "expected": "net://Wi-Fi",
+      "url": "net://Wi-Fi",
+      "why": "an adapter keeps its case"
+    },
+    {
+      "expected": null,
+      "url": "ftp://example.com",
+      "why": "unknown scheme"
+    }
+  ],
+  "description": "Each url normalizes to expected, or is refused when expected is null (rules/probe.md, Normalizing). dns defaults are defaults.json's: dns_query_name cloudflare.com, type A.",
+  "name": "normalize"
+}

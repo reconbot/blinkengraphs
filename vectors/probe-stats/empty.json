@@ -1,9 +1,10 @@
 {
   "description": "No results in the window: the Probe has no stats",
   "expected": null,
+  "interval_s": 1,
   "name": "empty",
   "now": 1800000000,
   "raw_s": 900,
-  "results": [],
-  "window_s": 30
+  "recent_window_s": 30,
+  "results": []
 }

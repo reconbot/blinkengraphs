@@ -1,38 +1,40 @@
 # Probe Group
 
-A Probe Group is a table of Targets, one row each, with what to measure on it (`defaults.json` `probe_group.targets`). A row's `label`, when set, names the Target in the Panel, such as "Cloudflare IPv4" for `1.1.1.1`. `vectors/probe-group/normalize.json` is the authority: normalizing each case's `targets` must produce `expected` exactly.
+A Probe Group is a name, an on/off switch, a default interval and a list of Probes ([`probe.md`](probe.md)), each with its options. Every config has Diagnostics, built in, and the user's own groups. `defaults.json` `diagnostics` and `probe_groups` hold the defaults; the one user group, "Default", starts empty.
 
-## Normalizing
+## User groups
 
-Every platform normalizes a group when it loads one and before it saves one, so a hand-edited or older config can't measure a Target twice or send a Probe that can't work.
+Users add, remove and reorder Probes in their own groups. A group lists a URL once: an editor refuses a URL already in the group, naming its row, and loading a config keeps the first of any repeats.
 
-1. **Target text.** Trimmed and lowercased. An IP literal is written in its canonical form ([RFC 5952](https://www.rfc-editor.org/rfc/rfc5952) for IPv6), so `2606:4700:4700:0:0:0:0:1111` becomes `2606:4700:4700::1111`.
-2. **One row per Target.** Rows with the same Target text merge into the first one, in its place: `icmp`, `dns`, `https` and `trace` are true when any row's is; `tcp`, `udp` and `label` take the first non-null.
-3. **`system-dns` measures DNS only.** It has no address, so `icmp`, `https` and `trace` become false and `tcp` and `udp` null.
-4. **`gateway` sends no HTTPS.** A home router's certificate can't be checked, so every request would fail: `https` becomes false.
+## Diagnostics
 
-A Target editor refuses a Target already in the group, naming the row that has it.
+Diagnostics is the group the Verdict reads ([`verdict.md`](verdict.md)). Its members are fixed, one per role: they can't be added or removed, and each can be switched off. A member's host, parameters and options can be changed, except its family, which its role fixes. Platforms keep members in the table's order, which Verdict ties follow.
 
-## The HTTPS Probe
+| Role | Default URL | Family |
+|---|---|---|
+| `gateway` | `icmp://gateway` | auto |
+| `icmp-ip4` | `icmp://1.1.1.1` | IPv4 |
+| `icmp-ip6` | `icmp://[2606:4700:4700::1111]` | IPv6 |
+| `https-ip4` | `https://1.1.1.1/` | IPv4 |
+| `https-ip6` | `https://[2606:4700:4700::1111]/` | IPv6 |
+| `trace-ip4` | `trace://1.1.1.1` | IPv4 |
+| `trace-ip6` | `trace://[2606:4700:4700::1111]` | IPv6 |
+| `system-dns` | `dns://system` | auto |
+| `direct-dns` | `dns://1.1.1.1` | auto |
+| `captive-portal` | `http://cp.cloudflare.com/generate_204` | auto |
+| `public-ip4` | `public://ip4` | IPv4 |
+| `public-ip6` | `public://ip6` | IPv6 |
+| `cpu` | `cpu://` | |
+| `memory` | `memory://` | |
+| `disk` | `disk://all` | |
+| `net` | `net://auto` | |
 
-A row with `https` sends `https://<target>/`: an IPv6 Target in brackets, an IP Target checked against the certificate's IP addresses, as Cloudflare's for `1.1.1.1` lists them. Each Probe opens a new connection and sends a `HEAD` request, so it measures the TCP handshake, the TLS handshake and the server's answer.
+Where a fixed-family member's host is a name, its URL carries that `family`; an IP literal must be of that family.
 
-- The RTT runs from the start of the connection to the arrival of the response headers.
-- Any HTTP response is a reply, whatever its status: the server answered. The status is recorded, not judged.
-- A TLS handshake or certificate failure records `failed`, which is not a loss ([`probe-stats.md`](probe-stats.md)).
-- No response before the Probe's timeout is a loss.
+**`via`.** Diagnostics has one `via` for all its network members, because the Verdict judges one Link. It is the Followed Adapter: `auto` follows the default route, an adapter name pins it. Each member runs as its URL with that `via`, and `net://auto` follows it too.
 
-## The `system-dns` Probe
+**Off.** Turning Diagnostics off stops every member, and there is no Verdict. The Verdict line reads "Diagnostics off", and a Menu Icon colored by the Verdict draws uncolored.
 
-The `system-dns` DNS Probe measures the lookup an app's first visit to a site waits for: the configured resolver going upstream ([ADR 0004](../docs/adr/0004-system-dns-asks-a-random-name-under-microsoft-com.md)).
+## Shared Probes
 
-- Each Probe resolves `<label>.<system_dns_domain>` through the OS resolver, where `<label>` is 12 fresh random characters from `a`–`z` and `0`–`9`. A name never asked before misses every cache, so the resolver must ask the domain's name servers.
-- Any answer is a reply, NXDOMAIN included. No answer before the Probe's timeout is a loss.
-
-`system_dns_domain` must be a registered domain whose own name servers answer for it. A name under a domain that doesn't exist can be answered from cache once the parent is known missing ([RFC 8020](https://www.rfc-editor.org/rfc/rfc8020)). It also has:
-
-- Name servers run by no operator of a default Probe Group resolver, so no resolver answers from its own zone.
-- No DNSSEC, or compact denial, so a resolver can't synthesize NXDOMAIN from cached proofs ([RFC 8198](https://www.rfc-editor.org/rfc/rfc8198)).
-- No wildcard record, so every random name gets NXDOMAIN.
-
-Other DNS Probes send `dns_query_name` straight to their Target over UDP port 53, where a cached answer measures the path to that resolver.
+One URL with one `via` is one measurement and one History series, whichever groups list it. Each group shows it with its own options. It runs at the shortest interval among the groups that list it and are on, with that interval's timeout.

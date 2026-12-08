@@ -6,50 +6,51 @@
     "loss": 1.0,
     "rtt_ms": null
   },
+  "interval_s": 1,
   "name": "all-lost",
   "now": 1800000000,
   "raw_s": 900,
+  "recent_window_s": 30,
   "results": [
     {
       "at": 1799999991,
-      "rtt_ms": null
+      "status": "failure"
     },
     {
       "at": 1799999992,
-      "rtt_ms": null
+      "status": "failure"
     },
     {
       "at": 1799999993,
-      "rtt_ms": null
+      "status": "failure"
     },
     {
       "at": 1799999994,
-      "rtt_ms": null
+      "status": "failure"
     },
     {
       "at": 1799999995,
-      "rtt_ms": null
+      "status": "failure"
     },
     {
       "at": 1799999996,
-      "rtt_ms": null
+      "status": "failure"
     },
     {
       "at": 1799999997,
-      "rtt_ms": null
+      "status": "failure"
     },
     {
       "at": 1799999998,
-      "rtt_ms": null
+      "status": "failure"
     },
     {
       "at": 1799999999,
-      "rtt_ms": null
+      "status": "failure"
     },
     {
       "at": 1800000000,
-      "rtt_ms": null
+      "status": "failure"
     }
-  ],
-  "window_s": 30
+  ]
 }

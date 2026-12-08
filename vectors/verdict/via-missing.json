@@ -1,0 +1,24 @@
+{
+  "description": "Diagnostics' via names an adapter that is absent: Offline, naming it, while the Local rules still run",
+  "expected": [
+    {
+      "domain": "Offline",
+      "headline": "Ethernet not connected",
+      "severity": "Crit"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "last": {
+          "busy": 12.0
+        },
+        "role": "cpu",
+        "url": "cpu://"
+      }
+    ],
+    "upload_peak_bps": 0.0,
+    "via_missing": "Ethernet"
+  },
+  "name": "via-missing"
+}

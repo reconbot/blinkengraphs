@@ -1,7 +1,94 @@
 {
   "appearance": "system",
-  "captive_portal_url": "http://cp.cloudflare.com/generate_204",
-  "description": "Shared defaults for every platform. Each platform deep-merges its own defaults.override.json over this file (rules/defaults.md). Probe intervals are in ms; a Probe's timeout is min(interval, max_timeout_ms).",
+  "description": "Shared defaults for every platform. Each platform deep-merges its own defaults.override.json over this file (rules/defaults.md). Intervals and timeouts are in ms; a Probe's timeout_ms defaults to min(interval_ms, max_timeout_ms). Probe options left out take the defaults in rules/probe.md.",
+  "diagnostics": {
+    "enabled": true,
+    "interval_ms": 1000,
+    "members": [
+      {
+        "role": "gateway",
+        "url": "icmp://gateway"
+      },
+      {
+        "label": "Cloudflare IPv4",
+        "meter": [
+          "latency",
+          "loss"
+        ],
+        "role": "icmp-ip4",
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "label": "Cloudflare IPv6",
+        "role": "icmp-ip6",
+        "url": "icmp://[2606:4700:4700::1111]"
+      },
+      {
+        "label": "Cloudflare IPv4",
+        "role": "https-ip4",
+        "url": "https://1.1.1.1/"
+      },
+      {
+        "label": "Cloudflare IPv6",
+        "role": "https-ip6",
+        "url": "https://[2606:4700:4700::1111]/"
+      },
+      {
+        "label": "Cloudflare IPv4",
+        "role": "trace-ip4",
+        "url": "trace://1.1.1.1"
+      },
+      {
+        "label": "Cloudflare IPv6",
+        "role": "trace-ip6",
+        "url": "trace://[2606:4700:4700::1111]"
+      },
+      {
+        "label": "System DNS",
+        "role": "system-dns",
+        "url": "dns://system"
+      },
+      {
+        "label": "Cloudflare DNS",
+        "role": "direct-dns",
+        "url": "dns://1.1.1.1"
+      },
+      {
+        "graph": [],
+        "interval_ms": 60000,
+        "label": "Captive portal",
+        "role": "captive-portal",
+        "url": "http://cp.cloudflare.com/generate_204"
+      },
+      {
+        "interval_ms": 300000,
+        "role": "public-ip4",
+        "url": "public://ip4"
+      },
+      {
+        "interval_ms": 300000,
+        "role": "public-ip6",
+        "url": "public://ip6"
+      },
+      {
+        "role": "cpu",
+        "url": "cpu://"
+      },
+      {
+        "role": "memory",
+        "url": "memory://"
+      },
+      {
+        "role": "disk",
+        "url": "disk://all"
+      },
+      {
+        "role": "net",
+        "url": "net://auto"
+      }
+    ],
+    "via": "auto"
+  },
   "dns_query_name": "cloudflare.com",
   "graph_aggregate": "p95",
   "history": {
@@ -29,68 +116,22 @@
     "reverse_dns": true
   },
   "max_timeout_ms": 1000,
-  "primary": {
-    "protocol": "icmp",
-    "target": "1.1.1.1"
-  },
-  "probe_group": {
-    "dns_ms": 1000,
-    "latency_ms": 1000,
-    "name": "Default",
-    "targets": [
-      {
-        "dns": false,
-        "https": false,
-        "icmp": true,
-        "label": null,
-        "target": "gateway",
-        "tcp": null,
-        "trace": false,
-        "udp": null
-      },
-      {
-        "dns": false,
-        "https": true,
-        "icmp": true,
-        "label": "Cloudflare IPv4",
-        "target": "1.1.1.1",
-        "tcp": null,
-        "trace": true,
-        "udp": null
-      },
-      {
-        "dns": false,
-        "https": true,
-        "icmp": true,
-        "label": "Cloudflare IPv6",
-        "target": "2606:4700:4700::1111",
-        "tcp": null,
-        "trace": true,
-        "udp": null
-      },
-      {
-        "dns": true,
-        "https": false,
-        "icmp": false,
-        "label": null,
-        "target": "system-dns",
-        "tcp": null,
-        "trace": false,
-        "udp": null
-      }
-    ],
-    "trace_ms": 1000
-  },
+  "probe_groups": [
+    {
+      "enabled": true,
+      "interval_ms": 1000,
+      "name": "Default",
+      "probes": []
+    }
+  ],
   "public_address": {
     "dns_name": "whoami.cloudflare.com",
     "dns_server": "ns3.cloudflare.com",
     "https_url_ipv4": "https://ipv4.icanhazip.com",
-    "https_url_ipv6": "https://ipv6.icanhazip.com",
-    "refresh_s": 300
+    "https_url_ipv6": "https://ipv6.icanhazip.com"
   },
   "readout_aggregate": "p95",
   "system_dns_domain": "microsoft.com",
-  "system_interval_ms": 1000,
   "theme": {
     "dark": "blinkengraphs",
     "light": "blinkengraphs"
