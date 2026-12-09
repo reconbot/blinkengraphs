@@ -1,5 +1,16 @@
 # Changelog
 
+## [11.0.0](https://github.com/reconbot/blinkengraphs/compare/v10.2.0...v11.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* five Verdict vectors' expected headlines now name URLs, and cpu:// no longer yields kernel or run_queue.
+
+### Features
+
+* Verdict headlines name the member's URL; cpu:// yields busy only ([#76](https://github.com/reconbot/blinkengraphs/issues/76)) ([fd75210](https://github.com/reconbot/blinkengraphs/commit/fd75210058ee22f70edd3a930995b21164c604d7))
+
 ## [10.2.0](https://github.com/reconbot/blinkengraphs/compare/v10.1.0...v10.2.0) (2026-12-08)
 
 
