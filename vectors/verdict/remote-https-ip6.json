@@ -1,0 +1,86 @@
+{
+  "description": "HTTPS to the IPv6 literal fails while ICMP to the same address is fine: the headline names the URL, with an IPv6 host in brackets",
+  "expected": [
+    {
+      "domain": "Remote",
+      "headline": "https://[2606:4700:4700::1111]/ losing 100%, icmp://1.1.1.1 fine: problem is on their side",
+      "severity": "Warn"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "role": "gateway",
+        "stat": {
+          "baseline_ms": 2.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 2.0
+        },
+        "url": "icmp://gateway"
+      },
+      {
+        "role": "icmp-ip4",
+        "stat": {
+          "baseline_ms": 12.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 12.0
+        },
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "role": "icmp-ip6",
+        "stat": {
+          "baseline_ms": 12.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 12.0
+        },
+        "url": "icmp://[2606:4700:4700::1111]"
+      },
+      {
+        "role": "https-ip4",
+        "stat": {
+          "baseline_ms": 30.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 30.0
+        },
+        "url": "https://1.1.1.1/"
+      },
+      {
+        "role": "https-ip6",
+        "stat": {
+          "baseline_ms": 30.0,
+          "jitter_ms": null,
+          "loss": 1.0,
+          "rtt_ms": 30.0
+        },
+        "url": "https://[2606:4700:4700::1111]/"
+      },
+      {
+        "role": "system-dns",
+        "stat": {
+          "baseline_ms": 20.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 20.0
+        },
+        "url": "dns://system"
+      },
+      {
+        "role": "direct-dns",
+        "stat": {
+          "baseline_ms": 12.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 12.0
+        },
+        "url": "dns://1.1.1.1"
+      }
+    ],
+    "upload_peak_bps": 5000000.0
+  },
+  "name": "remote-https-ip6"
+}

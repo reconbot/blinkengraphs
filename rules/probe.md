@@ -12,7 +12,7 @@ A Probe is anything blinkengraphs measures each Round, written as a URL. Its nor
 | `http`, `https` | `https://host[:port]/path` | Any HTTP response, whatever its status | `http_status`, `body_bytes`, version, phase timings; on failure, the TLS or connection error |
 | `trace` | `trace://host` | The host answered this Round ([`hop-trace.md`](hop-trace.md)) | Every Hop's TTL, address and RTT |
 | `public` | `public://ip4`, `public://ip6` | An address was found ([`public-address.md`](public-address.md)) | The reading: state, address, ASN |
-| `cpu` | `cpu://` | Its counters were read | `busy`, `kernel`, `run_queue` |
+| `cpu` | `cpu://` | Its counters were read | `busy` |
 | `memory` | `memory://` | Its counters were read | `pressure`, `commit`, `page_ins` |
 | `disk` | `disk://<id>`, `disk://all` | Its counters were read | Per disk: `busy`, `response_ms` |
 | `net` | `net://<adapter>`, `net://auto` | Its counters were read | `down`, `up` (bytes/s), `errors`, `discards` |
@@ -59,7 +59,7 @@ Options sit outside the URL, so changing one keeps the Probe's History:
 | `timeout_ms` | How long a Round waits for its answer | `min(interval_ms, max_timeout_ms)` |
 | `enabled` | Whether it runs | `true` |
 
-`graph` and `meter` name series: a local Probe's Metrics, or `latency` and `loss` for a network Probe. Each Probe belongs to one Section by scheme: `cpu` to CPU, `memory` to Memory, `disk` to Disk, `net` and `public` to Network, every other network scheme to Latency.
+`graph` and `meter` name series: a local Probe's Metrics, or `latency` and `loss` for a network Probe. A series the Probe doesn't yield is dropped, so an old config naming one still loads. Each Probe belongs to one Section by scheme: `cpu` to CPU, `memory` to Memory, `disk` to Disk, `net` and `public` to Network, every other network scheme to Latency.
 
 ## HTTP and HTTPS
 

@@ -30,7 +30,7 @@ When `path_up` is not `false`, no Gateway or Internet member is present, and `si
 
 A Gateway or Internet member only counts once it has a baseline or has recorded loss.
 
-An Internet member's **family** is its role's: IPv4 for `-ip4`, IPv6 for `-ip6`. Its **host**, named in headlines as `{target}`, `{bad}` and `{good}`, is its URL's host without brackets.
+An Internet member's **family** is its role's: IPv4 for `-ip4`, IPv6 for `-ip6`. Its **host** is its URL's host. Headlines name a member by its URL as written, such as `https://[2606:4700:4700::1111]/`, in `{target}`, `{bad}`, `{good}` and the DNS rule's "{url} answers fine", so a headline says which kind of Probe failed ([ADR 0006](../docs/adr/0006-headlines-name-urls-and-cpu-reports-busy.md)).
 
 ## Offline
 
@@ -83,7 +83,7 @@ When `via_vpn` is `true`, the Gateway is that of the Link carrying the tunnel ([
 
 The other rules are unchanged.
 
-**DNS rule.** A DNS member is bad when its loss ≥ 30% or its RTT > 250 ms. If the `system-dns` member is bad, the Finding is Warn `Dns` "Your DNS server is {slow ({rtt} ms) | losing {loss}}". When the `direct-dns` member is present and fine, the headline ends with "; {host} answers fine", naming its host.
+**DNS rule.** A DNS member is bad when its loss ≥ 30% or its RTT > 250 ms. If the `system-dns` member is bad, the Finding is Warn `Dns` "Your DNS server is {slow ({rtt} ms) | losing {loss}}". When the `direct-dns` member is present and fine, the headline ends with "; {url} answers fine", naming its URL.
 
 ## Local rules
 

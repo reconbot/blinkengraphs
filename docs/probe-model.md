@@ -133,7 +133,7 @@ The Metrics become Probes as well. Diagnostics holds CPU, memory, disk and netwo
 
 | URL | Yields |
 |---|---|
-| `cpu://` | busy, kernel, run queue |
+| `cpu://` | busy (kernel and run queue until [ADR 0006](adr/0006-headlines-name-urls-and-cpu-reports-busy.md)) |
 | `memory://` | pressure, commit charge, page-ins |
 | `disk://<id>`, `disk://all` | busy, response time |
 | `net://auto`, `net://<adapter>` | one interface's down and up bytes/s, errors and discards; `auto` follows the default route |
@@ -185,7 +185,7 @@ Both default per scheme, so a new config looks as it does today.
 These were not put to the owner; each is the smallest rule that kept a vector meaningful.
 
 - **Rule 6 compares hosts.** Fixed roles put ICMP and HTTPS on one host, so "1.1.1.1 losing 40%, 1.1.1.1 fine" became possible. `{good}` must have another host; otherwise rule 6 doesn't fire (`vectors/verdict/remote-same-host.json`).
-- **Headlines name hosts.** `{target}`, `{bad}`, `{good}` and the DNS rule's "{host} answers fine" are the member's URL host, not its label.
+- **Headlines name hosts.** `{target}`, `{bad}`, `{good}` and the DNS rule's "{host} answers fine" are the member's URL host, not its label. [ADR 0006](adr/0006-headlines-name-urls-and-cpu-reports-busy.md) changed them to the URL.
 - **Internet roles** are the ICMP and HTTPS members. Hop Trace and Public Address members feed the Panel only, as before.
 - **Verdict vectors** became the `diagnostics` input shape. Extra hosts the old vectors carried (8.8.8.8, 9.9.9.9, 2620:fe::fe) were dropped, except where a vector needs a second host: `remote-loss` points the ICMP member at 8.8.8.8, `isp-loss-tie` points the HTTPS member at 9.9.9.9.
 - **`https-failed-portal`** became `captive-portal-redirect`: the Captive-portal member's 302 alone says portal.
