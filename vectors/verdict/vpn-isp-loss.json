@@ -2,7 +2,7 @@
   "expected": [
     {
       "domain": "Vpn",
-      "headline": "1.1.1.1 losing 25% through VPN: VPN or its exit problem",
+      "headline": "icmp://1.1.1.1 losing 25% through VPN: VPN or its exit problem",
       "severity": "Crit"
     }
   ],

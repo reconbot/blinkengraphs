@@ -2,7 +2,7 @@
   "expected": [
     {
       "domain": "Dns",
-      "headline": "Your DNS server is slow (600 ms); 1.1.1.1 answers fine",
+      "headline": "Your DNS server is slow (600 ms); dns://1.1.1.1 answers fine",
       "severity": "Warn"
     }
   ],
