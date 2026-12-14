@@ -1,0 +1,171 @@
+{
+  "description": "A Pause ends every run and drops every held Finding: after it each rule waits sustain_s again.",
+  "hold_s": 15,
+  "name": "pause-resets",
+  "steps": [
+    {
+      "at": 0,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 1,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "expected": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "severity": "Crit"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "after_pause": true,
+      "at": 7,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 8,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "expected": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "severity": "Crit"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

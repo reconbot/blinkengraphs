@@ -7,8 +7,8 @@ Evidence: [blinkengraphs-win `docs/research/03-cross-platform.md`](https://githu
 Use separate repositories per platform, each written natively, kept consistent by a shared spec repository rather than a shared code library.
 
 ```
-blinkengraphs-spec      vocabulary, rules, test vectors, design tokens (no code)
-blinkengraphs           Windows: Rust (this repo)
+blinkengraphs           vocabulary, rules, test vectors, design tokens (no code)
+blinkengraphs-win       Windows: Rust
 blinkengraphs-mac       macOS menu bar: Swift + SwiftUI/AppKit
 blinkengraphs-ios       iOS network diagnosis: Swift + SwiftUI + WidgetKit
 ```
@@ -23,7 +23,7 @@ Each app repo pins a tagged spec version, as a git submodule or a SwiftPM packag
   - UniFFI is "a long way from 1.0" and changes in breaking ways.
   - Every shipping example publishes an XCFramework as a SwiftPM binary target and releases the core and the app in lockstep: Signal, Matrix/Element X, Mozilla, Bitwarden.
   - That is a team-sized process for a code budget of about 300 lines.
-- **Footprint is a feature (ADR 0007).** A Rust static library inside a Swift app adds megabytes; the reported figures run from about 1 MB to tens of MB, low confidence. A native Swift implementation adds kilobytes.
+- **Footprint is a feature ([Windows ADR 0007](https://github.com/reconbot/blinkengraphs-win/blob/main/docs/adr/0007-footprint-is-a-feature.md)).** A Rust static library inside a Swift app adds megabytes; the reported figures run from about 1 MB to tens of MB, low confidence. A native Swift implementation adds kilobytes.
 - **The look should be native.** An iStat-grade Mac app means SwiftUI/AppKit. egui would carry Windows' look onto a Mac.
 
 ## What goes in `blinkengraphs-spec`
@@ -42,7 +42,7 @@ Precedent for test vectors shared across languages: the JSON Schema Test Suite, 
 
 ## Per-platform scope
 
-- **Windows (this repo):** everything as built.
+- **Windows:** everything as built.
 - **macOS:**
   - The full Section set from Mach `host_statistics64`, memory-pressure level, `NET_RT_IFLIST2` and IOKit.
   - Unprivileged ICMP.

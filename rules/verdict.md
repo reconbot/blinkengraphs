@@ -42,7 +42,7 @@ When `path_up` is `false`, the only network Finding is Crit `Offline` "No networ
 
 | # | Condition | Finding |
 |---|---|---|
-| 1 | Gateway loss ≥ 50% and every Internet member's loss ≥ 50% | Crit `Lan` "Gateway unreachable: Wi-Fi or LAN problem". Stop evaluating network rules. |
+| 1 | Gateway loss ≥ 50% and every Internet member's loss ≥ 50% | Crit `Lan` "Gateway unreachable: Wi-Fi or LAN problem". Stop evaluating network rules and the DNS rule. |
 | 2 | Gateway loss ≥ 5% | Warn `Lan` "Local network unstable: gateway losing {loss}" |
 | 3 | Best Internet loss ≥ 50% | Crit `Isp` "Gateway OK, internet unreachable: ISP or WAN problem". With no Gateway member: "Internet unreachable, gateway not measured: ISP or WAN problem" |
 | 4 | Every ICMP Internet member's loss ≥ 50% and some HTTPS Internet member's loss < 5% | Warn `IcmpFiltering` "ICMP blocked; TCP gets through: something filters ping" |
@@ -85,7 +85,10 @@ When `via_vpn` is `true`, the Gateway is that of the Link carrying the tunnel ([
 
 The other rules are unchanged.
 
-**DNS rule.** A DNS member is bad when its loss ≥ 30% or its RTT > 250 ms. If the `system-dns` member is bad, the Finding is Warn `Dns` "Your DNS server is {slow ({rtt} ms) | losing {loss}}". When the `direct-dns` member is present and fine, the headline ends with "; {url} answers fine", naming its URL.
+
+## DNS rule
+
+A DNS member is bad when its loss ≥ 30% or its RTT > 250 ms. If the `system-dns` member is bad, the Finding is Warn `Dns` "Your DNS server is {slow ({rtt} ms) | losing {loss}}". When the `direct-dns` member is present and fine, the headline ends with "; {url} answers fine", naming its URL.
 
 ## Local rules
 
@@ -144,10 +147,12 @@ A rule's VPN headline keeps the id of the rule it replaces. All clear has no id:
 Each time the rules run, at time `at` in seconds:
 
 - A rule's **run** is its unbroken series of runs that each gave its Finding; it starts at the first of them. A run of the rules without its Finding ends it.
-- A rule **shows** when its run has lasted `at − start ≥ sustain_s`. `offline`, `captive-portal` and `resuming` show from their first run: the OS reports them, they are not measured. A rule showing and firing shows the Finding it gave this time.
+- A rule **shows** when its run has lasted `at − start ≥ sustain_s`. `offline`, `captive-portal` and `resuming` show from their first run: each reports a state of the network, not a rate that one lost Round or one busy second can push past a threshold. A rule showing and firing shows the Finding it gave this time.
 - A rule that showed and stopped firing is **held**: it keeps showing the last Finding it gave, unchanged, until `at − last ≥ hold_s`, where `last` is the time of its last Finding. Firing again while held makes it show the new Finding at once, without waiting `sustain_s`.
-- When a showing Finding keeps rules from running (`offline` and `resuming` stop the network and DNS rules; `captive-portal` stops the family rules, rules 3–7 and DNS; `gateway-unreachable` stops the other network rules), the Findings those rules hold are dropped: they describe a network that is no longer there.
+- Some rules keep others from running: `offline` and `resuming` stop the network and DNS rules; `captive-portal` stops the family rules, rules 3–7 and DNS; `gateway-unreachable` stops the other network rules and DNS. When such a rule shows and is firing, the Findings the rules it stops still hold are dropped: they describe a network that is no longer there. Until it shows they stay, so an outage doesn't read as All clear while its rule waits `sustain_s`. When it is only held, it is dropped as soon as a rule it stops fires: the network it described is back, and the two never show together.
 
-The Verdict is the showing Findings, sorted as above, ties in the id table's order; with none, Ok `Clear` "All clear". A Pause stops the rules, so a Finding held across one has usually aged past `hold_s` when they resume.
+The Verdict is the showing Findings, sorted as above, ties in the id table's order; with none, Ok `Clear` "All clear".
 
-Each `vectors/verdict-settling/*.json` lists `steps`, each with `at`, the rules' Findings then (`firing`, each with its `rule` id) and the `expected` Verdict. The vector's own `sustain_s` and `hold_s` apply.
+**When the rules run.** Once each Diagnostics interval while measuring, and never during a Pause. `at` comes from a clock that only moves forward, such as the OS's monotonic clock, so changing the wall clock can't stretch or cut a hold. A Pause, or turning Diagnostics off, ends every run and drops every held Finding: after it each rule waits `sustain_s` again, as after a launch.
+
+Each `vectors/verdict-settling/*.json` lists `steps`, each with `at`, the rules' Findings then (`firing`, each with its `rule` id) and the `expected` Verdict. A step with `"after_pause": true` is the first run after a Pause ended. The vector's own `sustain_s` and `hold_s` apply.
