@@ -1,5 +1,16 @@
 # Changelog
 
+## [12.0.0](https://github.com/reconbot/blinkengraphs/compare/v11.0.0...v12.0.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* platforms must apply Settling to the rules' Findings and pass vectors/verdict-settling.
+
+### Features
+
+* the Verdict settles: Findings sustain 5 s before showing and hold 15 s after clearing ([3e4a0ea](https://github.com/reconbot/blinkengraphs/commit/3e4a0ea7b3311991edf4dfea0d1672b31aa1ee24))
+
 ## [11.0.0](https://github.com/reconbot/blinkengraphs/compare/v10.2.0...v11.0.0) (2026-12-09)
 
 
