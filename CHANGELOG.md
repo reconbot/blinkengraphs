@@ -1,5 +1,22 @@
 # Changelog
 
+## [13.0.0](https://github.com/reconbot/blinkengraphs/compare/v12.0.0...v13.0.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* platforms that write machine-readable output must write these records and pass vectors/records; Windows' CLI output changes shape.
+* platforms must apply the new Settling rules and pass the three new vectors.
+
+### Features
+
+* shared records for command lines and exports; the glossary's Surfaces are each platform's own ([55504fb](https://github.com/reconbot/blinkengraphs/commit/55504fb9b32724a2305098954524de60ff7f8f15))
+
+
+### Bug Fixes
+
+* Settling drops held DNS under rule 1, ends a held blocker early, resets at a Pause, and runs on a forward-only clock ([aadffca](https://github.com/reconbot/blinkengraphs/commit/aadffca5621f973f1491eef60528b8dc41551d71))
+
 ## [12.0.0](https://github.com/reconbot/blinkengraphs/compare/v11.0.0...v12.0.0) (2026-12-14)
 
 
