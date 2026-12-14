@@ -51,6 +51,7 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`rules/history.md`](rules/history.md) | Rounds, Raw, Archives, graph ranges and buckets |
 | [`rules/graph-aggregate.md`](rules/graph-aggregate.md) | What a Row holds, and p50/p95/p99/avg/max per graph bucket |
 | [`rules/public-address.md`](rules/public-address.md) | The Public Address per IP version, from a DNS and an HTTPS lookup |
+| [`rules/records.md`](rules/records.md) | Records: results, the Verdict and exported Rows as JSON Lines and CSV, for command lines and exports |
 | [`defaults.json`](defaults.json) | Shared defaults: Diagnostics, Probe Groups, intervals, timeouts and history lengths. Platforms override it per [`rules/defaults.md`](rules/defaults.md) |
 | [`vectors/verdict/`](vectors/verdict/) | Test vectors: inputs and the Findings each platform must produce |
 | [`vectors/verdict-settling/`](vectors/verdict-settling/) | Test vectors: the rules' Findings over time and the Verdict Settling shows |
@@ -60,6 +61,7 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`vectors/hop-display/`](vectors/hop-display/) | Hop table → rows shown, silent runs folded |
 | [`vectors/defaults/`](vectors/defaults/) | Defaults and overrides → merged defaults |
 | [`vectors/sketch/`](vectors/sketch/) | Histogram index, encoding and merged aggregates |
+| [`vectors/records/`](vectors/records/) | Records → JSON and exact CSV lines |
 | [`vectors/meters/`](vectors/meters/) | Meter normalization vectors (network cube root, latency scale) |
 | [`vectors/public-address/`](vectors/public-address/) | Lookup answers → Public Address reading |
 | [`brand/`](brand/) | The app icon (`icon.svg`) every platform renders its formats from |

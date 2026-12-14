@@ -102,27 +102,19 @@ _Avoid_: blame log, process history
 
 **Meter**:
 The always-visible small graph of the series one Section's Probes put on a Meter (their `meter` option).
-_Avoid_: icon (that's one Surface), sparkline, gauge
+_Avoid_: icon, sparkline, gauge
 
 **Surface**:
-Where Meters appear: Tray Icons or the Taskbar Strip. Labeled "Taskbar display" in Settings. The Taskbar Strip is the default.
+Where a platform keeps Meters in view all the time, such as the Windows taskbar or notification area, or the macOS menu bar. Each platform names its own Surfaces in its own glossary; a platform may have none.
 _Avoid_: view
 
-**Tray Icons**:
-The Surface where each Meter is its own notification-area icon.
-_Avoid_: systray, menu-bar item
-
-**Taskbar Strip**:
-The Surface where all Meters sit side by side, docked inside the taskbar. When it is active, a single Menu Icon stays in the tray.
-_Avoid_: deskband, toolbar, overlay
-
-**Menu Icon**:
-The single Tray Icon kept while the Taskbar Strip is attached. It carries the right-click menu and opens the Panel. It shows the app icon (default), the app icon colored by the Verdict, or one Section's Meter.
-_Avoid_: tray button
-
 **Panel**:
-The detail window that opens from any Meter or the hotkey. It shows the Verdict, history graphs, Hop Traces, and the Process Snapshot.
+The detail view that opens from a Meter, a hotkey or the app itself. It shows the Verdict, history graphs, Hop Traces and, where the platform has them, the processes behind the load.
 _Avoid_: popup, dashboard, flyout
+
+**Record**:
+A line a platform writes for scripts and other tools: a result, the Verdict or an exported Row, in one shape on every platform.
+_Avoid_: event, entry, log line
 
 **Appearance**:
 Light or dark: which Theme, the Light Theme or the Dark Theme, and which of its color sets every Surface and the Panel draw with. The user picks System (the default: follow the OS), Light or Dark in Settings. Labeled "Appearance" in Settings.

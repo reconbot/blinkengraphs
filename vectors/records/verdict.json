@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "json": {
+        "at": "2026-12-14T13:00:10Z",
+        "findings": [
+          {
+            "domain": "LocalLoad",
+            "headline": "CPU pinned at 96%",
+            "rule": "cpu-pinned",
+            "severity": "Crit"
+          },
+          {
+            "domain": "LocalLoad",
+            "headline": "Paging heavily: 5.7 MB/s from disk",
+            "rule": "paging",
+            "severity": "Warn"
+          }
+        ],
+        "record": "verdict"
+      },
+      "name": "two findings"
+    },
+    {
+      "json": {
+        "at": "2026-12-14T13:00:11Z",
+        "findings": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ],
+        "record": "verdict"
+      },
+      "name": "all clear has no rule"
+    },
+    {
+      "json": {
+        "at": "2026-12-14T13:00:12Z",
+        "findings": [],
+        "record": "verdict"
+      },
+      "name": "diagnostics off"
+    }
+  ],
+  "description": "Verdict records (records.md, Verdict). JSON only."
+}

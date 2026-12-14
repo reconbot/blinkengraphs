@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "csv": "row,icmp://1.1.1.1#latency,Wi-Fi,192.168.1.1,A1,2026-12-14T13:00:00Z,300,290,10,3770,9,48,0.03333333333333333,13,12,21,40\n",
+      "json": {
+        "archive": "A1",
+        "avg": 13.0,
+        "gateway": "192.168.1.1",
+        "interface": "Wi-Fi",
+        "key": "icmp://1.1.1.1#latency",
+        "loss": 0.03333333333333333,
+        "lost": 10,
+        "max": 48.0,
+        "min": 9.0,
+        "n": 290,
+        "p50": 12.0,
+        "p95": 21.0,
+        "p99": 40.0,
+        "record": "row",
+        "start": "2026-12-14T13:00:00Z",
+        "step_s": 300,
+        "sum": 3770.0
+      },
+      "name": "network row"
+    },
+    {
+      "csv": "row,cpu://#busy,pdp_ip0,,A2,2026-12-14T12:00:00Z,3600,3600,,64800.5,0,100,,18.000138888888888,15,61,92\n",
+      "json": {
+        "archive": "A2",
+        "avg": 18.000138888888888,
+        "interface": "pdp_ip0",
+        "key": "cpu://#busy",
+        "max": 100.0,
+        "min": 0.0,
+        "n": 3600,
+        "p50": 15.0,
+        "p95": 61.0,
+        "p99": 92.0,
+        "record": "row",
+        "start": "2026-12-14T12:00:00Z",
+        "step_s": 3600,
+        "sum": 64800.5
+      },
+      "name": "local row, no gateway field for a cellular Link"
+    },
+    {
+      "csv": "row,icmp://gateway#latency,Ethernet,10.0.0.1,A3,2026-12-14T00:00:00Z,86400,0,4,0,,,1,,,,\n",
+      "json": {
+        "archive": "A3",
+        "gateway": "10.0.0.1",
+        "interface": "Ethernet",
+        "key": "icmp://gateway#latency",
+        "loss": 1.0,
+        "lost": 4,
+        "n": 0,
+        "record": "row",
+        "start": "2026-12-14T00:00:00Z",
+        "step_s": 86400,
+        "sum": 0.0
+      },
+      "name": "a network row with only losses"
+    }
+  ],
+  "description": "Export Rows (records.md, Export Row): each case's json, and its CSV line under the header. min and max are left out with n = 0, as there are no values.",
+  "header": "record,key,interface,gateway,archive,start,step_s,n,lost,sum,min,max,loss,avg,p50,p95,p99\n"
+}
