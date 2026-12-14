@@ -1,0 +1,134 @@
+{
+  "description": "A rule shows once it has fired for sustain_s, with the Finding it gives then.",
+  "hold_s": 15,
+  "name": "sustained-shows",
+  "steps": [
+    {
+      "at": 0,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 5.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 1,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 7.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 8.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 9.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "expected": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 10.0 MB/s from disk",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 10.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "expected": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 11.0 MB/s from disk",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 11.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

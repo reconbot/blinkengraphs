@@ -136,5 +136,9 @@
   "theme": {
     "dark": "blinkengraphs",
     "light": "blinkengraphs"
+  },
+  "verdict": {
+    "hold_s": 15,
+    "sustain_s": 5
   }
 }

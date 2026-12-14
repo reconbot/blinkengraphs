@@ -53,6 +53,7 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`rules/public-address.md`](rules/public-address.md) | The Public Address per IP version, from a DNS and an HTTPS lookup |
 | [`defaults.json`](defaults.json) | Shared defaults: Diagnostics, Probe Groups, intervals, timeouts and history lengths. Platforms override it per [`rules/defaults.md`](rules/defaults.md) |
 | [`vectors/verdict/`](vectors/verdict/) | Test vectors: inputs and the Findings each platform must produce |
+| [`vectors/verdict-settling/`](vectors/verdict-settling/) | Test vectors: the rules' Findings over time and the Verdict Settling shows |
 | [`vectors/probe-url/`](vectors/probe-url/) | Probe URLs → normalized URLs |
 | [`vectors/probe-stats/`](vectors/probe-stats/) | Raw results → Probe stats |
 | [`vectors/hop-trace/`](vectors/hop-trace/) | Hop results → hop table |
