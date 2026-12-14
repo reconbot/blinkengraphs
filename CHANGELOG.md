@@ -1,5 +1,17 @@
 # Changelog
 
+## [13.1.0](https://github.com/reconbot/blinkengraphs/compare/v13.0.0...v13.1.0) (2026-12-14)
+
+
+### Features
+
+* a Result may carry milliseconds and a fractional rtt_ms when timed finer ([bd353a6](https://github.com/reconbot/blinkengraphs/commit/bd353a65f3c7f9f0840865da67c082a0a8dcc32b))
+
+
+### Bug Fixes
+
+* result-finer's header ends in a line break, as the other records vectors' do ([ff60d91](https://github.com/reconbot/blinkengraphs/commit/ff60d9185434f29135c5e5e1eeeeca9d17142370))
+
 ## [13.0.0](https://github.com/reconbot/blinkengraphs/compare/v12.0.0...v13.0.0) (2026-12-14)
 
 
