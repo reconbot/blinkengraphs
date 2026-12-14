@@ -9,7 +9,7 @@ These records are the interface between a platform and whatever reads its output
 - **JSON Lines** (`jsonl`): one JSON object per line, ending in `\n`. A key with no value is left out, not written as `null`. Readers ignore keys they don't know, so a later spec, or a platform, can add keys without breaking them.
 - **CSV**: RFC 4180, a header row naming the columns in the order below, lines ending in `\n`. A field holding a comma, a double quote or a line break is quoted, with inner quotes doubled. An empty field means no value.
 - **Numbers:** a whole number is written without a fraction (`12`, not `12.0`); any other the shortest decimal that reads back as the same f64 (`0.25`).
-- **Times:** `at` and `start` are RFC 3339 in UTC, whole seconds, with a `Z`: `2026-12-14T13:00:01Z`. Results and Rows are timed in whole seconds ([`history.md`](history.md)), so nothing finer exists to write.
+- **Times:** `at` and `start` are RFC 3339 in UTC, whole seconds, with a `Z`: `2026-12-14T13:00:01Z`. Results and Rows are timed in whole seconds ([`history.md`](history.md)), so nothing finer exists to write. A Result timed finer, such as a command line probing faster than once a second, writes milliseconds: `2026-12-14T13:00:01.250Z`. Readers accept both.
 
 ## Result
 
@@ -21,7 +21,7 @@ One per Round of a Probe ([`probe.md`](probe.md), Results): what a command line 
 | `at` | When the Round started |
 | `probe` | The Probe's normalized URL |
 | `status` | `success` or `failure` |
-| `rtt_ms` | On a network success, whole milliseconds ([`probe-stats.md`](probe-stats.md)) |
+| `rtt_ms` | On a network success, whole milliseconds ([`probe-stats.md`](probe-stats.md)); a Result not bound for History, such as a command line's, may keep the fraction it measured |
 | `reason` | On a failure: `timeout`, or the error, such as a TLS failure's |
 | `details` | An object: the scheme's details, below |
 

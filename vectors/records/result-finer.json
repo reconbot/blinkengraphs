@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "csv": "result,2026-12-14T13:00:01.250Z,icmp://1.1.1.1,success,12.345,,\"{\"\"reply_ttl\"\":56}\"\n",
+      "json": {
+        "at": "2026-12-14T13:00:01.250Z",
+        "details": {
+          "reply_ttl": 56
+        },
+        "probe": "icmp://1.1.1.1",
+        "record": "result",
+        "rtt_ms": 12.345,
+        "status": "success"
+      },
+      "name": "icmp success at a quarter second"
+    },
+    {
+      "csv": "result,2026-12-14T13:00:01.750Z,icmp://1.1.1.1,failure,,timeout,{}\n",
+      "json": {
+        "at": "2026-12-14T13:00:01.750Z",
+        "details": {},
+        "probe": "icmp://1.1.1.1",
+        "reason": "timeout",
+        "record": "result",
+        "status": "failure"
+      },
+      "name": "icmp timeout at three quarters"
+    }
+  ],
+  "description": "Result records timed finer than History keeps (records.md, Times; Result rtt_ms): a command line probing faster than once a second.",
+  "header": "record,at,probe,status,rtt_ms,reason,details"
+}
