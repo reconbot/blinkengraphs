@@ -31,7 +31,7 @@ A Theme sets the colors and how graphs are drawn. The user picks two: a Light Th
 
 - `dark` and `light` each hold every color path of `blinkengraphs.tokens.json`, in its format. A Theme has one or both.
 - A Theme set for an Appearance it lacks (by a setting from before 7.0.0, or a file edited by hand) draws its only one: a dark-only Theme stays dark under Light, a light-only one stays light under Dark.
-- `surface.background` is the Panel's background; the Panel and the Strip take every surface color from the Theme. `surface.accent` fills the selected tab and range, with `surface.accent-text` on it.
+- `surface.background` is the Panel's background; the Panel and the platform's Surfaces take every surface color from the Theme. `surface.accent` fills the selected tab and range, with `surface.accent-text` on it.
 - `id` is the file name without `.tokens.json`. A user's Theme whose `id` matches a shipped one is refused, not merged.
 - A color or style path added to the spec later and missing from a Theme takes the blinkengraphs value.
 - A setting naming a Theme that no longer ships (`miami`, `kanagawa`, `nord`, `catppuccin-frappe`, removed in 7.0.0; `tokyo-night`, `atom-one-light`, removed in 8.0.0) draws `blinkengraphs`.

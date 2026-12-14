@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "csv": "result,2026-12-14T13:00:01Z,icmp://1.1.1.1,success,12,,\"{\"\"reply_ttl\"\":56}\"\n",
+      "json": {
+        "at": "2026-12-14T13:00:01Z",
+        "details": {
+          "reply_ttl": 56
+        },
+        "probe": "icmp://1.1.1.1",
+        "record": "result",
+        "rtt_ms": 12,
+        "status": "success"
+      },
+      "name": "icmp success"
+    },
+    {
+      "csv": "result,2026-12-14T13:00:02Z,icmp://1.1.1.1,failure,,timeout,{}\n",
+      "json": {
+        "at": "2026-12-14T13:00:02Z",
+        "details": {},
+        "probe": "icmp://1.1.1.1",
+        "reason": "timeout",
+        "record": "result",
+        "status": "failure"
+      },
+      "name": "icmp timeout"
+    },
+    {
+      "csv": "result,2026-12-14T13:00:03Z,https://example.com/,failure,,\"tls: certificate expired, \"\"example.com\"\"\",{}\n",
+      "json": {
+        "at": "2026-12-14T13:00:03Z",
+        "details": {},
+        "probe": "https://example.com/",
+        "reason": "tls: certificate expired, \"example.com\"",
+        "record": "result",
+        "status": "failure"
+      },
+      "name": "https with a comma in the reason"
+    },
+    {
+      "csv": "result,2026-12-14T13:00:04Z,https://1.1.1.1/,success,31,,\"{\"\"body_bytes\"\":0,\"\"http_status\"\":204,\"\"http_version\"\":\"\"HTTP/1.1\"\",\"\"timings\"\":{\"\"connect\"\":9,\"\"dns\"\":0,\"\"first_byte\"\":30,\"\"tls\"\":18}}\"\n",
+      "json": {
+        "at": "2026-12-14T13:00:04Z",
+        "details": {
+          "body_bytes": 0,
+          "http_status": 204,
+          "http_version": "HTTP/1.1",
+          "timings": {
+            "connect": 9,
+            "dns": 0,
+            "first_byte": 30,
+            "tls": 18
+          }
+        },
+        "probe": "https://1.1.1.1/",
+        "record": "result",
+        "rtt_ms": 31,
+        "status": "success"
+      },
+      "name": "https success"
+    },
+    {
+      "csv": "result,2026-12-14T13:00:05Z,trace://1.1.1.1,success,14,,\"{\"\"hops\"\":[{\"\"address\"\":\"\"192.168.1.1\"\",\"\"rtt_ms\"\":1,\"\"ttl\"\":1},{\"\"ttl\"\":2},{\"\"address\"\":\"\"1.1.1.1\"\",\"\"rtt_ms\"\":14,\"\"ttl\"\":3}]}\"\n",
+      "json": {
+        "at": "2026-12-14T13:00:05Z",
+        "details": {
+          "hops": [
+            {
+              "address": "192.168.1.1",
+              "rtt_ms": 1,
+              "ttl": 1
+            },
+            {
+              "ttl": 2
+            },
+            {
+              "address": "1.1.1.1",
+              "rtt_ms": 14,
+              "ttl": 3
+            }
+          ]
+        },
+        "probe": "trace://1.1.1.1",
+        "record": "result",
+        "rtt_ms": 14,
+        "status": "success"
+      },
+      "name": "trace with a silent hop"
+    },
+    {
+      "csv": "result,2026-12-14T13:00:06Z,memory://,success,,,\"{\"\"commit\"\":62,\"\"page_ins\"\":5734400,\"\"pressure\"\":\"\"normal\"\"}\"\n",
+      "json": {
+        "at": "2026-12-14T13:00:06Z",
+        "details": {
+          "commit": 62,
+          "page_ins": 5734400,
+          "pressure": "normal"
+        },
+        "probe": "memory://",
+        "record": "result",
+        "status": "success"
+      },
+      "name": "memory"
+    },
+    {
+      "csv": "skipped,2026-12-14T13:00:07Z,icmp://gateway,,,unresolved,\n",
+      "json": {
+        "at": "2026-12-14T13:00:07Z",
+        "probe": "icmp://gateway",
+        "reason": "unresolved",
+        "record": "skipped"
+      },
+      "name": "skipped: gateway unresolved"
+    }
+  ],
+  "description": "Result and skipped records (records.md, Result): each case's json, and its CSV line under the header.",
+  "header": "record,at,probe,status,rtt_ms,reason,details\n"
+}

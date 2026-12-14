@@ -33,7 +33,7 @@ Where a fixed-family member's host is a name, its URL carries that `family`; an 
 
 **`via`.** Diagnostics has one `via` for all its network members, because the Verdict judges one Link. It is the Followed Adapter: `auto` follows the default route, an adapter name pins it. Each member runs as its URL with that `via`, and `net://auto` follows it too.
 
-**Off.** Turning Diagnostics off stops every member, and there is no Verdict. The Verdict line reads "Diagnostics off", and a Menu Icon colored by the Verdict draws uncolored.
+**Off.** Turning Diagnostics off stops every member, and there is no Verdict. The Verdict line reads "Diagnostics off", and anything colored by the Verdict draws uncolored.
 
 ## Shared Probes
 
