@@ -28,5 +28,5 @@
     }
   ],
   "description": "Result records timed finer than History keeps (records.md, Times; Result rtt_ms): a command line probing faster than once a second.",
-  "header": "record,at,probe,status,rtt_ms,reason,details"
+  "header": "record,at,probe,status,rtt_ms,reason,details\n"
 }
