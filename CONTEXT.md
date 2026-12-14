@@ -83,8 +83,12 @@ One rule-based conclusion: a Fault Domain, a severity, and a one-line headline.
 _Avoid_: alert, issue, problem
 
 **Verdict**:
-The current Findings, most severe first, drawn from the Diagnostics Probes by their roles; the top one is the headline, such as "Gateway OK, 1.1.1.1 losing 12% → ISP problem".
+The current Findings after Settling, most severe first, drawn from the Diagnostics Probes by their roles; the top one is the headline, such as "Gateway OK, 1.1.1.1 losing 12% → ISP problem".
 _Avoid_: diagnosis, alert, insight
+
+**Settling**:
+How a Finding waits a few seconds of firing before the Verdict shows it, and stays a while after it stops, so a blip doesn't change the Verdict.
+_Avoid_: debounce, hysteresis, smoothing
 
 **Fault Domain**:
 Where the trouble is: Local Load, LAN, Captive Portal (a sign-in page holding back the internet), ISP, DNS, Remote, ICMP Filtering, Self-Saturation (your own traffic filling the link), VPN (the tunnel or its exit), Offline (no network path at all), or Paused (measurements resuming after a Pause, never a fault).

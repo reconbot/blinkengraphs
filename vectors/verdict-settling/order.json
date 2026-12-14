@@ -1,0 +1,157 @@
+{
+  "description": "Showing Findings sort Crit, then Warn, ties in id order.",
+  "hold_s": 15,
+  "name": "order",
+  "steps": [
+    {
+      "at": 0,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        },
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 1,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        },
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        },
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        },
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        },
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "expected": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "severity": "Crit"
+        },
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        },
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

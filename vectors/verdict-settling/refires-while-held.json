@@ -1,0 +1,174 @@
+{
+  "description": "Firing again while held shows the new Finding at once; a severity change shows as it happens.",
+  "hold_s": 15,
+  "name": "refires-while-held",
+  "steps": [
+    {
+      "at": 0,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 1,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "expected": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "expected": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "severity": "Warn"
+        }
+      ],
+      "firing": []
+    },
+    {
+      "at": 8,
+      "expected": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "severity": "Warn"
+        }
+      ],
+      "firing": []
+    },
+    {
+      "at": 9,
+      "expected": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 25%: ISP problem",
+          "severity": "Crit"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 25%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 10,
+      "expected": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 6%: ISP problem",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 6%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

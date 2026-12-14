@@ -1,0 +1,199 @@
+{
+  "description": "A run of the rules without the Finding restarts its sustain.",
+  "hold_s": 15,
+  "name": "gap-restarts-sustain",
+  "steps": [
+    {
+      "at": 0,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 1,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": []
+    },
+    {
+      "at": 5,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 7,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 8,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 9,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 10,
+      "expected": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

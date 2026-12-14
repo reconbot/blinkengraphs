@@ -1,0 +1,59 @@
+{
+  "description": "Offline shows from its first run and is held like any other Finding.",
+  "hold_s": 15,
+  "name": "offline-at-once",
+  "steps": [
+    {
+      "at": 0,
+      "expected": [
+        {
+          "domain": "Offline",
+          "headline": "No network connection",
+          "severity": "Crit"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Offline",
+          "headline": "No network connection",
+          "rule": "offline",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 1,
+      "expected": [
+        {
+          "domain": "Offline",
+          "headline": "No network connection",
+          "severity": "Crit"
+        }
+      ],
+      "firing": []
+    },
+    {
+      "at": 14,
+      "expected": [
+        {
+          "domain": "Offline",
+          "headline": "No network connection",
+          "severity": "Crit"
+        }
+      ],
+      "firing": []
+    },
+    {
+      "at": 15,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": []
+    }
+  ],
+  "sustain_s": 5
+}

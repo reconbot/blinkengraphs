@@ -1,0 +1,84 @@
+{
+  "description": "A rule that fires for less than sustain_s never shows.",
+  "hold_s": 15,
+  "name": "blip-hidden",
+  "steps": [
+    {
+      "at": 0,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 7.1 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 1,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 6.0 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "Paging heavily: 5.2 MB/s from disk",
+          "rule": "paging",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": []
+    },
+    {
+      "at": 4,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": []
+    }
+  ],
+  "sustain_s": 5
+}

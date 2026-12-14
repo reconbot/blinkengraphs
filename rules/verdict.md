@@ -1,6 +1,8 @@
 # Verdict rules
 
-The Verdict is an ordered list of Findings, most severe first, and is never empty. Every platform implements these rules natively. `vectors/verdict/*.json` is the authority: an implementation conforms when, for each vector's `input`, it produces the `expected` Findings with the same `domain`, `severity` and `headline`.
+The Verdict is an ordered list of Findings, most severe first, and is never empty. Every platform implements these rules natively. The rules judge one moment; Settling then turns that moment's Findings into the Verdict shown, so a blip doesn't change it.
+
+`vectors/verdict/*.json` is the authority for the rules: an implementation conforms when, for each vector's `input`, it produces the `expected` Findings with the same `domain`, `severity` and `headline`. `vectors/verdict-settling/*.json` is the authority for Settling (below).
 
 ## Input
 
@@ -109,4 +111,43 @@ They read the `last` of the `cpu`, `memory` and `disk` members: the Metrics of e
 - Milliseconds are rounded to whole numbers.
 - Byte rates use 1000-based units with one decimal above 1 MB (`10.7 MB`).
 
-If no rule fires, the Verdict is a single Ok `Clear` "All clear". Findings are sorted Crit, then Warn, then Ok; ties keep rule order.
+If no rule fires, the rules give a single Ok `Clear` "All clear". Findings are sorted Crit, then Warn, then Ok; ties keep rule order.
+
+## Settling
+
+A rule's Finding shows in the Verdict only once the rule has fired for `sustain_s`, and stays until it has not fired for `hold_s` (`defaults.json` `verdict`: 5 s and 15 s). A one-second spike of paging or a pair of lost Rounds then never reaches the headline, and a fault that flickers on and off reads as one.
+
+Each rule is tracked by its id:
+
+| Id | Rule |
+|---|---|
+| `offline` | Offline, either headline |
+| `resuming` | Resuming |
+| `gateway-unreachable` | 1 |
+| `lan-unstable` | 2 |
+| `captive-portal` | Captive Portal |
+| `ipv6-broken` | IPv6 broken |
+| `ipv4-broken` | IPv4 broken |
+| `internet-unreachable` | 3 |
+| `icmp-filtered` | 4 |
+| `isp-loss` | 5 |
+| `remote-loss` | 6 |
+| `upload-saturated` | 7 |
+| `dns` | DNS |
+| `cpu-pinned` | `busy` ≥ 90% |
+| `memory-exhausted` | `pressure` is `critical` |
+| `paging` | `page_ins` |
+| `disk-saturated` | Disk saturated |
+
+A rule's VPN headline keeps the id of the rule it replaces. All clear has no id: it is what the Verdict shows when nothing does.
+
+Each time the rules run, at time `at` in seconds:
+
+- A rule's **run** is its unbroken series of runs that each gave its Finding; it starts at the first of them. A run of the rules without its Finding ends it.
+- A rule **shows** when its run has lasted `at − start ≥ sustain_s`. `offline`, `captive-portal` and `resuming` show from their first run: the OS reports them, they are not measured. A rule showing and firing shows the Finding it gave this time.
+- A rule that showed and stopped firing is **held**: it keeps showing the last Finding it gave, unchanged, until `at − last ≥ hold_s`, where `last` is the time of its last Finding. Firing again while held makes it show the new Finding at once, without waiting `sustain_s`.
+- When a showing Finding keeps rules from running (`offline` and `resuming` stop the network and DNS rules; `captive-portal` stops the family rules, rules 3–7 and DNS; `gateway-unreachable` stops the other network rules), the Findings those rules hold are dropped: they describe a network that is no longer there.
+
+The Verdict is the showing Findings, sorted as above, ties in the id table's order; with none, Ok `Clear` "All clear". A Pause stops the rules, so a Finding held across one has usually aged past `hold_s` when they resume.
+
+Each `vectors/verdict-settling/*.json` lists `steps`, each with `at`, the rules' Findings then (`firing`, each with its `rule` id) and the `expected` Verdict. The vector's own `sustain_s` and `hold_s` apply.
