@@ -30,7 +30,7 @@ Each app repo pins a tagged spec version, as a git submodule or a SwiftPM packag
 
 | Path | Contents | Consumed as |
 |---|---|---|
-| `CONTEXT.md` | The vocabulary (Section, Metric, Probe, Verdict, Finding, Fault Domain…), moved here from this repo | Read by people and agents; each repo links to it |
+| `CONTEXT.md` | The vocabulary (Section, Metric, Probe, Verdict, Finding, Fault Domain…), moved here from the Windows repo | Read by people and agents; each repo links to it |
 | `rules/verdict.md` | Each Verdict rule in prose: conditions, thresholds, severity, headline template | The authority the code implements |
 | `vectors/verdict/*.json` | Input (Diagnostics members' stats and last results, upload peak) → expected Findings (domain, severity, headline) | Table tests in Rust and Swift |
 | `vectors/verdict-settling/*.json` | Timed steps of the rules' Findings, each with its rule id → expected Verdict after Settling | Table tests in Rust and Swift |
@@ -67,4 +67,4 @@ Precedent for test vectors shared across languages: the JSON Schema Test Suite, 
 ## When to reconsider
 
 - If more than two people maintain the rules, or the rules grow past about 1,000 lines, move `verdict` into a Rust crate with a UniFFI binding and pay the lockstep cost.
-- If the Mac version is meant to be a quick port rather than a native app, it can depend on this repo's crates directly: `tray-icon` + `objc2` + egui. That puts the whole engine into a single shared Rust codebase, at the cost of a non-native Panel.
+- If the Mac version is meant to be a quick port rather than a native app, it can depend on the Windows repo's crates directly: `tray-icon` + `objc2` + egui. That puts the whole engine into a single shared Rust codebase, at the cost of a non-native Panel.
