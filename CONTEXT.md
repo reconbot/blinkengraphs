@@ -83,12 +83,12 @@ One rule-based conclusion: a Fault Domain, a severity, and a one-line headline.
 _Avoid_: alert, issue, problem
 
 **Verdict**:
-The current Findings after Settling, most severe first, drawn from the Diagnostics Probes by their roles; the top one is the headline, such as "Gateway OK, 1.1.1.1 losing 12% → ISP problem".
+The current Findings after Settling, most severe first, drawn from the Diagnostics Probes by their roles; the top one is the headline, such as "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem".
 _Avoid_: diagnosis, alert, insight
 
 **Settling**:
 How a Finding waits a few seconds of firing before the Verdict shows it, and stays a while after it stops, so a blip doesn't change the Verdict.
-_Avoid_: debounce, hysteresis, smoothing
+_Avoid_: debounce, hysteresis, smoothing, Settle Time (that is the network becoming usable)
 
 **Fault Domain**:
 Where the trouble is: Local Load, LAN, Captive Portal (a sign-in page holding back the internet), ISP, DNS, Remote, ICMP Filtering, Self-Saturation (your own traffic filling the link), VPN (the tunnel or its exit), Offline (no network path at all), or Paused (measurements resuming after a Pause, never a fault).
@@ -133,11 +133,15 @@ A named set of colors for Sections, severity, loss and the Panel's surfaces, in 
 _Avoid_: palette, skin, color scheme
 
 **Pause**:
-A stretch of time when blinkengraphs was not measuring: the app suspended or choosing to rest while the machine is idle, the machine asleep, the process killed or not yet started. It lasts until a settle time after measuring resumes, so Probes sent before the network is usable again are not counted. On a desktop that wakes from sleep or starts blinkengraphs at sign-in, it lasts until the Wake Delay ends instead. A Pause is not loss and not Offline (Offline is measured: no network path); History shows it as its own state.
+A stretch of time when blinkengraphs was not measuring: the app suspended or choosing to rest while the machine is idle, the machine asleep, the process killed or not yet started. It lasts until a Settle Time after measuring resumes, so Probes sent before the network is usable again are not counted. On a desktop that wakes from sleep or starts blinkengraphs at sign-in, it lasts until the Wake Delay ends instead. A Pause is not loss and not Offline (Offline is measured: no network path); History shows it as its own state.
 _Avoid_: gap, sleep, downtime, outage
 
+**Settle Time**:
+How long a network takes to become usable again: after measuring resumes, a Pause lasts this much longer, and a new or changed Link waits this long before it is measured. Each platform sets its own. Not Settling, which is about the Verdict.
+_Avoid_: grace period, warm-up
+
 **Wake Delay**:
-The seconds after a desktop wakes from sleep, or starts blinkengraphs at sign-in, when nothing is measured, so the machine starts up without blinkengraphs adding to its load. Part of the Pause; it replaces the settle time there.
+The seconds after a desktop wakes from sleep, or starts blinkengraphs at sign-in, when nothing is measured, so the machine starts up without blinkengraphs adding to its load. Part of the Pause; it replaces the Settle Time there.
 _Avoid_: startup delay, grace, cooldown
 
 **History**:

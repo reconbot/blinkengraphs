@@ -1,0 +1,224 @@
+{
+  "description": "Rule 1 stops the DNS rule, so once it shows, a DNS Finding held from before is dropped.",
+  "hold_s": 15,
+  "name": "gateway-drops-held-dns",
+  "steps": [
+    {
+      "at": 0,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 1,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "expected": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "expected": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "expected": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 7,
+      "expected": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 8,
+      "expected": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 9,
+      "expected": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 10,
+      "expected": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "severity": "Warn"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "expected": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "severity": "Crit"
+        }
+      ],
+      "firing": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}
