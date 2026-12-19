@@ -1,5 +1,12 @@
 # Changelog
 
+## [13.3.0](https://github.com/reconbot/blinkengraphs/compare/v13.2.0...v13.3.0) (2026-12-19)
+
+
+### Features
+
+* the Network View, one layout for the network window on every platform ([#87](https://github.com/reconbot/blinkengraphs/issues/87)) ([715e57b](https://github.com/reconbot/blinkengraphs/commit/715e57b8066bd8a0516e877fee10c71561d63791))
+
 ## [13.2.0](https://github.com/reconbot/blinkengraphs/compare/v13.1.0...v13.2.0) (2026-12-19)
 
 
