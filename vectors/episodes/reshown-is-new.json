@@ -1,0 +1,68 @@
+{
+  "description": "A rule that stops showing and shows again starts a new Episode.",
+  "expected": [
+    {
+      "domain": "Isp",
+      "end": 10,
+      "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+      "open": false,
+      "rule": "isp-loss",
+      "severity": "Warn",
+      "start": 10
+    },
+    {
+      "domain": "Isp",
+      "end": 12,
+      "headline": "Gateway OK, icmp://1.1.1.1 losing 15%: ISP problem",
+      "open": false,
+      "rule": "isp-loss",
+      "severity": "Warn",
+      "start": 12
+    }
+  ],
+  "name": "reshown-is-new",
+  "steps": [
+    {
+      "at": 10,
+      "verdict": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "verdict": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "verdict": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 15%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 13,
+      "verdict": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ]
+}

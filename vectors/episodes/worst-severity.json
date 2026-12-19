@@ -1,0 +1,71 @@
+{
+  "description": "An Episode takes its worst severity, and the headline from the first run it showed at that severity.",
+  "expected": [
+    {
+      "domain": "Isp",
+      "end": 13,
+      "headline": "Gateway OK, icmp://1.1.1.1 losing 23%: ISP problem",
+      "open": false,
+      "rule": "isp-loss",
+      "severity": "Crit",
+      "start": 10
+    }
+  ],
+  "name": "worst-severity",
+  "steps": [
+    {
+      "at": 10,
+      "verdict": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "verdict": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 23%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "verdict": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 31%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 13,
+      "verdict": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 5%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 14,
+      "verdict": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ]
+}
