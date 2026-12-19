@@ -1,0 +1,87 @@
+{
+  "description": "A Pause ends every Episode, even a rule that shows again at once after it; resuming starts none.",
+  "expected": [
+    {
+      "domain": "Offline",
+      "end": 11,
+      "headline": "Offline: no network path",
+      "open": false,
+      "rule": "offline",
+      "severity": "Crit",
+      "start": 10
+    },
+    {
+      "domain": "Offline",
+      "end": 41,
+      "headline": "Offline: no network path",
+      "open": false,
+      "rule": "offline",
+      "severity": "Crit",
+      "start": 40
+    }
+  ],
+  "name": "pause-ends",
+  "steps": [
+    {
+      "at": 10,
+      "verdict": [
+        {
+          "domain": "Offline",
+          "headline": "Offline: no network path",
+          "rule": "offline",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "verdict": [
+        {
+          "domain": "Offline",
+          "headline": "Offline: no network path",
+          "rule": "offline",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "after_pause": true,
+      "at": 40,
+      "verdict": [
+        {
+          "domain": "Paused",
+          "headline": "Resuming measurements",
+          "rule": "resuming",
+          "severity": "Ok"
+        },
+        {
+          "domain": "Offline",
+          "headline": "Offline: no network path",
+          "rule": "offline",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 41,
+      "verdict": [
+        {
+          "domain": "Offline",
+          "headline": "Offline: no network path",
+          "rule": "offline",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 42,
+      "verdict": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ]
+}

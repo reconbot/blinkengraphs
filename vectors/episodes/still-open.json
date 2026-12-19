@@ -1,0 +1,50 @@
+{
+  "description": "A Finding still showing at the last run is an open Episode, its end the last run it showed.",
+  "expected": [
+    {
+      "domain": "LocalLoad",
+      "end": 12,
+      "headline": "CPU pinned at 96%",
+      "open": true,
+      "rule": "cpu-pinned",
+      "severity": "Crit",
+      "start": 10
+    }
+  ],
+  "name": "still-open",
+  "steps": [
+    {
+      "at": 10,
+      "verdict": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "verdict": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "verdict": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    }
+  ]
+}

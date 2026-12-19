@@ -90,6 +90,10 @@ _Avoid_: diagnosis, alert, insight
 How a Finding waits a few seconds of firing before the Verdict shows it, and stays a while after it stops, so a blip doesn't change the Verdict.
 _Avoid_: debounce, hysteresis, smoothing, Settle Time (that is the network becoming usable)
 
+**Episode**:
+One rule's stretch in the Verdict, from the first time it showed to the last, with its worst severity and that moment's headline; what "recent events" lists.
+_Avoid_: event, incident, outage, alert
+
 **Fault Domain**:
 Where the trouble is: Local Load, LAN, Captive Portal (a sign-in page holding back the internet), ISP, DNS, Remote, ICMP Filtering, Self-Saturation (your own traffic filling the link), VPN (the tunnel or its exit), Offline (no network path at all), or Paused (measurements resuming after a Pause, never a fault).
 _Avoid_: root cause, failure type

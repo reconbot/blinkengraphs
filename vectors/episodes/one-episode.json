@@ -1,0 +1,70 @@
+{
+  "description": "A Finding shown from 10 to 12 is one closed Episode; All clear starts none.",
+  "expected": [
+    {
+      "domain": "Isp",
+      "end": 12,
+      "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+      "open": false,
+      "rule": "isp-loss",
+      "severity": "Warn",
+      "start": 10
+    }
+  ],
+  "name": "one-episode",
+  "steps": [
+    {
+      "at": 9,
+      "verdict": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 10,
+      "verdict": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "verdict": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 14%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "verdict": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 9%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 13,
+      "verdict": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "description": "Rules showing at once each have their own Episode, ordered by start, then the Settling id table.",
+  "expected": [
+    {
+      "domain": "Isp",
+      "end": 11,
+      "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+      "open": false,
+      "rule": "isp-loss",
+      "severity": "Warn",
+      "start": 10
+    },
+    {
+      "domain": "LocalLoad",
+      "end": 12,
+      "headline": "CPU pinned at 96%",
+      "open": false,
+      "rule": "cpu-pinned",
+      "severity": "Crit",
+      "start": 10
+    }
+  ],
+  "name": "overlapping",
+  "steps": [
+    {
+      "at": 10,
+      "verdict": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        },
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "verdict": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        },
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "verdict": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 13,
+      "verdict": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ]
+}
