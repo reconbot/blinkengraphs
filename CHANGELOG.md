@@ -1,5 +1,12 @@
 # Changelog
 
+## [13.2.0](https://github.com/reconbot/blinkengraphs/compare/v13.1.0...v13.2.0) (2026-12-19)
+
+
+### Features
+
+* Episodes, each rule's stretch in the settled Verdict, kept as recent events ([#85](https://github.com/reconbot/blinkengraphs/issues/85)) ([9de467c](https://github.com/reconbot/blinkengraphs/commit/9de467cd812821cce699da57bd0a4303aac5b588))
+
 ## [13.1.0](https://github.com/reconbot/blinkengraphs/compare/v13.0.0...v13.1.0) (2026-12-14)
 
 
