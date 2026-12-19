@@ -116,6 +116,10 @@ _Avoid_: view
 The detail view that opens from a Meter, a hotkey or the app itself. It shows the Verdict, history graphs, Hop Traces and, where the platform has them, the processes behind the load.
 _Avoid_: popup, dashboard, flyout
 
+**Network View**:
+The network-only view laid out by `rules/network-view.md`: the Verdict on the network, Networks, Latency, Probes, Public Address and Hop Traces. It is the whole iOS app, and a window of its own on Windows and macOS.
+_Avoid_: dashboard, network tab
+
 **Record**:
 A line a platform writes for scripts and other tools: a result, the Verdict or an exported Row, in one shape on every platform.
 _Avoid_: event, entry, log line
