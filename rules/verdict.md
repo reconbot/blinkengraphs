@@ -54,6 +54,8 @@ When `path_up` is `false`, the only network Finding is Crit `Offline` "No networ
 
 When the captive portal signal is on, after rules 1 and 2: Warn `CaptivePortal` "Sign-in page is blocking the internet". The family rules, rules 3–7 and the DNS rule don't run: a portal explains Internet loss and hijacked DNS. Rule 1 still stops evaluation first, because an unreachable Gateway can't serve a sign-in page.
 
+Wherever a platform shows this Finding, it offers **Sign in**, a button or link that opens the Captive-portal member's URL in the default browser, even with the member off. The portal intercepts that plain-HTTP request as it did the member's, so the browser lands on a fresh sign-in page rather than a redirect whose session may have expired.
+
 ## IPv4 and IPv6
 
 Between rules 2 and 3, when Internet members of both families count:

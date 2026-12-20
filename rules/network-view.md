@@ -6,7 +6,7 @@ Each section shows the default-route Link unless the user picks another in Netwo
 
 ## Sections, top to bottom
 
-1. **Verdict:** the settled Findings ([`verdict.md`](verdict.md)) whose Fault Domain is not Local Load, worst first, each with its headline; with none, the all-clear headline. Names the Link it judges ("Wi-Fi").
+1. **Verdict:** the settled Findings ([`verdict.md`](verdict.md)) whose Fault Domain is not Local Load, worst first, each with its headline; with none, the all-clear headline. Names the Link it judges ("Wi-Fi"). A Captive Portal Finding shows **Sign in** with it.
 2. **Connection:** facts about the default route: its interfaces, IPv4 and IPv6, the Gateway, a VPN, and whether the OS calls the Link metered.
 3. **Networks:** each Link with results in the chosen range, the default route first. Each Link measured now shows its own worst severity and headline; another shows when it was last measured. Picking one shows it in Latency; picking the default route shows it again. A platform that measures one Link at a time still lists the others it measured before.
 4. **Latency:** a graph of every graphed `latency` series of the shown Link, over the ranges in [`history.md`](history.md) ("Graph ranges"), with its route-change markers. **Compare networks** draws one Probe's line per Link instead.
