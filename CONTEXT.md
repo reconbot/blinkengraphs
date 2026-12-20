@@ -120,6 +120,10 @@ _Avoid_: popup, dashboard, flyout
 The network-only view laid out by `rules/network-view.md`: the Verdict on the network, Networks, Latency, Probes, Public Address and Hop Traces. It is the whole iOS app, and a window of its own on Windows and macOS.
 _Avoid_: dashboard, network tab
 
+**Device Tests**:
+A mode the user starts from Settings that logs what the app meets in real use (lifecycle, network changes, the Verdict, the first results after each resume) into one plain-text report to copy and paste back to the developer. Laid out by `rules/device-tests.md`.
+_Avoid_: debug mode, telemetry, diagnostics (Diagnostics is the Probe Group)
+
 **Record**:
 A line a platform writes for scripts and other tools: a result, the Verdict or an exported Row, in one shape on every platform.
 _Avoid_: event, entry, log line
