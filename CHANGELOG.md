@@ -1,5 +1,12 @@
 # Changelog
 
+## [13.4.0](https://github.com/reconbot/blinkengraphs/compare/v13.3.0...v13.4.0) (2026-12-20)
+
+
+### Features
+
+* a Captive Portal Finding offers a Sign in link ([#89](https://github.com/reconbot/blinkengraphs/issues/89)) ([6b477c7](https://github.com/reconbot/blinkengraphs/commit/6b477c70555d2f4a3a27dccd343a1da762032995))
+
 ## [13.3.0](https://github.com/reconbot/blinkengraphs/compare/v13.2.0...v13.3.0) (2026-12-19)
 
 
