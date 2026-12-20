@@ -29,4 +29,4 @@ generated <ISO 8601 time>, recording <on|off>
 - No public address and no hop name. Link kinds, Probe names from the Probe Group and names the user gave stay.
 - The log stays on the device, capped to about a week of use. Nothing is sent anywhere; the person pastes the report where they choose.
 
-Each platform lists its tests, what each confirms and the ADR it sets, in its own `docs/device-tests.md`.
+Each platform lists its tests, what each confirms and the ADR it sets, in a device tests page in its own repo.
