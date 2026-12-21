@@ -1,0 +1,24 @@
+{
+  "description": "Without a Gateway member or a hop table, the line is this device and the target",
+  "expected": [
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "device"
+    },
+    {
+      "loss": 1.0,
+      "rtt_ms": null,
+      "severity": "crit",
+      "stop": "target"
+    }
+  ],
+  "gateway": null,
+  "hops": null,
+  "name": "no-gateway-no-trace",
+  "target": {
+    "loss": 1.0,
+    "rtt_ms": null
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "description": "No hop short of the host is past the home network: no ISP stop",
+  "expected": [
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "device"
+    },
+    {
+      "loss": 0.0,
+      "rtt_ms": 2.0,
+      "severity": "ok",
+      "stop": "gateway"
+    },
+    {
+      "loss": 0.0,
+      "rtt_ms": 5.0,
+      "severity": "ok",
+      "stop": "target"
+    }
+  ],
+  "gateway": {
+    "loss": 0.0,
+    "rtt_ms": 2.0
+  },
+  "hops": [
+    {
+      "addr": "192.168.1.1",
+      "avg_ms": 2.0,
+      "loss": 0,
+      "ttl": 1
+    },
+    {
+      "addr": "10.0.0.1",
+      "avg_ms": 3.0,
+      "loss": 0,
+      "ttl": 2
+    },
+    {
+      "addr": "1.1.1.1",
+      "avg_ms": 5.0,
+      "loss": 0,
+      "ttl": 3
+    }
+  ],
+  "name": "home-only",
+  "target": {
+    "loss": 0.0,
+    "rtt_ms": 5.0
+  }
+}

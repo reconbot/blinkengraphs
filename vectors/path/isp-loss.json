@@ -1,0 +1,71 @@
+{
+  "description": "While the target loses, the ISP stop is the first hop past the home network that loses too",
+  "expected": [
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "device"
+    },
+    {
+      "loss": 0.0,
+      "rtt_ms": 2.0,
+      "severity": "ok",
+      "stop": "gateway"
+    },
+    {
+      "loss": 0.1,
+      "rtt_ms": 20.0,
+      "severity": "warn",
+      "stop": "isp",
+      "ttl": 3
+    },
+    {
+      "loss": 0.12,
+      "rtt_ms": 30.0,
+      "severity": "warn",
+      "stop": "target"
+    }
+  ],
+  "gateway": {
+    "loss": 0.0,
+    "rtt_ms": 2.0
+  },
+  "hops": [
+    {
+      "addr": "192.168.1.1",
+      "avg_ms": 2.0,
+      "loss": 0,
+      "ttl": 1
+    },
+    {
+      "addr": "100.64.0.1",
+      "avg_ms": 8.0,
+      "loss": 0,
+      "ttl": 2
+    },
+    {
+      "addr": "203.0.113.9",
+      "avg_ms": 20.0,
+      "loss": 0.1,
+      "ttl": 3
+    },
+    {
+      "addr": "198.51.100.4",
+      "avg_ms": 25.0,
+      "loss": 0.12,
+      "ttl": 4
+    },
+    {
+      "addr": "1.1.1.1",
+      "avg_ms": 30.0,
+      "loss": 0.12,
+      "ttl": 5
+    }
+  ],
+  "name": "isp-loss",
+  "target": {
+    "loss": 0.12,
+    "rtt_ms": 30.0
+  }
+}

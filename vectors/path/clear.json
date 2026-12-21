@@ -1,0 +1,71 @@
+{
+  "description": "A healthy line: the ISP stop is the first CGNAT hop",
+  "expected": [
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "device"
+    },
+    {
+      "loss": 0.0,
+      "rtt_ms": 2.0,
+      "severity": "ok",
+      "stop": "gateway"
+    },
+    {
+      "loss": 0.0,
+      "rtt_ms": 8.0,
+      "severity": "ok",
+      "stop": "isp",
+      "ttl": 3
+    },
+    {
+      "loss": 0.0,
+      "rtt_ms": 14.0,
+      "severity": "ok",
+      "stop": "target"
+    }
+  ],
+  "gateway": {
+    "loss": 0.0,
+    "rtt_ms": 2.0
+  },
+  "hops": [
+    {
+      "addr": "192.168.1.1",
+      "avg_ms": 2.0,
+      "loss": 0,
+      "ttl": 1
+    },
+    {
+      "addr": null,
+      "avg_ms": null,
+      "loss": 1.0,
+      "ttl": 2
+    },
+    {
+      "addr": "100.64.0.1",
+      "avg_ms": 8.0,
+      "loss": 0,
+      "ttl": 3
+    },
+    {
+      "addr": "203.0.113.9",
+      "avg_ms": 11.0,
+      "loss": 0,
+      "ttl": 4
+    },
+    {
+      "addr": "1.1.1.1",
+      "avg_ms": 14.0,
+      "loss": 0,
+      "ttl": 5
+    }
+  ],
+  "name": "clear",
+  "target": {
+    "loss": 0.0,
+    "rtt_ms": 14.0
+  }
+}

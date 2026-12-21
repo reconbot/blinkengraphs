@@ -1,0 +1,59 @@
+{
+  "description": "Loss from the Gateway on colors the whole line",
+  "expected": [
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "device"
+    },
+    {
+      "loss": 0.5,
+      "rtt_ms": 3.0,
+      "severity": "crit",
+      "stop": "gateway"
+    },
+    {
+      "loss": 0.5,
+      "rtt_ms": 10.0,
+      "severity": "crit",
+      "stop": "isp",
+      "ttl": 2
+    },
+    {
+      "loss": 0.5,
+      "rtt_ms": 40.0,
+      "severity": "crit",
+      "stop": "target"
+    }
+  ],
+  "gateway": {
+    "loss": 0.5,
+    "rtt_ms": 3.0
+  },
+  "hops": [
+    {
+      "addr": "192.168.1.1",
+      "avg_ms": 3.0,
+      "loss": 0.5,
+      "ttl": 1
+    },
+    {
+      "addr": "100.64.0.1",
+      "avg_ms": 10.0,
+      "loss": 0.5,
+      "ttl": 2
+    },
+    {
+      "addr": "1.1.1.1",
+      "avg_ms": 40.0,
+      "loss": 0.5,
+      "ttl": 3
+    }
+  ],
+  "name": "gateway-down",
+  "target": {
+    "loss": 0.5,
+    "rtt_ms": 40.0
+  }
+}
