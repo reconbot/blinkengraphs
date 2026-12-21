@@ -76,6 +76,10 @@ _Avoid_: traceroute (implies one-shot), mtr (name of a tool)
 One router on the path to a Target, identified by its TTL distance and the address that answered.
 _Avoid_: node, router
 
+**Path**:
+One line from this device through the Gateway and the ISP to an Internet Target, each stop in the color of its loss, so where loss starts shows where the fault is. Laid out by `rules/path.md`.
+_Avoid_: route (the OS's default route), trace graph
+
 ### Explaining
 
 **Finding**:
@@ -117,7 +121,7 @@ The detail view that opens from a Meter, a hotkey or the app itself. It shows th
 _Avoid_: popup, dashboard, flyout
 
 **Network View**:
-The network-only view laid out by `rules/network-view.md`: the Verdict on the network, Networks, Latency, Probes, Public Address and Hop Traces. It is the whole iOS app, and a window of its own on Windows and macOS.
+The network-only view laid out by `rules/network-view.md`: the Verdict on the network, the Path, Networks, Latency, Probes, Public Address and Hop Traces. It is the whole iOS app, and a window of its own on Windows and macOS.
 _Avoid_: dashboard, network tab
 
 **Device Tests**:

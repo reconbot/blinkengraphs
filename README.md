@@ -52,6 +52,7 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`rules/graph-aggregate.md`](rules/graph-aggregate.md) | What a Row holds, and p50/p95/p99/avg/max per graph bucket |
 | [`rules/public-address.md`](rules/public-address.md) | The Public Address per IP version, from a DNS and an HTTPS lookup |
 | [`rules/episodes.md`](rules/episodes.md) | Episodes: each rule's stretch in the Verdict, kept as recent events |
+| [`rules/path.md`](rules/path.md) | The Path: this device, the Gateway, the ISP and the target in one line, colored by loss |
 | [`rules/network-view.md`](rules/network-view.md) | The Network View: its sections, their order, and the report it copies |
 | [`rules/records.md`](rules/records.md) | Records: results, the Verdict and exported Rows as JSON Lines and CSV, for command lines and exports |
 | [`defaults.json`](defaults.json) | Shared defaults: Diagnostics, Probe Groups, intervals, timeouts and history lengths. Platforms override it per [`rules/defaults.md`](rules/defaults.md) |
@@ -62,6 +63,7 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`vectors/probe-stats/`](vectors/probe-stats/) | Raw results → Probe stats |
 | [`vectors/hop-trace/`](vectors/hop-trace/) | Hop results → hop table |
 | [`vectors/hop-display/`](vectors/hop-display/) | Hop table → rows shown, silent runs folded |
+| [`vectors/path/`](vectors/path/) | Gateway, target and hop table → the Path's stops |
 | [`vectors/defaults/`](vectors/defaults/) | Defaults and overrides → merged defaults |
 | [`vectors/sketch/`](vectors/sketch/) | Histogram index, encoding and merged aggregates |
 | [`vectors/records/`](vectors/records/) | Records → JSON and exact CSV lines |
