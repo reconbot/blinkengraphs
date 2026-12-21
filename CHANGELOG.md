@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.5.0](https://github.com/reconbot/blinkengraphs/compare/v13.4.0...v13.5.0) (2026-12-21)
+
+
+### Features
+
+* Device Tests, a one-tap real-use log on every platform ([#91](https://github.com/reconbot/blinkengraphs/issues/91)) ([fa40e25](https://github.com/reconbot/blinkengraphs/commit/fa40e25cd7603dee8d6adbc1827d0a0006632c0c))
+* the Path, one line from this device to the internet colored by loss ([#93](https://github.com/reconbot/blinkengraphs/issues/93)) ([a16f20e](https://github.com/reconbot/blinkengraphs/commit/a16f20ea6f3ed0e77c39c6bec3e2ca64e834081b))
+
 ## [13.4.0](https://github.com/reconbot/blinkengraphs/compare/v13.3.0...v13.4.0) (2026-12-20)
 
 
