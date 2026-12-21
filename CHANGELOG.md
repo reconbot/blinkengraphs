@@ -1,5 +1,12 @@
 # Changelog
 
+## [13.6.0](https://github.com/reconbot/blinkengraphs/compare/v13.5.0...v13.6.0) (2026-12-21)
+
+
+### Features
+
+* a cpu Probe's cores series draws one Meter bar per logical CPU ([#94](https://github.com/reconbot/blinkengraphs/issues/94)) ([68ff25a](https://github.com/reconbot/blinkengraphs/commit/68ff25a6716b23f4a81ade8a0c6b9d470a0a8e83))
+
 ## [13.5.0](https://github.com/reconbot/blinkengraphs/compare/v13.4.0...v13.5.0) (2026-12-21)
 
 
