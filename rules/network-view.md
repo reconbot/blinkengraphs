@@ -1,6 +1,6 @@
 # Network View
 
-What the Network View shows, and in what order, on every platform: the iOS app's one screen, and on Windows and macOS a window of its own, opened from the Surface's menu or the Panel. It explains the network only. CPU, memory, disk and their processes stay in the Panel.
+What the Network View shows, and in what order: the iOS app's one screen, which explains the network only. Windows and macOS don't draw it; their Panel's Network tab covers the network beside CPU, memory and disk.
 
 Each section shows the default-route Link unless the user picks another in Networks. A section with nothing to show is left out, not drawn empty.
 

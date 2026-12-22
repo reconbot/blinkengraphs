@@ -121,7 +121,7 @@ The detail view that opens from a Meter, a hotkey or the app itself. It shows th
 _Avoid_: popup, dashboard, flyout
 
 **Network View**:
-The network-only view laid out by `rules/network-view.md`: the Verdict on the network, the Path, Networks, Latency, Probes, Public Address and Hop Traces. It is the whole iOS app, and a window of its own on Windows and macOS.
+The network-only view laid out by `rules/network-view.md`: the Verdict on the network, the Path, Networks, Latency, Probes, Public Address and Hop Traces. It is the whole iOS app. Windows and macOS have the Panel's Network tab instead.
 _Avoid_: dashboard, network tab
 
 **Device Tests**:
