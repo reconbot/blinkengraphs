@@ -59,9 +59,9 @@ Options sit outside the URL, so changing one keeps the Probe's History:
 | `timeout_ms` | How long a Round waits for its answer | `min(interval_ms, max_timeout_ms)` |
 | `enabled` | Whether it runs | `true` |
 
-`graph` and `meter` name series: a local Probe's Metrics, or `latency` and `loss` for a network Probe.
+`graph` and `meter` name series: a local Probe's Metrics, or `latency` and `loss` for a network Probe. A series the Probe doesn't yield is dropped, so an old config naming one still loads. Each Probe belongs to one Section by scheme: `cpu` to CPU, `memory` to Memory, `disk` to Disk, `net` and `public` to Network, every other network scheme to Latency.
 
-`cores` is each logical CPU's busy share over the last Round, in the OS's processor order. It is a Meter series only: History keeps none of it and no graph draws it, so `graph` drops it. A CPU Meter with `cores` on it draws one bar per logical CPU, newest Round only, in place of the scrolling `busy` graph; its readout stays `busy`. Each bar takes the same warn and crit colors as `busy`. A series the Probe doesn't yield is dropped, so an old config naming one still loads. Each Probe belongs to one Section by scheme: `cpu` to CPU, `memory` to Memory, `disk` to Disk, `net` and `public` to Network, every other network scheme to Latency.
+`cores` is each logical CPU's busy share over the last Round, in the OS's processor order. It is always on a CPU Meter, whatever its `meter` lists, and never graphed: History keeps none of it, and `graph` drops it. A CPU Meter draws one bar per logical CPU, newest Round only, in place of the scrolling `busy` graph; its readout stays `busy`. Each bar takes the same warn and crit colors as `busy`. Where a Panel draws `busy`, it may draw the cores behind it.
 
 ## HTTP and HTTPS
 
