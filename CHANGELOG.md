@@ -1,5 +1,14 @@
 # Changelog
 
+## [13.7.0](https://github.com/reconbot/blinkengraphs/compare/v13.6.0...v13.7.0) (2026-12-22)
+
+
+### Features
+
+* a latency graph for each Hop ([#97](https://github.com/reconbot/blinkengraphs/issues/97)) ([6293c5a](https://github.com/reconbot/blinkengraphs/commit/6293c5aebc42bb8518856be91dfbae218aacc716))
+* cores is always on the CPU Meter ([#96](https://github.com/reconbot/blinkengraphs/issues/96)) ([41ca81e](https://github.com/reconbot/blinkengraphs/commit/41ca81e4db60917e4351c3917c616bb3aedf8169))
+* reading one Hop's graph reads every Hop at that sweep ([#99](https://github.com/reconbot/blinkengraphs/issues/99)) ([d5d76ef](https://github.com/reconbot/blinkengraphs/commit/d5d76ef38210feab88e28bf83f691d889870c107))
+
 ## [13.6.0](https://github.com/reconbot/blinkengraphs/compare/v13.5.0...v13.6.0) (2026-12-21)
 
 
