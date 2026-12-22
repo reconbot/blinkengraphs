@@ -38,6 +38,7 @@ Each Hop's row carries a small graph of its latency over the last `hop_window` s
 - The newest sweep is at the right edge, and the width is `hop_window` sweeps even before that many are made.
 - An absent entry breaks the line. A reply with none beside it is a dot.
 - Every Hop in a table shares one vertical scale, from 0 to a round number no lower than the highest RTT drawn, which the table names. A spike then stands as tall at each Hop it passes through, and a Hop's own small jitter doesn't look like one.
+- Where there is a pointer or touch, reading one Hop's graph reads the whole table: every Hop marks that sweep and shows its RTT in it, a dash where the entry is absent, and the table says how many Rounds ago it was.
 
 A latency spike that starts at one Hop and shows at every later one is on the way to that Hop. One that shows at a single middle Hop is that router being slow to answer, not the path. A silent Hop has no graph.
 
