@@ -1,0 +1,93 @@
+{
+  "description": "A spike that starts at hop 2 lines up at hop 3; a timeout keeps its place",
+  "expected": [
+    {
+      "rtts": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "ttl": 1
+    },
+    {
+      "rtts": [
+        5.0,
+        85.0,
+        null
+      ],
+      "ttl": 2
+    },
+    {
+      "rtts": [
+        12.0,
+        92.0,
+        12.0
+      ],
+      "ttl": 3
+    }
+  ],
+  "hop_window": 60,
+  "name": "spike",
+  "ticks": [
+    [
+      {
+        "addr": "192.168.1.1",
+        "reached": false,
+        "rtt_ms": 1.0,
+        "ttl": 1
+      },
+      {
+        "addr": "10.0.0.1",
+        "reached": false,
+        "rtt_ms": 5.0,
+        "ttl": 2
+      },
+      {
+        "addr": "1.1.1.1",
+        "reached": true,
+        "rtt_ms": 12.0,
+        "ttl": 3
+      }
+    ],
+    [
+      {
+        "addr": "192.168.1.1",
+        "reached": false,
+        "rtt_ms": 1.0,
+        "ttl": 1
+      },
+      {
+        "addr": "10.0.0.1",
+        "reached": false,
+        "rtt_ms": 85.0,
+        "ttl": 2
+      },
+      {
+        "addr": "1.1.1.1",
+        "reached": true,
+        "rtt_ms": 92.0,
+        "ttl": 3
+      }
+    ],
+    [
+      {
+        "addr": "192.168.1.1",
+        "reached": false,
+        "rtt_ms": 2.0,
+        "ttl": 1
+      },
+      {
+        "addr": null,
+        "reached": false,
+        "rtt_ms": null,
+        "ttl": 2
+      },
+      {
+        "addr": "1.1.1.1",
+        "reached": true,
+        "rtt_ms": 12.0,
+        "ttl": 3
+      }
+    ]
+  ]
+}

@@ -30,6 +30,17 @@ Per TTL, over that hop's kept results:
 | `last_ms` | The newest result's RTT, absent if it timed out |
 | `best_ms`, `avg_ms`, `worst_ms` | Minimum, mean and maximum of the replies |
 
+## Latency graph
+
+Each Hop's row carries a small graph of its latency over the last `hop_window` sweeps, so a spike shows when it happened and at which Hop it began. `vectors/hop-latency/*.json` is the authority: feeding each vector's `ticks`, one sweep each, must produce the `expected` `rtts` per TTL.
+
+- `rtts` has one entry per sweep the trace has made, up to the last `hop_window`, oldest first. The entry is absent where the Hop timed out or that sweep didn't send its TTL, so every row's entries line up by sweep.
+- The newest sweep is at the right edge, and the width is `hop_window` sweeps even before that many are made.
+- An absent entry breaks the line. A reply with none beside it is a dot.
+- Every Hop in a table shares one vertical scale, from 0 to a round number no lower than the highest RTT drawn, which the table names. A spike then stands as tall at each Hop it passes through, and a Hop's own small jitter doesn't look like one.
+
+A latency spike that starts at one Hop and shows at every later one is on the way to that Hop. One that shows at a single middle Hop is that router being slow to answer, not the path. A silent Hop has no graph.
+
 ## Silent hops
 
 A hop with no `addr` is *silent*: no router has answered at that TTL. Firewalls, VPNs and routers that drop TTL-expired packets leave runs of them, often up to `max_ttl` when the Target is never reached.
