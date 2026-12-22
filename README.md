@@ -71,7 +71,7 @@ Every second, blinkengraphs sends small **Probes** to your router and to a well-
 - **Small footprint:** the Windows app takes about 1% of one CPU core and 21 MB of memory, [measured in CI](https://github.com/reconbot/blinkengraphs-win/actions/workflows/ci.yml).
 - **Command line:** `blinkengraphs status` gives the same answer in a terminal, on [Windows](https://github.com/reconbot/blinkengraphs-win#command-line) and [Mac](https://github.com/reconbot/blinkengraphs-mac#command-line).
 
-Inspired by iStat Menus, MenuMeters, gping and mtr.
+Inspired by [iStat Menus](https://bjango.com/mac/istatmenus/), [MenuMeters](https://github.com/yujitach/MenuMeters), [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizard.nl/mtr/).
 
 ## Repositories
 
