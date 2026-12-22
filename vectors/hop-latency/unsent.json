@@ -1,0 +1,104 @@
+{
+  "description": "A hop only the full sweeps reach is absent in the sweeps between them",
+  "expected": [
+    {
+      "rtts": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ttl": 1
+    },
+    {
+      "rtts": [
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ],
+      "ttl": 2
+    },
+    {
+      "rtts": [
+        null,
+        null,
+        null,
+        12.0
+      ],
+      "ttl": 3
+    }
+  ],
+  "hop_window": 60,
+  "name": "unsent",
+  "ticks": [
+    [
+      {
+        "addr": "192.168.1.1",
+        "reached": false,
+        "rtt_ms": 1.0,
+        "ttl": 1
+      },
+      {
+        "addr": "10.0.0.1",
+        "reached": false,
+        "rtt_ms": 5.0,
+        "ttl": 2
+      },
+      {
+        "addr": null,
+        "reached": false,
+        "rtt_ms": null,
+        "ttl": 3
+      }
+    ],
+    [
+      {
+        "addr": "192.168.1.1",
+        "reached": false,
+        "rtt_ms": 1.0,
+        "ttl": 1
+      },
+      {
+        "addr": "10.0.0.1",
+        "reached": false,
+        "rtt_ms": 6.0,
+        "ttl": 2
+      }
+    ],
+    [
+      {
+        "addr": "192.168.1.1",
+        "reached": false,
+        "rtt_ms": 1.0,
+        "ttl": 1
+      },
+      {
+        "addr": "10.0.0.1",
+        "reached": false,
+        "rtt_ms": 7.0,
+        "ttl": 2
+      }
+    ],
+    [
+      {
+        "addr": "192.168.1.1",
+        "reached": false,
+        "rtt_ms": 1.0,
+        "ttl": 1
+      },
+      {
+        "addr": "10.0.0.1",
+        "reached": false,
+        "rtt_ms": 8.0,
+        "ttl": 2
+      },
+      {
+        "addr": "1.1.1.1",
+        "reached": true,
+        "rtt_ms": 12.0,
+        "ttl": 3
+      }
+    ]
+  ]
+}

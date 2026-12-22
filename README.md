@@ -63,6 +63,7 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`vectors/probe-stats/`](vectors/probe-stats/) | Raw results → Probe stats |
 | [`vectors/hop-trace/`](vectors/hop-trace/) | Hop results → hop table |
 | [`vectors/hop-display/`](vectors/hop-display/) | Hop table → rows shown, silent runs folded |
+| [`vectors/hop-latency/`](vectors/hop-latency/) | Hop Trace sweeps → each Hop's latency graph, lined up by sweep |
 | [`vectors/path/`](vectors/path/) | Gateway, target and hop table → the Path's stops |
 | [`vectors/defaults/`](vectors/defaults/) | Defaults and overrides → merged defaults |
 | [`vectors/sketch/`](vectors/sketch/) | Histogram index, encoding and merged aggregates |

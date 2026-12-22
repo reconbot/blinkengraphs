@@ -13,7 +13,7 @@ Each section shows the default-route Link unless the user picks another in Netwo
 5. **Latency:** a graph of every graphed `latency` series of the shown Link, over the ranges in [`history.md`](history.md) ("Graph ranges"), with its route-change markers. **Compare networks** draws one Probe's line per Link instead.
 6. **Probes:** one card per scheduled network Probe, in Probe Group order: its name, current RTT, loss and jitter ([`probe-stats.md`](probe-stats.md)), and a sparkline over the chosen range. A Probe that sent nothing shows why ([`probe.md`](probe.md), "Results"), such as `denied` or `unresolved`.
 7. **Public Address:** each scheduled `public://` reading ([`public-address.md`](public-address.md)).
-8. **Hop Traces:** one table per `trace://` Probe ([`hop-trace.md`](hop-trace.md)).
+8. **Hop Traces:** one table per `trace://` Probe, each Hop with its latency graph ([`hop-trace.md`](hop-trace.md)).
 
 ## Report
 
