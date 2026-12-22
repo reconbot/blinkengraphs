@@ -17,6 +17,7 @@
 | Term in `CONTEXT.md` | Spec PR first, using the `domain-modeling` skill. Then rename the term in code, UI and docs in each platform repo. |
 | Something one platform needs that the spec lacks | Spec PR first, unless it is a departure for that platform's normal use. |
 | A platform departs from a rule for its normal use ([ADR 0002](adr/0002-platforms-may-depart-for-their-normal-use.md)) | An ADR in that platform's repo naming the rule it replaces; its tests skip any vector that no longer applies, by name. A spec PR follows if every platform would benefit. |
+| An app's install steps, oldest supported OS or way to download | That repo's README and the Download table in the spec README, which people new to blinkengraphs read first. |
 | A repo is added or renamed | Update the Repositories table in every README, the Download table in the spec README, and the roles table above. |
 | Shared conventions (`CLAUDE.md` rules, `.claude/settings.json`) | Apply the same edit to all five repos. The five `.claude/settings.json` files are identical. |
 

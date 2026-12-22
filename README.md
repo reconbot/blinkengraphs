@@ -1,43 +1,93 @@
-# blinkengraphs
+<p align="center"><img src="https://raw.githubusercontent.com/reconbot/blinkengraphs/main/brand/icon.svg" width="96" height="96" alt="blinkengraphs icon: three bars in blue, green and light blue"></p>
 
-Live CPU, memory, disk, network and latency graphs where you can always see them, and a plain-language answer to two questions: **why is my computer slow?** and **why isn't my network responding?** Inspired by iStat Menus, MenuMeters, gping and mtr.
+<h1 align="center">blinkengraphs</h1>
 
-<p>
-  <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/panel-isp-loss-overview.png" height="420" alt="Windows Panel during ISP packet loss">
-  <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/isp-loss-dark-top.png" height="420" alt="iOS during the same ISP packet loss">
+<p align="center"><strong>Is it my computer, my Wi-Fi, or my internet provider?</strong></p>
+
+<p align="center"><a href="#download">Windows</a> · <a href="#download">Mac</a> · <a href="#download">iPhone, iPad and Apple TV</a> · <a href="#how-it-works">How it works</a></p>
+
+When a page won't load or a call breaks up, blinkengraphs tells you where the trouble is in one plain sentence, and shows the graphs behind it. On a computer it sits in the taskbar or menu bar and watches CPU, memory, disk, network and latency. On a phone or TV it checks the network that device is on.
+
+<p align="center">
+  <img align="top" src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/panel-isp-loss-overview.png" height="420" alt="Windows: the verdict reads Gateway OK, 1.1.1.1 losing 23%: ISP problem, above latency graphs">
+  &nbsp;
+  <img align="top" src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/isp-loss-dark-top.png" height="420" alt="iPhone: the same internet provider fault, with the path from phone to internet colored by loss">
 </p>
+
+<p align="center"><sub>The same fault on Windows and iPhone: the router is fine, the internet provider is dropping packets.</sub></p>
 
 ## Download
 
-| Platform | Status | Get it |
+| Platform | Get it | Before you install |
 |---|---|---|
-| **Windows 11** (x64, ARM64) | v1.0 | [Latest release](https://github.com/reconbot/blinkengraphs-win/releases/latest) · [source](https://github.com/reconbot/blinkengraphs-win) |
-| **macOS** (menu bar) | planned | [blinkengraphs-mac](https://github.com/reconbot/blinkengraphs-mac) |
-| **iOS** (network diagnosis) | v1.0, build from source and sideload | [Latest release](https://github.com/reconbot/blinkengraphs-ios/releases/latest) · [source](https://github.com/reconbot/blinkengraphs-ios) |
+| **Windows 11** (Intel, AMD, Arm) | [Download the installer](https://github.com/reconbot/blinkengraphs-win/releases/latest) · [how to install](https://github.com/reconbot/blinkengraphs-win#install) | Signed. No administrator rights needed for a per-user install |
+| **macOS 26** or later (Apple silicon, Intel) | [Download the app](https://github.com/reconbot/blinkengraphs-mac/releases/latest) · [how to install](https://github.com/reconbot/blinkengraphs-mac#install) | Not notarized by Apple: you allow it once in System Settings |
+| **iPhone and iPad**, iOS 18 or later | [Download the IPA](https://github.com/reconbot/blinkengraphs-ios/releases/latest/download/blinkengraphs-unsigned.ipa) · [how to install](https://github.com/reconbot/blinkengraphs-ios#install) | Not on the App Store: you sideload it with your Apple ID |
+| **Apple TV**, tvOS 18 or later | [Build it with Xcode](https://github.com/reconbot/blinkengraphs-ios#building) | No download yet |
+| **Linux** command line | Planned | |
+
+Free, with no account and no telemetry.
+
+## What it tells you
+
+The sentence at the top is the **Verdict**. Some of what it can say:
+
+| Verdict | What it means |
+|---|---|
+| Gateway unreachable: Wi-Fi or LAN problem | Your router isn't answering. The trouble is in your home or office. |
+| Gateway OK, icmp://1.1.1.1 losing 23%: ISP problem | Your router is fine. Your internet provider is dropping traffic. |
+| Upload saturated (10.7 MB/s): 87 ms vs 12 ms normal | Something on your side, such as a backup, is filling the connection. |
+| Your DNS server is slow (412 ms) | Sites are slow to start loading because looking up their names is slow. |
+| Sign-in page is blocking the internet | Hotel or café Wi-Fi is waiting for you to sign in. |
+| CPU pinned at 96% | It's the computer, not the network. Windows and Mac only. |
+| All clear | Nothing it checks is wrong. |
+
+It also recognizes broken IPv4 or IPv6, blocked ping, a VPN fault, a fault at one remote site, and low memory or a busy disk.
 
 ## The apps
 
-Each platform is native and implements this spec ([`docs/cross-platform.md`](docs/cross-platform.md)). The iOS and macOS apps share their Swift rules code through [blinkengraphs-kit](https://github.com/reconbot/blinkengraphs-kit).
-
-| Windows 11 | iOS |
+| Windows | Mac |
 |---|---|
-| Meters in the taskbar or tray, and a Panel with the Verdict, history graphs, Hop Traces and the processes behind CPU, memory, disk and network load. | Network diagnosis while the app is open: the Verdict, latency and loss over 1m to 7d, Target cards, a Hop Trace and the Public Address. No CPU or memory: iOS doesn't expose them. |
-| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/panel-isp-loss-network.png" width="380" alt="Windows Panel, network view"> | <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/range-24h-isp-loss-dark.png" width="220" alt="iOS, 24 hours of latency"> <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/wifi-light-bottom.png" width="220" alt="iOS Hop Trace, light"> |
+| Live graphs in the taskbar or tray. Click one for the Verdict, history and the busiest processes. | The same in the menu bar. |
+| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/panel-cpu-pinned-overview.png" width="340" alt="Windows: CPU pinned at 96%, with the busiest processes"> | <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-mac/ci-screenshots/main/panel-cpu-pinned-overview.png" width="340" alt="Mac: CPU pinned at 96%, with the busiest processes"> |
 
-Screenshots are rendered by each app's CI from demo data.
+| iPhone and iPad | Apple TV |
+|---|---|
+| Network checks while the app is open, on Wi-Fi and cellular. iOS doesn't let apps see system CPU or memory. | The same checks for the network the TV is on, readable from the sofa. |
+| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/cellular-light-top.png" width="220" alt="iPhone on 5G: All clear, with a latency chart"> | <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/tv-wifi-dark-top.png" width="520" alt="Apple TV on Wi-Fi: All clear, with networks and public address"> |
 
-## What it shows
+The graphs are always in view. This is the Windows taskbar, on a dark and a light theme, while an upload fills the connection:
 
-- **Meters:** small always-visible graphs, as tray icons or a strip in the taskbar.
-  ![Taskbar Strip](https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/strip-upload-saturation.png)
-- **Verdict:** names the fault: your LAN or Wi-Fi, your ISP, IPv4 or IPv6 broken, DNS, ping filtering, a remote host, a VPN, a captive portal, your own upload filling the link, or local CPU, memory or disk load.
-- **Probes:** anything written as a URL: ICMP, TCP, DNS, HTTP(S), an mtr-style hop trace, the Public Address, and the machine's CPU, memory, disk and network. Latency is graphed like gping.
-- **Public Address:** your IPv4 and IPv6 as the internet sees them, from two independent lookups.
-- **Footprint:** a feature in its own right. The Windows version uses under 1% of one core, about 16 MB of RAM and a 6.5 MB exe.
+<p align="center"><img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/strip-upload-saturation.png" width="462" alt="Five taskbar graphs: CPU, memory, network, disk and ping, with ping in red"></p>
 
-## This repository
+Screenshots are rendered from demo data by each app's CI on every change, so they show the current version.
 
-The shared spec that keeps every platform consistent. It contains no app code.
+## How it works
+
+Every second, blinkengraphs sends small **Probes** to your router and to a well-known internet address, in several ways: ping, HTTPS, DNS, and a **Hop Trace** that times each router along the way. Comparing which ones fail shows where the fault is. You can add your own Probes, written as URLs such as `https://example.com/` or `icmp://192.168.1.10`.
+
+- **History:** scroll back from the last minute to a year.
+- **Public Address:** your IPv4 and IPv6 as the internet sees them.
+- **Small footprint:** the Windows app takes about 1% of one CPU core and 21 MB of memory, [measured in CI](https://github.com/reconbot/blinkengraphs-win/actions/workflows/ci.yml).
+- **Command line:** `blinkengraphs status` gives the same answer in a terminal, on [Windows](https://github.com/reconbot/blinkengraphs-win#command-line) and [Mac](https://github.com/reconbot/blinkengraphs-mac#command-line).
+
+Inspired by iStat Menus, MenuMeters, gping and mtr.
+
+## Repositories
+
+| Repo | Contents |
+|---|---|
+| [blinkengraphs](https://github.com/reconbot/blinkengraphs) | Start here: what it is, downloads, and the shared spec |
+| [blinkengraphs-win](https://github.com/reconbot/blinkengraphs-win) | Windows 11 app and command line (Rust) |
+| [blinkengraphs-mac](https://github.com/reconbot/blinkengraphs-mac) | macOS menu bar app and command line (Swift) |
+| [blinkengraphs-ios](https://github.com/reconbot/blinkengraphs-ios) | iPhone, iPad and Apple TV app (Swift) |
+| [blinkengraphs-kit](https://github.com/reconbot/blinkengraphs-kit) | Swift package the Apple apps share |
+
+A Linux command line is planned.
+
+## For developers: the spec
+
+This repository holds the shared spec that keeps every platform consistent. It contains no app code: each app is native and implements the spec ([why](docs/cross-platform.md)), pins a tagged version of it, and runs its test vectors in CI. A rule change is a PR here plus one PR per platform ([`docs/sync.md`](docs/sync.md)). Versions are cut by release-please from Conventional Commits; a breaking rule change is a major version.
 
 | Path | Contents |
 |---|---|
@@ -76,10 +126,6 @@ The shared spec that keeps every platform consistent. It contains no app code.
 | [`docs/sync.md`](docs/sync.md) | How a change flows through every repo |
 | [`docs/access-points.md`](docs/access-points.md) | Proposal: diagnosing and avoiding failing Access Points |
 | [`docs/cross-platform.md`](docs/cross-platform.md) | Why each platform is native and they share a spec instead of code |
-
-Platform repos pin a tagged version of this spec and run its vectors in CI. Versions are cut by release-please from Conventional Commits: a breaking rule change is a major version. A rule change is a PR here plus one PR per platform.
-
-Everything here, vectors, fixtures and tokens included, is authored in this repo. Platforms implement it; none generates it.
 
 ## License
 
