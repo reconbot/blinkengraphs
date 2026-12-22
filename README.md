@@ -129,4 +129,4 @@ This repository holds the shared spec that keeps every platform consistent. It c
 
 ## License
 
-MIT OR Apache-2.0
+[MIT](LICENSE)
