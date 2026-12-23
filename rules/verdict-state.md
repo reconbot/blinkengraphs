@@ -21,7 +21,7 @@ Each run of the rules gives the machine:
 - **`diagnostics_on`**, **`paused`**: as above.
 - **`offline`**: the Offline headline, when there is one.
 - **`link`**: Diagnostics' Link.
-- **`evidence`**: whether a Gateway or Internet member has stats ([`probe-stats.md`](probe-stats.md)) that include a Round started since the latest of: the end of the last Pause, the Link's last change, the path's return. Results from before any of those describe another moment or another network. With no Gateway and no Internet member on, `evidence` is `true`: there is nothing to wait for.
+- **`evidence`**: whether a Gateway or Internet member has stats ([`probe-stats.md`](probe-stats.md)) that include a Round started since the latest of: the end of the last Pause, the Link's last change, the path's return. Results from before any of those describe another moment or another network. It is also `true` while the OS reports a captive network (`captive_portal`), which needs no Probe. With no Gateway and no Internet member on it is always `true`: there is nothing to wait for.
 - **`firing`**: the rules' Findings.
 
 ## Transitions
