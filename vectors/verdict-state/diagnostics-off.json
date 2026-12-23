@@ -1,0 +1,67 @@
+{
+  "description": "With Diagnostics off there is no Verdict; on again starts from Checking.",
+  "hold_s": 15,
+  "name": "diagnostics-off",
+  "steps": [
+    {
+      "at": 0,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 1,
+      "diagnostics_on": false,
+      "evidence": true,
+      "expected": {
+        "state": "Off",
+        "verdict": []
+      }
+    },
+    {
+      "at": 2,
+      "diagnostics_on": false,
+      "expected": {
+        "state": "Off",
+        "verdict": []
+      },
+      "paused": true
+    },
+    {
+      "at": 3,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      }
+    }
+  ],
+  "sustain_s": 5
+}

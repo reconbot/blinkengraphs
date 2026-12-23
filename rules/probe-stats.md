@@ -10,7 +10,7 @@ A network Probe's result ([`probe.md`](probe.md), "Results") is `(at, status, rt
 
 A Probe that sends nothing records nothing, so it is not a loss: denied by the OS (for example iOS Local Network Privacy blocking the Gateway), a name that doesn't resolve, or a family its Link can't reach. It then has no stats and is absent from the Verdict input; the platform says why outside the Verdict. IPv6 needs IPv6 on the path. IPv4 needs IPv4, native or translated (464XLAT, NAT64): on an IPv6-only path, an IPv4 send that fails at once for lack of a route marks IPv4 unreachable.
 
-While the OS reports no network path, platforms send no Probes and record nothing; the Verdict reports Offline instead ([`verdict.md`](verdict.md)).
+While the OS reports no network path, platforms send no Probes and record nothing; the Verdict's state is `Offline` instead ([`verdict-state.md`](verdict-state.md)).
 
 A Probe is sent on a Link only if that Link routes its host. A host the Link doesn't route, such as 1.1.1.1 on a split-tunnel VPN that carries only 10.0.0.0/8, is not sent on it and records nothing.
 

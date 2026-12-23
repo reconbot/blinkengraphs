@@ -1,0 +1,165 @@
+{
+  "description": "The Local rules keep running and keep what they hold through Offline and Checking.",
+  "hold_s": 15,
+  "name": "local-rules-go-on",
+  "steps": [
+    {
+      "at": 0,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "LocalLoad",
+            "headline": "CPU pinned at 96%",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "expected": {
+        "state": "Offline",
+        "verdict": [
+          {
+            "domain": "Offline",
+            "headline": "No network connection",
+            "severity": "Crit"
+          },
+          {
+            "domain": "LocalLoad",
+            "headline": "CPU pinned at 96%",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ],
+      "offline": "No network connection"
+    },
+    {
+      "at": 7,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "LocalLoad",
+            "headline": "CPU pinned at 96%",
+            "severity": "Crit"
+          },
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 8,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "LocalLoad",
+            "headline": "CPU pinned at 96%",
+            "severity": "Crit"
+          },
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 9,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "LocalLoad",
+            "headline": "CPU pinned at 96%",
+            "severity": "Crit"
+          }
+        ]
+      }
+    },
+    {
+      "at": 21,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "LocalLoad",
+            "headline": "CPU pinned at 96%",
+            "severity": "Crit"
+          }
+        ]
+      }
+    },
+    {
+      "at": 22,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      }
+    }
+  ],
+  "sustain_s": 5
+}

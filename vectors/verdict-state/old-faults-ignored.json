@@ -1,0 +1,138 @@
+{
+  "description": "Findings from results older than the evidence, as right after the path returns, don't show or start a run.",
+  "hold_s": 15,
+  "name": "old-faults-ignored",
+  "steps": [
+    {
+      "at": 0,
+      "expected": {
+        "state": "Offline",
+        "verdict": [
+          {
+            "domain": "Offline",
+            "headline": "No network connection",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ],
+      "offline": "No network connection"
+    },
+    {
+      "at": 1,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 9,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 10,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Isp",
+            "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

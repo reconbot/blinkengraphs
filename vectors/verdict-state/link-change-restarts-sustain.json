@@ -1,0 +1,156 @@
+{
+  "description": "A rule that fires on both Links starts its sustain_s again on the new one.",
+  "hold_s": 15,
+  "name": "link-change-restarts-sustain",
+  "steps": [
+    {
+      "at": 0,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "link": "wifi"
+    },
+    {
+      "at": 1,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ],
+      "link": "cellular"
+    },
+    {
+      "at": 6,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 9,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 10,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Isp",
+            "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

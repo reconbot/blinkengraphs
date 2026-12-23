@@ -1,6 +1,6 @@
 # Verdict rules
 
-The Verdict is an ordered list of Findings, most severe first, and is never empty. Every platform implements these rules natively. The rules judge one moment; Settling then turns that moment's Findings into the Verdict shown, so a blip doesn't change it.
+The Verdict is an ordered list of Findings, most severe first, and is never empty. Every platform implements these rules natively. The rules judge one moment; Settling then steadies that moment's Findings, so a blip doesn't change them; and the Verdict's state ([`verdict-state.md`](verdict-state.md)) decides whether there is a network to judge at all. The rules therefore assume a network path and measurements.
 
 `vectors/verdict/*.json` is the authority for the rules: an implementation conforms when, for each vector's `input`, it produces the `expected` Findings with the same `domain`, `severity` and `headline`. `vectors/verdict-settling/*.json` is the authority for Settling (below).
 
@@ -8,10 +8,7 @@ The Verdict is an ordered list of Findings, most severe first, and is never empt
 
 - **`diagnostics`**: the Diagnostics members ([`probe-group.md`](probe-group.md)) in role order, each with its `role` and `url`. A network member carries its `stat` ([`probe-stats.md`](probe-stats.md)): `loss` (0–1), `rtt_ms`, `baseline_ms`, `jitter_ms`. A local member, and the Captive-portal member, carry `last`: the details of their last successful result ([`probe.md`](probe.md)). A member that is off or has no stats is absent, as is a `last` member that has never succeeded. With Diagnostics off there is no Verdict at all.
 - **`upload_peak_bps`**: the highest upload rate in the `net` member's History recently. It stands in for the link capacity, which is unknown.
-- **`path_up`**, optional, default `true`: whether the OS reports any usable network path. It is `false` in airplane mode, with every radio off, or with the cable out.
-- **`via_missing`**, optional: the adapter Diagnostics' `via` names, when that adapter is absent.
 - **`via_vpn`**, optional, default `false`: whether the traffic goes through a VPN tunnel, such as a VPN app or a Tailscale exit node.
-- **`since_pause_s`**, optional: seconds since the last Pause ended ([`history.md`](history.md), "Pauses"). Absent when there has been none since launch.
 - **`captive_portal`**, optional, default `false`: the OS reports a captive network.
 
 The network members all run on Diagnostics' Link. Other active Links show their state in the Panel, not in the Verdict.
@@ -19,10 +16,6 @@ The network members all run on Diagnostics' Link. Other active Links show their 
 ## Captive portal signal
 
 A sign-in page holds back the internet when `captive_portal` is `true`, or when the `captive-portal` member's last result has an `http_status` other than 204 or a `body_bytes` other than 0. That member fetches plain HTTP, which a portal can intercept, while it can't answer HTTPS without a certificate error. Nothing else implies a portal: failing HTTPS members don't.
-
-## Resuming
-
-When `path_up` is not `false`, no Gateway or Internet member is present, and `since_pause_s < recent_window_s` (`defaults.json` `history`), the only network Finding is Ok `Paused` "Resuming measurements". No network rule and no DNS rule runs; the Local rules still do. A resume never reads as a fault.
 
 ## Roles
 
@@ -33,10 +26,6 @@ When `path_up` is not `false`, no Gateway or Internet member is present, and `si
 A Gateway or Internet member only counts once it has a baseline or has recorded loss.
 
 An Internet member's **family** is its role's: IPv4 for `-ip4`, IPv6 for `-ip6`. Its **host** is its URL's host. Headlines name a member by its URL as written, such as `https://[2606:4700:4700::1111]/`, in `{target}`, `{bad}`, `{good}` and the DNS rule's "{url} answers fine", so a headline says which kind of Probe failed ([ADR 0006](../docs/adr/0006-headlines-name-urls-and-cpu-reports-busy.md)).
-
-## Offline
-
-When `path_up` is `false`, the only network Finding is Crit `Offline` "No network connection". Otherwise, when `via_missing` is set, it is Crit `Offline` "{via_missing} not connected", such as "Ethernet not connected". Either way no network rule and no DNS rule runs; the Local rules still do.
 
 ## Network rules, in order
 
@@ -126,8 +115,6 @@ Each rule is tracked by its id:
 
 | Id | Rule |
 |---|---|
-| `offline` | Offline, either headline |
-| `resuming` | Resuming |
 | `gateway-unreachable` | 1 |
 | `lan-unstable` | 2 |
 | `captive-portal` | Captive Portal |
@@ -144,17 +131,17 @@ Each rule is tracked by its id:
 | `paging` | `page_ins` |
 | `disk-saturated` | Disk saturated |
 
-A rule's VPN headline keeps the id of the rule it replaces. All clear has no id: it is what the Verdict shows when nothing does.
+A rule's VPN headline keeps the id of the rule it replaces. All clear has no id: it is what a `Judged` Verdict shows when nothing does. A state's own Finding ([`verdict-state.md`](verdict-state.md)) isn't a rule's and never settles, but has an id for Records and Episodes, before these in order: `offline`, `resuming`, `checking`.
 
 Each time the rules run, at time `at` in seconds:
 
 - A rule's **run** is its unbroken series of runs that each gave its Finding; it starts at the first of them. A run of the rules without its Finding ends it.
-- A rule **shows** when its run has lasted `at − start ≥ sustain_s`. `offline`, `captive-portal` and `resuming` show from their first run: each reports a state of the network, not a rate that one lost Round or one busy second can push past a threshold. A rule showing and firing shows the Finding it gave this time.
+- A rule **shows** when its run has lasted `at − start ≥ sustain_s`. `captive-portal` shows from its first run: it reports a state of the network, not a rate that one lost Round or one busy second can push past a threshold. A rule showing and firing shows the Finding it gave this time.
 - A rule that showed and stopped firing is **held**: it keeps showing the last Finding it gave, unchanged, until `at − last ≥ hold_s`, where `last` is the time of its last Finding. Firing again while held makes it show the new Finding at once, without waiting `sustain_s`.
-- Some rules keep others from running: `offline` and `resuming` stop the network and DNS rules; `captive-portal` stops the family rules, rules 3–7 and DNS; `gateway-unreachable` stops the other network rules and DNS. When such a rule shows and is firing, the Findings the rules it stops still hold are dropped: they describe a network that is no longer there. Until it shows they stay, so an outage doesn't read as All clear while its rule waits `sustain_s`. When it is only held, it is dropped as soon as a rule it stops fires: the network it described is back, and the two never show together.
+- Some rules keep others from running: `captive-portal` stops the family rules, rules 3–7 and DNS; `gateway-unreachable` stops the other network rules and DNS. When such a rule shows and is firing, the Findings the rules it stops still hold are dropped: they describe a network that is no longer there. Until it shows they stay, so an outage doesn't read as All clear while its rule waits `sustain_s`. When it is only held, it is dropped as soon as a rule it stops fires: the network it described is back, and the two never show together.
 
-The Verdict is the showing Findings, sorted as above, ties in the id table's order; with none, Ok `Clear` "All clear".
+What Settling shows is the showing Findings, sorted as above, ties in the id table's order; with none, Ok `Clear` "All clear".
 
-**When the rules run.** Once each Diagnostics interval while measuring, and never during a Pause. `at` comes from a clock that only moves forward, such as the OS's monotonic clock, so changing the wall clock can't stretch or cut a hold. A Pause, or turning Diagnostics off, ends every run and drops every held Finding: after it each rule waits `sustain_s` again, as after a launch.
+**When the rules run.** Once each Diagnostics interval while measuring, and never during a Pause. `at` comes from a clock that only moves forward, such as the OS's monotonic clock, so changing the wall clock can't stretch or cut a hold. Entering a state can end runs and drop held Findings (`verdict-state.md`, "Transitions"): each rule then waits `sustain_s` again, as after a launch.
 
 Each `vectors/verdict-settling/*.json` lists `steps`, each with `at`, the rules' Findings then (`firing`, each with its `rule` id) and the `expected` Verdict. A step with `"after_pause": true` is the first run after a Pause ended. The vector's own `sustain_s` and `hold_s` apply.

@@ -9,9 +9,9 @@ Each time the rules run, at `at`, take the Verdict shown, each Finding with its 
 - A rule that shows and has no open Episode **opens** one: `start` and `end` are `at`, and its `severity` and `headline` are the Finding's.
 - A rule that shows and has an open Episode extends it: `end` becomes `at`. A Finding more severe than the Episode's (Crit over Warn) replaces its `severity` and `headline`. One of equal severity changes neither, so the headline is the first at the Episode's worst.
 - A rule with an open Episode that doesn't show **closes** it. Showing again later opens a new one.
-- A Pause ends every open Episode before the first run after it. Settling drops every Finding at a Pause, so a rule that shows again at once, such as `offline`, opens a new Episode.
+- A Pause ends every open Episode before the first run after it. A Pause drops every Finding, so one that shows again right after it, such as `offline`, opens a new Episode.
 
-`resuming` and All clear open none: neither is a fault.
+`resuming`, `checking` ([`verdict-state.md`](verdict-state.md)) and All clear open none: none is a fault.
 
 An Episode's `end` is the last run it showed, so one that showed for a single run has `end = start`. `start` and `end` are Unix seconds; the rules' monotonic clock decides only Settling. `open` is true until it closes. A platform also records the Link the Verdict was drawn from at `start`.
 

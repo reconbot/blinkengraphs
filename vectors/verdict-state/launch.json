@@ -1,0 +1,62 @@
+{
+  "description": "A launch is Paused, then Checking until a Probe has answered. All clear waits for evidence.",
+  "hold_s": 15,
+  "name": "launch",
+  "steps": [
+    {
+      "at": 0,
+      "expected": {
+        "state": "Paused",
+        "verdict": [
+          {
+            "domain": "Paused",
+            "headline": "Resuming measurements",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "paused": true
+    },
+    {
+      "at": 2,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      }
+    }
+  ],
+  "sustain_s": 5
+}

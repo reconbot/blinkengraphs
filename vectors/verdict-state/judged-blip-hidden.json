@@ -1,0 +1,88 @@
+{
+  "description": "Once Judged, a rule that starts to fire waits behind All clear.",
+  "hold_s": 15,
+  "name": "judged-blip-hidden",
+  "steps": [
+    {
+      "at": 0,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 1,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Isp",
+            "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+            "severity": "Warn"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

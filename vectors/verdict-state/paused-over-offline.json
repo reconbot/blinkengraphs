@@ -1,0 +1,50 @@
+{
+  "description": "A Pause comes before Offline, and Offline follows it when the path is down.",
+  "hold_s": 15,
+  "name": "paused-over-offline",
+  "steps": [
+    {
+      "at": 0,
+      "expected": {
+        "state": "Paused",
+        "verdict": [
+          {
+            "domain": "Paused",
+            "headline": "Resuming measurements",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "offline": "No network connection",
+      "paused": true
+    },
+    {
+      "at": 2,
+      "expected": {
+        "state": "Offline",
+        "verdict": [
+          {
+            "domain": "Offline",
+            "headline": "No network connection",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "offline": "No network connection"
+    },
+    {
+      "at": 3,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    }
+  ],
+  "sustain_s": 5
+}
