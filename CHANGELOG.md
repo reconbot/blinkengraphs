@@ -1,5 +1,16 @@
 # Changelog
 
+## [14.0.0](https://github.com/reconbot/blinkengraphs/compare/v13.7.0...v14.0.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* path_up, via_missing and since_pause_s leave the rules' input; vectors/verdict-state/ replaces the vectors that covered them.
+
+### Features
+
+* the Verdict is a state machine that never says all clear unmeasured ([#102](https://github.com/reconbot/blinkengraphs/issues/102)) ([7595c4b](https://github.com/reconbot/blinkengraphs/commit/7595c4b58efd5604c737bb20a628604dbea9dc0e))
+
 ## [13.7.0](https://github.com/reconbot/blinkengraphs/compare/v13.6.0...v13.7.0) (2026-12-22)
 
 
