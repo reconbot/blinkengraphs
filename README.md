@@ -93,6 +93,7 @@ This repository holds the shared spec that keeps every platform consistent. It c
 |---|---|
 | [`CONTEXT.md`](CONTEXT.md) | Vocabulary: Section, Metric, Probe, Verdict, Finding, Fault Domain… |
 | [`rules/verdict.md`](rules/verdict.md) | The Verdict rules |
+| [`rules/verdict-state.md`](rules/verdict-state.md) | The Verdict's five states and what moves it between them |
 | [`rules/probe-stats.md`](rules/probe-stats.md) | Loss, RTT, baseline and jitter from raw Probe results |
 | [`rules/hop-trace.md`](rules/hop-trace.md) | Hop Trace sweeping and the hop table |
 | [`rules/probe.md`](rules/probe.md) | A Probe as a URL: schemes, hosts, parameters, options, results and normalizing |
@@ -108,6 +109,7 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`defaults.json`](defaults.json) | Shared defaults: Diagnostics, Probe Groups, intervals, timeouts and history lengths. Platforms override it per [`rules/defaults.md`](rules/defaults.md) |
 | [`vectors/verdict/`](vectors/verdict/) | Test vectors: inputs and the Findings each platform must produce |
 | [`vectors/verdict-settling/`](vectors/verdict-settling/) | Test vectors: the rules' Findings over time and the Verdict Settling shows |
+| [`vectors/verdict-state/`](vectors/verdict-state/) | Test vectors: the Verdict's state and what it shows, over time |
 | [`vectors/episodes/`](vectors/episodes/) | Test vectors: the Verdict over time and the Episodes it makes |
 | [`vectors/probe-url/`](vectors/probe-url/) | Probe URLs → normalized URLs |
 | [`vectors/probe-stats/`](vectors/probe-stats/) | Raw results → Probe stats |

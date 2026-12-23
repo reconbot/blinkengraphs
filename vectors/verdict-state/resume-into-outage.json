@@ -1,0 +1,123 @@
+{
+  "description": "Every Probe fails after a resume: Checking until the fault has fired for sustain_s, with no All clear in between.",
+  "hold_s": 15,
+  "name": "resume-into-outage",
+  "steps": [
+    {
+      "at": 0,
+      "expected": {
+        "state": "Paused",
+        "verdict": [
+          {
+            "domain": "Paused",
+            "headline": "Resuming measurements",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "paused": true
+    },
+    {
+      "at": 2,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 7,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 8,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Isp",
+            "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "rule": "internet-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

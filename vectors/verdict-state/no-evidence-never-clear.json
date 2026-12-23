@@ -1,0 +1,74 @@
+{
+  "description": "However long no Probe answers or fails, as when none can be sent, the Verdict doesn't turn All clear.",
+  "hold_s": 15,
+  "name": "no-evidence-never-clear",
+  "steps": [
+    {
+      "at": 0,
+      "expected": {
+        "state": "Paused",
+        "verdict": [
+          {
+            "domain": "Paused",
+            "headline": "Resuming measurements",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "paused": true
+    },
+    {
+      "at": 2,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 31,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 46,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 600,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    }
+  ],
+  "sustain_s": 5
+}

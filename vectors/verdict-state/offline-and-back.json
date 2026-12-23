@@ -1,0 +1,116 @@
+{
+  "description": "Offline shows at once, drops what the network rules held, and ends at once when the path returns.",
+  "hold_s": 15,
+  "name": "offline-and-back",
+  "steps": [
+    {
+      "at": 0,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Isp",
+            "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+            "severity": "Warn"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "evidence": true,
+      "expected": {
+        "state": "Offline",
+        "verdict": [
+          {
+            "domain": "Offline",
+            "headline": "No network connection",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ],
+      "offline": "No network connection"
+    },
+    {
+      "at": 7,
+      "expected": {
+        "state": "Offline",
+        "verdict": [
+          {
+            "domain": "Offline",
+            "headline": "No network connection",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "offline": "No network connection"
+    },
+    {
+      "at": 8,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 9,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      }
+    }
+  ],
+  "sustain_s": 5
+}

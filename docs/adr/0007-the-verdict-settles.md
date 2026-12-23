@@ -13,3 +13,5 @@ Settling is its own step after the rules, keyed by a rule id, so the rules stay 
 The owner chose sustain and hold for every rule, 5 s and 15 s, and that a held Finding keeps its last numbers.
 
 Amended 2026-12-14 (spec 13.0.0): a review found gaps. Rule 1 also stops DNS, so it drops a held DNS Finding; a blocker that is only held drops when a rule it stops fires, so "No network connection" never shows beside the network's own Findings; a Pause or Diagnostics off resets Settling; the rules run once per Diagnostics interval on a clock that only moves forward. The owner chose ending the hold early and a full reset at a Pause.
+
+Amended by [ADR 0011](0011-the-verdict-is-a-state-machine.md): Offline and Resuming are states, not rules, and are no longer held.

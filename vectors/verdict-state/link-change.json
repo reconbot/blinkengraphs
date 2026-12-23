@@ -1,0 +1,94 @@
+{
+  "description": "A new Link is Checking until it is measured, and the old Link's fault goes with it.",
+  "hold_s": 15,
+  "name": "link-change",
+  "steps": [
+    {
+      "at": 0,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ],
+      "link": "wifi"
+    },
+    {
+      "at": 5,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Lan",
+            "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "link": "cellular"
+    },
+    {
+      "at": 7,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 8,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      }
+    }
+  ],
+  "sustain_s": 5
+}

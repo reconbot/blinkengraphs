@@ -1,0 +1,49 @@
+{
+  "description": "The adapter Diagnostics' via names is absent: Offline, naming it.",
+  "hold_s": 15,
+  "name": "via-missing",
+  "steps": [
+    {
+      "at": 0,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 1,
+      "expected": {
+        "state": "Offline",
+        "verdict": [
+          {
+            "domain": "Offline",
+            "headline": "Ethernet not connected",
+            "severity": "Crit"
+          }
+        ]
+      },
+      "offline": "Ethernet not connected"
+    },
+    {
+      "at": 2,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    }
+  ],
+  "sustain_s": 5
+}

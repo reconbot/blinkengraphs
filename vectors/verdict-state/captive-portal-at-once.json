@@ -1,0 +1,57 @@
+{
+  "description": "A rule that shows from its first run leaves Checking at once.",
+  "hold_s": 15,
+  "name": "captive-portal-at-once",
+  "steps": [
+    {
+      "at": 0,
+      "expected": {
+        "state": "Paused",
+        "verdict": [
+          {
+            "domain": "Paused",
+            "headline": "Resuming measurements",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "paused": true
+    },
+    {
+      "at": 2,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "CaptivePortal",
+            "headline": "Sign-in page is blocking the internet",
+            "severity": "Warn"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "CaptivePortal",
+          "headline": "Sign-in page is blocking the internet",
+          "rule": "captive-portal",
+          "severity": "Warn"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

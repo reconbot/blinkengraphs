@@ -90,6 +90,10 @@ _Avoid_: alert, issue, problem
 The current Findings after Settling, most severe first, drawn from the Diagnostics Probes by their roles; the top one is the headline, such as "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem".
 _Avoid_: diagnosis, alert, insight
 
+**Verdict State**:
+The one state the Verdict is in: Off, Paused, Offline, Checking (the path is up and nothing can be judged yet) or Judged. Only Judged can say "All clear".
+_Avoid_: status, mode, phase
+
 **Settling**:
 How a Finding waits a few seconds of firing before the Verdict shows it, and stays a while after it stops, so a blip doesn't change the Verdict.
 _Avoid_: debounce, hysteresis, smoothing, Settle Time (that is the network becoming usable)
@@ -99,7 +103,7 @@ One rule's stretch in the Verdict, from the first time it showed to the last, wi
 _Avoid_: event, incident, outage, alert
 
 **Fault Domain**:
-Where the trouble is: Local Load, LAN, Captive Portal (a sign-in page holding back the internet), ISP, DNS, Remote, ICMP Filtering, Self-Saturation (your own traffic filling the link), VPN (the tunnel or its exit), Offline (no network path at all), or Paused (measurements resuming after a Pause, never a fault).
+Where the trouble is: Local Load, LAN, Captive Portal (a sign-in page holding back the internet), ISP, DNS, Remote, ICMP Filtering, Self-Saturation (your own traffic filling the link), VPN (the tunnel or its exit), Offline (no network path at all), Paused (measurements resuming after a Pause, never a fault), or Checking (nothing to judge yet, never a fault).
 _Avoid_: root cause, failure type
 
 **Process Snapshot**:

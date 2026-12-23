@@ -1,0 +1,88 @@
+{
+  "description": "The DNS rule keeps Checking as a network rule does.",
+  "hold_s": 15,
+  "name": "dns-pending",
+  "steps": [
+    {
+      "at": 0,
+      "expected": {
+        "state": "Paused",
+        "verdict": [
+          {
+            "domain": "Paused",
+            "headline": "Resuming measurements",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "paused": true
+    },
+    {
+      "at": 2,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 7,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "Dns",
+            "headline": "Your DNS server is losing 40%",
+            "severity": "Warn"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 40%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}

@@ -1,0 +1,187 @@
+{
+  "description": "A Pause ends every run and drops every held Finding; it shows alone.",
+  "hold_s": 15,
+  "name": "pause-resets",
+  "steps": [
+    {
+      "at": 0,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        },
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "LocalLoad",
+            "headline": "CPU pinned at 96%",
+            "severity": "Crit"
+          },
+          {
+            "domain": "Isp",
+            "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+            "severity": "Warn"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        },
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "evidence": true,
+      "expected": {
+        "state": "Paused",
+        "verdict": [
+          {
+            "domain": "Paused",
+            "headline": "Resuming measurements",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        },
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ],
+      "paused": true
+    },
+    {
+      "at": 8,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        },
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "evidence": true,
+      "expected": {
+        "state": "Checking",
+        "verdict": [
+          {
+            "domain": "Checking",
+            "headline": "Checking the network",
+            "severity": "Ok"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        },
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 13,
+      "evidence": true,
+      "expected": {
+        "state": "Judged",
+        "verdict": [
+          {
+            "domain": "LocalLoad",
+            "headline": "CPU pinned at 96%",
+            "severity": "Crit"
+          },
+          {
+            "domain": "Isp",
+            "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+            "severity": "Warn"
+          }
+        ]
+      },
+      "firing": [
+        {
+          "domain": "LocalLoad",
+          "headline": "CPU pinned at 96%",
+          "rule": "cpu-pinned",
+          "severity": "Crit"
+        },
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Warn"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5
+}
