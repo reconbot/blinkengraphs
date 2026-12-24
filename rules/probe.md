@@ -48,7 +48,7 @@ Local Probes take no parameters.
 
 **`via`.** A Probe of any network scheme, a Hop Trace included, runs on one Link at a time: `auto` follows the default route, an adapter name stays on that adapter whichever carries the default route.
 
-- An adapter goes by the name its platform's user can recognize: its alias on Windows (`Wi-Fi 2`), its interface on Linux and macOS (`en0`), its kind on iOS and tvOS (`Wi-Fi`, `Cellular`, `Ethernet`). An editor offers `auto` and the adapters to pick from.
+- An adapter goes by the name its platform's user can recognize: its alias on Windows (`Wi-Fi 2`), its interface on Linux (`eth0`), its kind on macOS, iOS and tvOS (`Wi-Fi`, `Cellular`, `Ethernet`). An editor offers `auto` and the adapters to pick from.
 - While the named adapter isn't up, the Probe sends nothing. It never falls back to another.
 - A Probe's stats, graph and hop table are those of the Link it runs on, not of the Followed Adapter's, and the Panel names an adapter the user chose.
 
