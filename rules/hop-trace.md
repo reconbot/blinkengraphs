@@ -1,6 +1,6 @@
 # Hop Trace
 
-A Hop Trace is a `trace://` Probe ([`probe.md`](probe.md)): each Round sends one packet per TTL towards its host, in the style of mtr. The Round succeeds when the host answered, with `rtt_ms` the host's RTT, and fails when it didn't; that result feeds the Probe's stats ([`probe-stats.md`](probe-stats.md)) like any other. The hop table below is its details. `vectors/hop-trace/*.json` is the authority: feeding each vector's `ticks` in order must produce the `expected` hop table, to within 0.01.
+A Hop Trace is a `trace://` Probe ([`probe.md`](probe.md)): each Round sends one packet per TTL towards its host, in the style of mtr. The Round succeeds when the host answered, with `rtt_ms` the host's RTT, and fails when it didn't; that result feeds the Probe's stats ([`probe-stats.md`](probe-stats.md)) like any other. The hop table below is its details. Like any Probe it runs on one Link, the default route's or the one its `via` names ([`probe.md`](probe.md), "Parameters"), so a trace on another adapter is another Probe with a hop table of its own. `vectors/hop-trace/*.json` is the authority: feeding each vector's `ticks` in order must produce the `expected` hop table, to within 0.01.
 
 ## Sweeping
 
