@@ -171,7 +171,3 @@ _Avoid_: rollup, RRA, tier
 **Row**:
 The summary of one step of one series in an Archive: its count, losses, sum, min, max and a histogram for percentiles. Written once, when its step ends, and never changed.
 _Avoid_: rollup, bucket, minute, consolidated data point
-
-**Elevated Extras**:
-Measurements that need privileges the app itself never has, such as bytes per process on the network. They come from an optional LocalSystem companion service.
-_Avoid_: admin mode, pro features
