@@ -49,7 +49,7 @@ A platform may add its own keys to `details`, such as the address it resolved or
 | `record` | `skipped` |
 | `at` | When the Round would have started |
 | `probe` | The Probe's normalized URL |
-| `reason` | `denied` (the OS refused, such as Local Network Privacy), `unresolved` (its name or `gateway` didn't resolve), or `no_route` (its Link has no route for its family) |
+| `reason` | `denied` (the OS refused, such as Local Network Privacy), `unresolved` (its name or `gateway` didn't resolve), or `no_route` (its Link has no route for its family, or its `via` adapter is not up) |
 
 CSV columns: `record`, `at`, `probe`, `status`, `rtt_ms`, `reason`, `details`. The `details` field is the object as compact JSON, keys sorted, numbers written as above.
 

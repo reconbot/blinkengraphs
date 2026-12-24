@@ -39,12 +39,18 @@ Query parameters are part of the identity, because they change what is measured:
 | Parameter | Schemes | Values | Default |
 |---|---|---|---|
 | `family` | network, except `public` | `auto`, `ip4`, `ip6` | `auto`: the first address the OS resolver returns, in its [RFC 6724](https://www.rfc-editor.org/rfc/rfc6724) order. An IP literal fixes its own family |
-| `via` | network | `auto`, or an adapter | `auto`: the adapter carrying the default route. A Probe runs on one Link at a time |
+| `via` | network | `auto`, or an adapter | `auto`: the adapter carrying the default route |
 | `name` | `dns`, except `dns://system` | A name | `defaults.json` `dns_query_name` |
 | `type` | `dns` | A record type | `A` |
 | `proto` | `trace` | `icmp`, `tcp:<port>` | `icmp` |
 
 Local Probes take no parameters.
+
+**`via`.** A Probe of any network scheme, a Hop Trace included, runs on one Link at a time: `auto` follows the default route, an adapter name stays on that adapter whichever carries the default route.
+
+- An adapter goes by the name its platform's user can recognize: its alias on Windows (`Wi-Fi 2`), its interface on Linux and macOS (`en0`), its kind on iOS and tvOS (`Wi-Fi`, `Cellular`, `Ethernet`). An editor offers `auto` and the adapters to pick from.
+- While the named adapter isn't up, the Probe sends nothing. It never falls back to another.
+- A Probe's stats, graph and hop table are those of the Link it runs on, not of the Followed Adapter's, and the Panel names an adapter the user chose.
 
 ## Options
 
@@ -83,7 +89,7 @@ Every other `dns://` Probe sends its `name` and `type` straight to its host over
 
 Each Round of a Probe records one result: `at`, `status` (`success` or `failure`), `rtt_ms` on a network success, and its scheme's details. A failure is a timeout or an error: a TLS failure is a failure, with its reason in the details. Stats are in [`probe-stats.md`](probe-stats.md).
 
-A Probe that sends nothing records nothing: denied by the OS (Local Network Privacy), a name that doesn't resolve, or no route for its family on its Link. The platform shows why outside the Verdict.
+A Probe that sends nothing records nothing: denied by the OS (Local Network Privacy), a name that doesn't resolve, a `via` adapter that isn't up, or no route for its family on its Link. The platform shows why outside the Verdict.
 
 ## Normalizing
 

@@ -146,6 +146,16 @@
       "why": "a TCP trace names its port"
     },
     {
+      "expected": "trace://1.1.1.1?via=Cellular",
+      "url": "trace://1.1.1.1?via=Cellular",
+      "why": "a Hop Trace takes via, as every network Probe does"
+    },
+    {
+      "expected": "trace://1.1.1.1",
+      "url": "trace://1.1.1.1?via=auto",
+      "why": "a Hop Trace on the default route drops via"
+    },
+    {
       "expected": null,
       "url": "trace://1.1.1.1?proto=udp",
       "why": "no UDP traces"
