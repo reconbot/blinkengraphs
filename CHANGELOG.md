@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.1.0](https://github.com/reconbot/blinkengraphs/compare/v14.0.0...v14.1.0) (2026-12-25)
+
+
+### Features
+
+* every network Probe, a Hop Trace included, runs on the Link its via names ([#105](https://github.com/reconbot/blinkengraphs/issues/105)) ([e51bf69](https://github.com/reconbot/blinkengraphs/commit/e51bf69146039483c67b39e7778250bd8b53c152))
+
 ## [14.0.0](https://github.com/reconbot/blinkengraphs/compare/v13.7.0...v14.0.0) (2026-12-23)
 
 
