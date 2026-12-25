@@ -24,7 +24,7 @@ When a page won't load or a call breaks up, blinkengraphs tells you where the tr
 | **macOS 26** or later (Apple silicon, Intel) | [Download the app](https://github.com/reconbot/blinkengraphs-mac/releases/latest) · [how to install](https://github.com/reconbot/blinkengraphs-mac#install) | Not notarized by Apple: you allow it once in System Settings |
 | **iPhone and iPad**, iOS 18 or later | [Download the IPA](https://github.com/reconbot/blinkengraphs-ios/releases/latest/download/blinkengraphs-unsigned.ipa) · [how to install](https://github.com/reconbot/blinkengraphs-ios#install) | Not on the App Store: you sideload it with your Apple ID |
 | **Apple TV**, tvOS 18 or later | [Build it with Xcode](https://github.com/reconbot/blinkengraphs-ios#building) | No download yet |
-| **Linux** command line | [Build it with Cargo](https://github.com/reconbot/blinkengraphs-linux#build) | No download yet |
+| **Linux** command line (Intel, AMD, Arm) | [Download the program](https://github.com/reconbot/blinkengraphs-linux/releases/latest) · [how to install](https://github.com/reconbot/blinkengraphs-linux#install) | One file for any distribution. No root needed to run it |
 
 Free, with no account and no telemetry.
 
