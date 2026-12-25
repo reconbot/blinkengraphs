@@ -24,7 +24,7 @@ When a page won't load or a call breaks up, blinkengraphs tells you where the tr
 | **macOS 26** or later (Apple silicon, Intel) | [Download the app](https://github.com/reconbot/blinkengraphs-mac/releases/latest) · [how to install](https://github.com/reconbot/blinkengraphs-mac#install) | Not notarized by Apple: you allow it once in System Settings |
 | **iPhone and iPad**, iOS 18 or later | [Download the IPA](https://github.com/reconbot/blinkengraphs-ios/releases/latest/download/blinkengraphs-unsigned.ipa) · [how to install](https://github.com/reconbot/blinkengraphs-ios#install) | Not on the App Store: you sideload it with your Apple ID |
 | **Apple TV**, tvOS 18 or later | [Build it with Xcode](https://github.com/reconbot/blinkengraphs-ios#building) | No download yet |
-| **Linux** command line | Planned | |
+| **Linux** command line | [Build it with Cargo](https://github.com/reconbot/blinkengraphs-linux#build) | No download yet |
 
 Free, with no account and no telemetry.
 
@@ -69,7 +69,7 @@ Every second, blinkengraphs sends small **Probes** to your router and to a well-
 - **History:** scroll back from the last minute to a year.
 - **Public Address:** your IPv4 and IPv6 as the internet sees them.
 - **Small footprint:** the Windows app takes about 1% of one CPU core and 21 MB of memory, [measured in CI](https://github.com/reconbot/blinkengraphs-win/actions/workflows/ci.yml).
-- **Command line:** `blinkengraphs status` gives the same answer in a terminal, on [Windows](https://github.com/reconbot/blinkengraphs-win#command-line) and [Mac](https://github.com/reconbot/blinkengraphs-mac#command-line).
+- **Command line:** `blinkengraphs status` gives the same answer in a terminal, on [Windows](https://github.com/reconbot/blinkengraphs-win#command-line), [Mac](https://github.com/reconbot/blinkengraphs-mac#command-line) and [Linux](https://github.com/reconbot/blinkengraphs-linux#commands).
 
 Inspired by [iStat Menus](https://bjango.com/mac/istatmenus/), [MenuMeters](https://github.com/yujitach/MenuMeters), [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizard.nl/mtr/).
 
@@ -79,11 +79,11 @@ Inspired by [iStat Menus](https://bjango.com/mac/istatmenus/), [MenuMeters](http
 |---|---|
 | [blinkengraphs](https://github.com/reconbot/blinkengraphs) | Start here: what it is, downloads, and the shared spec |
 | [blinkengraphs-win](https://github.com/reconbot/blinkengraphs-win) | Windows 11 app and command line (Rust) |
+| [blinkengraphs-linux](https://github.com/reconbot/blinkengraphs-linux) | Linux command line (Rust) |
 | [blinkengraphs-mac](https://github.com/reconbot/blinkengraphs-mac) | macOS menu bar app and command line (Swift) |
 | [blinkengraphs-ios](https://github.com/reconbot/blinkengraphs-ios) | iPhone, iPad and Apple TV app (Swift) |
 | [blinkengraphs-kit](https://github.com/reconbot/blinkengraphs-kit) | Swift package the Apple apps share |
-
-A Linux command line is planned.
+| [blinkengraphs-rs](https://github.com/reconbot/blinkengraphs-rs) | Rust crates the Windows and Linux programs share |
 
 ## For developers: the spec
 

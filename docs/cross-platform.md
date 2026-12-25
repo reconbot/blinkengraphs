@@ -9,8 +9,11 @@ Use separate repositories per platform, each written natively, kept consistent b
 ```
 blinkengraphs           vocabulary, rules, test vectors, design tokens (no code)
 blinkengraphs-win       Windows: Rust
+blinkengraphs-linux     Linux command line: Rust
+blinkengraphs-rs        what the two Rust programs share
 blinkengraphs-mac       macOS menu bar: Swift + SwiftUI/AppKit
 blinkengraphs-ios       iOS network diagnosis: Swift + SwiftUI + WidgetKit
+blinkengraphs-kit       what the two Apple apps share
 ```
 
 Each app repo pins a tagged spec version, as a git submodule or a SwiftPM package of resources, and its CI runs the spec's test vectors against its own implementation.
