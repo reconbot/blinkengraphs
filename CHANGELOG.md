@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.2.0](https://github.com/reconbot/blinkengraphs/compare/v14.1.0...v14.2.0) (2026-12-26)
+
+
+### Features
+
+* vectors for which Probes the Path reads ([#109](https://github.com/reconbot/blinkengraphs/issues/109)) ([c11068c](https://github.com/reconbot/blinkengraphs/commit/c11068c87a50a4672bf43ceb701fb263e8ed4079))
+
 ## [14.1.0](https://github.com/reconbot/blinkengraphs/compare/v14.0.0...v14.1.0) (2026-12-25)
 
 
