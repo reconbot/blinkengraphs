@@ -34,32 +34,32 @@
   "hops": [
     {
       "addr": "192.168.1.1",
-      "avg_ms": 2.0,
       "loss": 0,
+      "p95_ms": 2.0,
       "ttl": 1
     },
     {
       "addr": null,
-      "avg_ms": null,
       "loss": 1.0,
+      "p95_ms": null,
       "ttl": 2
     },
     {
       "addr": "100.64.0.1",
-      "avg_ms": 8.0,
       "loss": 0,
+      "p95_ms": 8.0,
       "ttl": 3
     },
     {
       "addr": "203.0.113.9",
-      "avg_ms": 11.0,
       "loss": 0,
+      "p95_ms": 11.0,
       "ttl": 4
     },
     {
       "addr": "1.1.1.1",
-      "avg_ms": 14.0,
       "loss": 0,
+      "p95_ms": 14.0,
       "ttl": 5
     }
   ],

@@ -7,6 +7,7 @@
       "best_ms": 1.0,
       "last_ms": 1.0,
       "loss": 0.0,
+      "p95_ms": 1.0,
       "sent": 2,
       "ttl": 1,
       "worst_ms": 1.0
@@ -17,12 +18,14 @@
       "best_ms": 5.0,
       "last_ms": 9.0,
       "loss": 0.0,
+      "p95_ms": 5.0,
       "sent": 2,
       "ttl": 2,
       "worst_ms": 9.0
     }
   ],
   "hop_window": 60,
+  "latency_window": 10,
   "name": "path-shortens",
   "ticks": [
     [

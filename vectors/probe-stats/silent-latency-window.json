@@ -1,0 +1,157 @@
+{
+  "description": "No reply for 10 s: latency is absent while loss still counts",
+  "expected": {
+    "baseline_ms": 12.0,
+    "jitter_ms": 0.0,
+    "loss": 0.3333,
+    "rtt_ms": null
+  },
+  "interval_s": 1,
+  "latency_window_s": 10,
+  "name": "silent-latency-window",
+  "now": 1800000000,
+  "raw_s": 900,
+  "recent_window_s": 30,
+  "results": [
+    {
+      "at": 1799999971,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999972,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999973,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999974,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999975,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999976,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999977,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999978,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999979,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999980,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999981,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999982,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999983,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999984,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999985,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999986,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999987,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999988,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999989,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999990,
+      "rtt_ms": 12.0,
+      "status": "success"
+    },
+    {
+      "at": 1799999991,
+      "status": "failure"
+    },
+    {
+      "at": 1799999992,
+      "status": "failure"
+    },
+    {
+      "at": 1799999993,
+      "status": "failure"
+    },
+    {
+      "at": 1799999994,
+      "status": "failure"
+    },
+    {
+      "at": 1799999995,
+      "status": "failure"
+    },
+    {
+      "at": 1799999996,
+      "status": "failure"
+    },
+    {
+      "at": 1799999997,
+      "status": "failure"
+    },
+    {
+      "at": 1799999998,
+      "status": "failure"
+    },
+    {
+      "at": 1799999999,
+      "status": "failure"
+    },
+    {
+      "at": 1800000000,
+      "status": "failure"
+    }
+  ]
+}

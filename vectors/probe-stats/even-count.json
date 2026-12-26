@@ -1,12 +1,13 @@
 {
-  "description": "With an even number of replies the median is the lower middle: index floor((n - 1) / 2)",
+  "description": "With four replies p95 is the third: index floor((n - 1) * 95 / 100)",
   "expected": {
     "baseline_ms": 10.0,
     "jitter_ms": 20.0,
     "loss": 0.0,
-    "rtt_ms": 20.0
+    "rtt_ms": 30.0
   },
   "interval_s": 1,
+  "latency_window_s": 10,
   "name": "even-count",
   "now": 1800000000,
   "raw_s": 900,
