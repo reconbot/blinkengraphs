@@ -1,5 +1,16 @@
 # Changelog
 
+## [15.0.0](https://github.com/reconbot/blinkengraphs/compare/v14.2.0...v15.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* Probe stats rtt_ms is p95 of the window's replies, not the median; the hop table gains p95_ms and the Path's ISP stop reads it.
+
+### Features
+
+* latency is p95 of the last 10 s everywhere ([#111](https://github.com/reconbot/blinkengraphs/issues/111)) ([dec33ca](https://github.com/reconbot/blinkengraphs/commit/dec33cad17cec24315772052fe83554f9f1c834b))
+
 ## [14.2.0](https://github.com/reconbot/blinkengraphs/compare/v14.1.0...v14.2.0) (2026-12-26)
 
 
