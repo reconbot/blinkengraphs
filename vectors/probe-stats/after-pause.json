@@ -2,6 +2,7 @@
   "description": "Results from before a Pause age out of the window, which is measured back from now: an empty window has no stats",
   "expected": null,
   "interval_s": 1,
+  "latency_window_s": 10,
   "name": "after-pause",
   "now": 1800000045,
   "raw_s": 7200,

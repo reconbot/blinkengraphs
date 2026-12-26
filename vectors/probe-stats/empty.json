@@ -2,6 +2,7 @@
   "description": "No results in the window: the Probe has no stats",
   "expected": null,
   "interval_s": 1,
+  "latency_window_s": 10,
   "name": "empty",
   "now": 1800000000,
   "raw_s": 900,

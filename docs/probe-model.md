@@ -121,7 +121,7 @@ Nothing is migrated. Upgrading to a platform release on 10.0.0 resets the config
 
 - **Followed Adapter:** it is Diagnostics' `via`, with `auto` meaning the default route. The adapter pin becomes that `via`, and `net://auto` follows it.
 - **Timeout:** each Probe has a `timeout` option, defaulting to `min(interval, max_timeout_ms)`. History's grace for late results is per Probe: `⌈timeout⌉ + 1` seconds.
-- **Window:** `max(recent_window_s, 3 × interval)`.
+- **Window:** `max(recent_window_s, 3 × interval)`. Latency later got its own, shorter one ([ADR 0012](adr/0012-latency-is-p95-everywhere.md)).
 - **Default intervals:** the captive-portal Probe every 60 s, `public://` every 300 s, every other default Probe every 1 s.
 - **Readouts:** merged into `graph` and `meter`, which name the Probe's series: Metrics for a local Probe, `latency` or `loss` for a network Probe. Readout leaves the vocabulary.
 - **History keys:** one series of one Probe on one Link, named `<url>#<series>`, such as `cpu://#busy`. History is cleared on upgrading to 10.0.0; nothing is migrated.

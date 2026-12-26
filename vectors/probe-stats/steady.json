@@ -7,6 +7,7 @@
     "rtt_ms": 14.0
   },
   "interval_s": 1,
+  "latency_window_s": 10,
   "name": "steady",
   "now": 1800000000,
   "raw_s": 900,

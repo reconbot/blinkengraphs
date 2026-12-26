@@ -36,6 +36,7 @@
     }
   ],
   "hop_window": 60,
+  "latency_window": 10,
   "name": "basic",
   "ticks": [
     [

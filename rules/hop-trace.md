@@ -29,7 +29,7 @@ Per TTL, over that hop's kept results:
 | `loss` | `1 − replies / sent` |
 | `last_ms` | The newest result's RTT, absent if it timed out |
 | `best_ms`, `avg_ms`, `worst_ms` | Minimum, mean and maximum of the replies |
-| `p95_ms` | 95th percentile of the replies, ranked as in [`probe-stats.md`](probe-stats.md). The Path's ISP stop shows it ([`path.md`](path.md)) |
+| `p95_ms` | 95th percentile of the replies among the hop's last `latency_window` (10) results, ranked as in [`probe-stats.md`](probe-stats.md). The Path's ISP stop shows it ([`path.md`](path.md)) |
 
 ## Latency graph
 

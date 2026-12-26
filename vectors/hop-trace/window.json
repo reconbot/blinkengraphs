@@ -7,13 +7,14 @@
       "best_ms": 7.0,
       "last_ms": 65.0,
       "loss": 0.5,
-      "p95_ms": 61.0,
+      "p95_ms": 63.0,
       "sent": 60,
       "ttl": 1,
       "worst_ms": 65.0
     }
   ],
   "hop_window": 60,
+  "latency_window": 10,
   "name": "window",
   "ticks": [
     [
