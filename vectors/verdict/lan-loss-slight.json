@@ -1,0 +1,45 @@
+{
+  "description": "The Internet members lose no more than the Gateway explains, at 7%",
+  "expected": [
+    {
+      "domain": "Lan",
+      "headline": "Local network unstable: gateway losing 7%",
+      "severity": "Warn"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "role": "gateway",
+        "stat": {
+          "baseline_ms": 3.0,
+          "jitter_ms": null,
+          "loss": 0.07,
+          "rtt_ms": 3.0
+        },
+        "url": "icmp://gateway"
+      },
+      {
+        "role": "icmp-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.1,
+          "rtt_ms": 14.0
+        },
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "role": "https-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.08,
+          "rtt_ms": 14.0
+        },
+        "url": "https://1.1.1.1/"
+      }
+    ]
+  },
+  "name": "lan-loss-slight"
+}

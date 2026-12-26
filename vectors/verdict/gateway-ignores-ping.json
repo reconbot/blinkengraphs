@@ -1,0 +1,50 @@
+{
+  "description": "A Gateway that answers no ping says nothing about the way through it, so the Internet members are judged by their own loss",
+  "expected": [
+    {
+      "domain": "Isp",
+      "headline": "icmp://1.1.1.1 losing 28%: ISP problem",
+      "severity": "Crit"
+    },
+    {
+      "domain": "Lan",
+      "headline": "Local network unstable: gateway losing 100%",
+      "severity": "Warn"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "role": "gateway",
+        "stat": {
+          "baseline_ms": 3.0,
+          "jitter_ms": null,
+          "loss": 1.0,
+          "rtt_ms": null
+        },
+        "url": "icmp://gateway"
+      },
+      {
+        "role": "icmp-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.28,
+          "rtt_ms": 14.0
+        },
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "role": "https-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.28,
+          "rtt_ms": 14.0
+        },
+        "url": "https://1.1.1.1/"
+      }
+    ]
+  },
+  "name": "gateway-ignores-ping"
+}

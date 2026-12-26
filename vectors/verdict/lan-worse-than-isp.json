@@ -1,0 +1,50 @@
+{
+  "description": "Both lose, the local network more: it comes first",
+  "expected": [
+    {
+      "domain": "Lan",
+      "headline": "Local network unstable: gateway losing 30%",
+      "severity": "Crit"
+    },
+    {
+      "domain": "Isp",
+      "headline": "icmp://1.1.1.1 losing 45%: ISP problem",
+      "severity": "Crit"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "role": "gateway",
+        "stat": {
+          "baseline_ms": 3.0,
+          "jitter_ms": null,
+          "loss": 0.3,
+          "rtt_ms": 3.0
+        },
+        "url": "icmp://gateway"
+      },
+      {
+        "role": "icmp-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.45,
+          "rtt_ms": 14.0
+        },
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "role": "https-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.45,
+          "rtt_ms": 14.0
+        },
+        "url": "https://1.1.1.1/"
+      }
+    ]
+  },
+  "name": "lan-worse-than-isp"
+}
