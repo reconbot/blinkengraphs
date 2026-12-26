@@ -25,18 +25,20 @@ Let *window* be the results with `at > now − window_s`, where `window_s = max(
 | Stat | Definition |
 |---|---|
 | `loss` | `failures / window`: the share of Rounds that failed |
-| `rtt_ms` | Median of replies: sorted ascending, the element at index `⌊(n − 1) / 2⌋`. Absent when there are no replies |
+| `rtt_ms` | 95th percentile of replies: sorted ascending, the element at index `⌊(n − 1) × 95 / 100⌋`. Absent when there are no replies |
 | `baseline_ms` | 10th percentile of every RTT in Raw (`at > now − raw_s`), not only the window: sorted ascending, the element at index `⌊(n − 1) × 10 / 100⌋`. Absent when there are none |
 | `jitter_ms` | Mean absolute difference between consecutive replies. Absent with fewer than two |
 
 A Probe whose window is empty has no stats: it is absent from the Verdict input, and its latency shows "–".
 
+`rtt_ms` is p95 because it shows the slow tail a median hides ([ADR 0012](../docs/adr/0012-latency-is-p95-everywhere.md)). With 30 replies it is the third highest, so one or two slow replies alone don't raise a warning.
+
 The baseline spans all of Raw so that congestion lasting most of the window still reads as a rise above normal.
 
-Every percentile here and in [`graph-aggregate.md`](graph-aggregate.md) uses one rank: pX of *n* sorted values is the element at index `⌊(n − 1) × X / 100⌋`, in integer arithmetic. `rtt_ms` is p50 and `baseline_ms` is p10.
+Every percentile here and in [`graph-aggregate.md`](graph-aggregate.md) uses one rank: pX of *n* sorted values is the element at index `⌊(n − 1) × X / 100⌋`, in integer arithmetic. `rtt_ms` is p95 and `baseline_ms` is p10.
 
 ## Shown latency
 
-A Probe's card shows one latency for its window: p50, p95, p99, avg or max, picked by the user in Settings and starting at `defaults.json` `readout_aggregate` (`p95`: it shows the slow tail a median hides). With `p50` it is `rtt_ms`. Otherwise it is that aggregate of the window's replies, ranked as above. The card names its aggregate unless it is `p50`.
+A Probe's card shows one latency for its window: p50, p95, p99, avg or max, picked by the user in Settings and starting at `defaults.json` `readout_aggregate` (`p95`, which is `rtt_ms`). It is that aggregate of the window's replies, ranked as above. The card names its aggregate unless it is `p50`.
 
-The Verdict always uses `rtt_ms`, whatever the card shows.
+The Verdict and the Path always use `rtt_ms`, whatever the card shows.

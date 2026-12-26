@@ -4,7 +4,7 @@
     "baseline_ms": 10.0,
     "jitter_ms": 1.0,
     "loss": 0.0,
-    "rtt_ms": 94.0
+    "rtt_ms": 107.0
   },
   "interval_s": 1,
   "name": "congested",

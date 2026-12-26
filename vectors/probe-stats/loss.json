@@ -4,7 +4,7 @@
     "baseline_ms": 20.0,
     "jitter_ms": 1.35,
     "loss": 0.2,
-    "rtt_ms": 21.0
+    "rtt_ms": 22.0
   },
   "interval_s": 1,
   "name": "loss",

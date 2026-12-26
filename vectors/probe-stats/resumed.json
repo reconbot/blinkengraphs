@@ -4,7 +4,7 @@
     "baseline_ms": 14.0,
     "jitter_ms": 12.7778,
     "loss": 0.0,
-    "rtt_ms": 28.0
+    "rtt_ms": 47.0
   },
   "interval_s": 1,
   "name": "resumed",

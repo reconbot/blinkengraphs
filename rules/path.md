@@ -20,7 +20,7 @@ In order; a stop without its input is left out.
 |---|---|---|
 | `device` | The device as the platform names it ("This PC", "This Mac", "iPhone", "Apple TV") and the Link | None. Always `ok` |
 | `gateway` | "Gateway" | The `gateway` member's |
-| `isp` | "ISP" | The ISP hop's `avg_ms` and `loss`; its loss counts only while the target's `loss > 0`, otherwise 0 |
+| `isp` | "ISP" | The ISP hop's `p95_ms` and `loss`; its loss counts only while the target's `loss > 0`, otherwise 0 |
 | `target` | The member's `label` ([`probe.md`](probe.md)) | The target's |
 
 A stop's severity: `crit` when `loss ≥ 0.2`, `warn` when `loss > 0`, otherwise `ok`. Each segment takes the color of the stop it reaches, so a fault colors the way in. Latency is shown as in [`probe-stats.md`](probe-stats.md), loss as a whole percent.
