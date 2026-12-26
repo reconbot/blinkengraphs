@@ -1,0 +1,45 @@
+{
+  "description": "The Gateway loses 30% but pings through it arrive: it is slow to answer its own, so not Crit",
+  "expected": [
+    {
+      "domain": "Lan",
+      "headline": "Local network unstable: gateway losing 30%",
+      "severity": "Warn"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "role": "gateway",
+        "stat": {
+          "baseline_ms": 3.0,
+          "jitter_ms": null,
+          "loss": 0.3,
+          "rtt_ms": 3.0
+        },
+        "url": "icmp://gateway"
+      },
+      {
+        "role": "icmp-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 14.0
+        },
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "role": "https-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 14.0
+        },
+        "url": "https://1.1.1.1/"
+      }
+    ]
+  },
+  "name": "gateway-shy-of-ping"
+}

@@ -32,12 +32,29 @@ An Internet member's **family** is its role's: IPv4 for `-ip4`, IPv6 for `-ip6`.
 | # | Condition | Finding |
 |---|---|---|
 | 1 | Gateway loss ≥ 50% and every Internet member's loss ≥ 50% | Crit `Lan` "Gateway unreachable: Wi-Fi or LAN problem". Stop evaluating network rules and the DNS rule. |
-| 2 | Gateway loss ≥ 5% | Warn `Lan` "Local network unstable: gateway losing {loss}" |
-| 3 | Best Internet loss ≥ 50% | Crit `Isp` "Gateway OK, internet unreachable: ISP or WAN problem". With no Gateway member: "Internet unreachable, gateway not measured: ISP or WAN problem" |
+| 2 | Gateway loss ≥ 5% | `Lan` "Local network unstable: gateway losing {loss}". Crit when the Gateway explains most of a loss that would be Crit (below), otherwise Warn. |
+| 3 | Best Internet loss past the Gateway ≥ 50% | Crit `Isp` "Gateway OK, internet unreachable: ISP or WAN problem". With no Gateway member: "Internet unreachable, gateway not measured: ISP or WAN problem". While rule 2 fires: "Internet unreachable past the gateway: ISP or WAN problem" |
 | 4 | Every ICMP Internet member's loss ≥ 50% and some HTTPS Internet member's loss < 5% | Warn `IcmpFiltering` "ICMP blocked; TCP gets through: something filters ping" |
-| 5 | The worst Internet member has loss ≥ 5%, and every Internet member has loss ≥ 5% | `Isp` "Gateway OK, {target} losing {loss}: ISP problem", without "Gateway OK, " when there is no Gateway member. Crit when loss ≥ 20%, otherwise Warn. |
-| 6 | The worst Internet member has loss ≥ 5%, and a member with another host has loss < 5% | Warn `Remote` "{bad} losing {loss}, {good} fine: problem is on their side" |
+| 5 | Every Internet member has loss past the Gateway ≥ 5% | `Isp` "Gateway OK, {target} losing {loss}: ISP problem", naming the worst, without "Gateway OK, " when there is no Gateway member or rule 2 fires. Crit when its loss past the Gateway ≥ 20%, otherwise Warn. |
+| 6 | The worst Internet member has loss past the Gateway ≥ 5%, and a member with another host has loss < 5% | Warn `Remote` "{bad} losing {loss}, {good} fine: problem is on their side" |
 | 7 | Otherwise: some Internet RTT > 3 × its baseline and more than 30 ms above it, while the `net` member's `up` > 1 MB/s and ≥ 80% of `upload_peak_bps` | Warn `SelfSaturation` "Upload saturated ({upload}/s): {rtt} ms vs {baseline} ms normal" |
+
+## Loss past the Gateway
+
+What the local network loses, everything past the Gateway loses too, so rules 3, 5 and 6 judge an Internet member by its **loss past the Gateway**:
+
+- While rule 2 fires with a Gateway loss under 100%: `1 − (1 − loss) / (1 − gateway loss)`, and 0 where that is negative.
+- Otherwise its `loss`. A Gateway that answers no ping while Internet members get through is ignoring ping, so its loss says nothing about the way through it.
+
+It decides whether a rule fires, and rule 5's severity. Headlines show `loss` itself, the number beside each member on screen.
+
+Rule 2 is Crit when all of these hold, so bad Wi-Fi leads the Verdict as the same loss at the ISP would:
+
+- Gateway loss ≥ 20% and under 100%.
+- Every Internet member's loss ≥ 5% and the worst's ≥ 20%. Otherwise pings through the Gateway arrive, and it is only slow to answer its own.
+- The best Internet member's loss past the Gateway ≤ the Gateway loss. Otherwise more is lost past it, and rule 3 or 5 leads.
+
+Why: [ADR 0013](../docs/adr/0013-local-loss-is-not-the-isp-s.md).
 
 ## Captive Portal
 
@@ -72,7 +89,7 @@ When `via_vpn` is `true`, the Gateway is that of the Link carrying the tunnel ([
 | IPv4 broken | Crit `Vpn` "IPv4 broken; IPv6 works: VPN has no IPv4 route" |
 | 3 | Crit `Vpn` "Internet unreachable through VPN: VPN or its exit problem" |
 | 4 | Warn `Vpn` "ICMP blocked; TCP gets through: VPN filters ping" |
-| 5 | `Vpn` "{target} losing {loss} through VPN: VPN or its exit problem", Crit when loss ≥ 20%, otherwise Warn |
+| 5 | `Vpn` "{target} losing {loss} through VPN: VPN or its exit problem", with rule 5's severity |
 
 The other rules are unchanged.
 
