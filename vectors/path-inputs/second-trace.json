@@ -1,0 +1,85 @@
+{
+  "description": "The hops are the first trace member's that has a table, not the first trace member's",
+  "expected": {
+    "stops": [
+      {
+        "loss": null,
+        "rtt_ms": null,
+        "severity": "ok",
+        "stop": "device"
+      },
+      {
+        "loss": 0.0,
+        "rtt_ms": 2.0,
+        "severity": "ok",
+        "stop": "gateway"
+      },
+      {
+        "loss": 0.0,
+        "rtt_ms": 9.0,
+        "severity": "ok",
+        "stop": "isp",
+        "ttl": 2
+      },
+      {
+        "loss": 0.0,
+        "rtt_ms": 16.0,
+        "severity": "ok",
+        "stop": "target"
+      }
+    ],
+    "target": "icmp://[2606:4700:4700::1111]"
+  },
+  "hops": {
+    "trace://1.1.1.1": [],
+    "trace://[2606:4700:4700::1111]": [
+      {
+        "addr": "fe80::1",
+        "avg_ms": 2.0,
+        "loss": 0.0,
+        "ttl": 1
+      },
+      {
+        "addr": "2001:db8::1",
+        "avg_ms": 9.0,
+        "loss": 0.0,
+        "ttl": 2
+      },
+      {
+        "addr": "2606:4700:4700::1111",
+        "avg_ms": 16.0,
+        "loss": 0.0,
+        "ttl": 3
+      }
+    ]
+  },
+  "name": "second-trace",
+  "probes": [
+    {
+      "role": "gateway",
+      "stat": {
+        "loss": 0.0,
+        "rtt_ms": 2.0
+      },
+      "url": "icmp://gateway"
+    },
+    {
+      "role": "icmp-ip6",
+      "stat": {
+        "loss": 0.0,
+        "rtt_ms": 16.0
+      },
+      "url": "icmp://[2606:4700:4700::1111]"
+    },
+    {
+      "role": "trace-ip4",
+      "stat": null,
+      "url": "trace://1.1.1.1"
+    },
+    {
+      "role": "trace-ip6",
+      "stat": null,
+      "url": "trace://[2606:4700:4700::1111]"
+    }
+  ]
+}

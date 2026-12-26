@@ -1,0 +1,45 @@
+{
+  "description": "The Gateway stop is the gateway member's, not another Probe's to the Gateway",
+  "expected": {
+    "stops": [
+      {
+        "loss": null,
+        "rtt_ms": null,
+        "severity": "ok",
+        "stop": "device"
+      },
+      {
+        "loss": 0.0,
+        "rtt_ms": 14.0,
+        "severity": "ok",
+        "stop": "target"
+      }
+    ],
+    "target": "icmp://1.1.1.1"
+  },
+  "hops": {},
+  "name": "user-gateway",
+  "probes": [
+    {
+      "role": null,
+      "stat": {
+        "loss": 0.5,
+        "rtt_ms": 3.0
+      },
+      "url": "tcp://gateway:443"
+    },
+    {
+      "role": "gateway",
+      "stat": null,
+      "url": "icmp://gateway"
+    },
+    {
+      "role": "icmp-ip4",
+      "stat": {
+        "loss": 0.0,
+        "rtt_ms": 14.0
+      },
+      "url": "icmp://1.1.1.1"
+    }
+  ]
+}

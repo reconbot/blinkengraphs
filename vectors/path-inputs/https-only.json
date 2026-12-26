@@ -1,0 +1,51 @@
+{
+  "description": "With only HTTPS measured, the Path ends at the HTTPS member",
+  "expected": {
+    "stops": [
+      {
+        "loss": null,
+        "rtt_ms": null,
+        "severity": "ok",
+        "stop": "device"
+      },
+      {
+        "loss": 0.0,
+        "rtt_ms": 2.0,
+        "severity": "ok",
+        "stop": "gateway"
+      },
+      {
+        "loss": 0.0,
+        "rtt_ms": 30.0,
+        "severity": "ok",
+        "stop": "target"
+      }
+    ],
+    "target": "https://1.1.1.1/"
+  },
+  "hops": {},
+  "name": "https-only",
+  "probes": [
+    {
+      "role": "gateway",
+      "stat": {
+        "loss": 0.0,
+        "rtt_ms": 2.0
+      },
+      "url": "icmp://gateway"
+    },
+    {
+      "role": "icmp-ip4",
+      "stat": null,
+      "url": "icmp://1.1.1.1"
+    },
+    {
+      "role": "https-ip4",
+      "stat": {
+        "loss": 0.0,
+        "rtt_ms": 30.0
+      },
+      "url": "https://1.1.1.1/"
+    }
+  ]
+}

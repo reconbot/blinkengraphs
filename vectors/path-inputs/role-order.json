@@ -1,0 +1,45 @@
+{
+  "description": "The target is the first in role order, not in the order listed",
+  "expected": {
+    "stops": [
+      {
+        "loss": null,
+        "rtt_ms": null,
+        "severity": "ok",
+        "stop": "device"
+      },
+      {
+        "loss": 0.0,
+        "rtt_ms": 16.0,
+        "severity": "ok",
+        "stop": "target"
+      }
+    ],
+    "target": "icmp://[2606:4700:4700::1111]"
+  },
+  "hops": {},
+  "name": "role-order",
+  "probes": [
+    {
+      "role": "https-ip4",
+      "stat": {
+        "loss": 0.0,
+        "rtt_ms": 30.0
+      },
+      "url": "https://1.1.1.1/"
+    },
+    {
+      "role": "icmp-ip6",
+      "stat": {
+        "loss": 0.0,
+        "rtt_ms": 16.0
+      },
+      "url": "icmp://[2606:4700:4700::1111]"
+    },
+    {
+      "role": "icmp-ip4",
+      "stat": null,
+      "url": "icmp://1.1.1.1"
+    }
+  ]
+}
