@@ -10,6 +10,8 @@ All three come from Diagnostics ([`probe-group.md`](probe-group.md)) on its Link
 - **`target`:** the first Internet member in role order that has stats. Without one there is no Path.
 - **`hops`:** the hop table ([`hop-trace.md`](hop-trace.md)) of the first `trace-*` member that has one, or absent.
 
+A user's own Probe is none of these, even one aimed at the Gateway or drawn on the Latency graph. `vectors/path-inputs/*.json` is the authority for the choice: each lists `probes` with their `role` (`null` for a user's own) and `stat` (`null` without stats), and `hops` by the trace's URL; `expected` is the `target`'s URL and the `stops`, or `null` for no Path.
+
 ## Stops
 
 In order; a stop without its input is left out.

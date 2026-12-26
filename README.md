@@ -117,6 +117,7 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`vectors/hop-display/`](vectors/hop-display/) | Hop table → rows shown, silent runs folded |
 | [`vectors/hop-latency/`](vectors/hop-latency/) | Hop Trace sweeps → each Hop's latency graph, lined up by sweep |
 | [`vectors/path/`](vectors/path/) | Gateway, target and hop table → the Path's stops |
+| [`vectors/path-inputs/`](vectors/path-inputs/) | Probes with their roles and stats, and hop tables → the Path's target and stops |
 | [`vectors/defaults/`](vectors/defaults/) | Defaults and overrides → merged defaults |
 | [`vectors/sketch/`](vectors/sketch/) | Histogram index, encoding and merged aggregates |
 | [`vectors/records/`](vectors/records/) | Records → JSON and exact CSV lines |

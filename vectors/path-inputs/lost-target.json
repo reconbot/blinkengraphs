@@ -1,0 +1,54 @@
+{
+  "description": "A member that lost every Round has stats, so it stays the target",
+  "expected": {
+    "stops": [
+      {
+        "loss": null,
+        "rtt_ms": null,
+        "severity": "ok",
+        "stop": "device"
+      },
+      {
+        "loss": 0.0,
+        "rtt_ms": 2.0,
+        "severity": "ok",
+        "stop": "gateway"
+      },
+      {
+        "loss": 1.0,
+        "rtt_ms": null,
+        "severity": "crit",
+        "stop": "target"
+      }
+    ],
+    "target": "icmp://1.1.1.1"
+  },
+  "hops": {},
+  "name": "lost-target",
+  "probes": [
+    {
+      "role": "gateway",
+      "stat": {
+        "loss": 0.0,
+        "rtt_ms": 2.0
+      },
+      "url": "icmp://gateway"
+    },
+    {
+      "role": "icmp-ip4",
+      "stat": {
+        "loss": 1.0,
+        "rtt_ms": null
+      },
+      "url": "icmp://1.1.1.1"
+    },
+    {
+      "role": "https-ip4",
+      "stat": {
+        "loss": 0.0,
+        "rtt_ms": 30.0
+      },
+      "url": "https://1.1.1.1/"
+    }
+  ]
+}
