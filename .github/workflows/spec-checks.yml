@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
 
+# A newer push supersedes the last one's checks.
+concurrency:
+  group: spec-checks-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
