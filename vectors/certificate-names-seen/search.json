@@ -1,0 +1,36 @@
+{
+  "description": "A search of the index files in this folder, which name some hosts without their certificate (rules/certificate-names.md). `created` is 0 for those, and `expires` the day they were seen.",
+  "cases": [
+    {
+      "name": "names that were only seen, and one with an older certificate, which wins",
+      "domain": "example.com",
+      "blocks": 16,
+      "expected": {
+        "names": [
+          {
+            "name": "example.com",
+            "organization": "",
+            "issuer": "",
+            "created": 0,
+            "expires": 20550
+          },
+          {
+            "name": "new.example.com",
+            "organization": "",
+            "issuer": "",
+            "created": 0,
+            "expires": 20560
+          },
+          {
+            "name": "www.example.com",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20520,
+            "expires": 20609
+          }
+        ],
+        "more": false
+      }
+    }
+  ]
+}
