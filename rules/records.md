@@ -85,3 +85,7 @@ One per Row of an Archive ([`history.md`](history.md), Archives; [`graph-aggrega
 `min`, `max`, `avg` and the percentiles are left out when `n` is 0: a Row of only losses has no values.
 
 Rows come in `key`, `interface`, `gateway`, `archive`, `start` order. CSV columns: the keys above in that order, `record` first.
+
+## Mode records
+
+What a command line's Modes print with `--json`: [`cli.md`](cli.md), "Records".

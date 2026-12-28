@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "json": {
+        "at": "2026-12-28T17:00:00Z",
+        "checks": [
+          {
+            "label": "Ping IPv4",
+            "loss": 0,
+            "probe": "icmp://example.com?family=ip4",
+            "rtt_ms": 20
+          },
+          {
+            "label": "DNS",
+            "probe": "dns://example.com?family=ip4",
+            "waiting": true
+          }
+        ],
+        "findings": [
+          {
+            "domain": "Clear",
+            "headline": "All clear",
+            "severity": "Ok"
+          }
+        ],
+        "record": "check",
+        "shows": "fine",
+        "target": "example.com"
+      },
+      "name": "check: the network and the target are fine"
+    },
+    {
+      "json": {
+        "at": "2026-12-28T17:00:00Z",
+        "checks": [
+          {
+            "label": "Ping IPv4",
+            "loss": 1,
+            "probe": "icmp://shop.example.com?family=ip4"
+          }
+        ],
+        "findings": [
+          {
+            "domain": "Remote",
+            "headline": "shop.example.com stopped answering",
+            "severity": "Crit"
+          }
+        ],
+        "record": "check",
+        "shows": "fault",
+        "target": "shop.example.com"
+      },
+      "name": "check: the target's own fault has no rule"
+    },
+    {
+      "json": {
+        "at": "2026-12-28T17:00:00Z",
+        "checks": [
+          {
+            "label": "Ping IPv4",
+            "probe": "icmp://nas.local?family=ip4",
+            "reason": "unresolved"
+          }
+        ],
+        "findings": [],
+        "record": "check",
+        "shows": "waiting",
+        "target": "nas.local"
+      },
+      "name": "check: a check that sent nothing"
+    },
+    {
+      "json": {
+        "at": "2026-12-28T17:00:00Z",
+        "dns_host": [
+          {
+            "evidence": "ns-1453.awsdns-53.org",
+            "name": "Amazon Route 53",
+            "sure": true
+          }
+        ],
+        "dnssec": "unanswered",
+        "headline": {
+          "level": "fine",
+          "note": "2 of 2 name servers answered",
+          "title": "The domain is working"
+        },
+        "record": "domain",
+        "registration": {
+          "reading": "unanswered"
+        },
+        "servers": [
+          {
+            "host": "ns1.example.net",
+            "outcome": "answered"
+          },
+          {
+            "host": "ns2.example.net",
+            "outcome": "answered"
+          }
+        ],
+        "target": "www.example.com",
+        "zone": {
+          "reading": "zone",
+          "zone": "example.com"
+        }
+      },
+      "name": "domain: a part that got no answer, and parts not looked up left out"
+    },
+    {
+      "json": {
+        "at": "2026-12-28T17:00:00Z",
+        "headline": {
+          "level": "warn",
+          "note": "example.com has more than one DMARC record, so receivers use none",
+          "title": "The From address can be forged"
+        },
+        "mail_route": {
+          "reading": "servers",
+          "servers": [
+            {
+              "host": "mx1.example.com",
+              "preference": 10
+            }
+          ]
+        },
+        "record": "email",
+        "target": "example.com",
+        "tls_reports": {
+          "reading": "found",
+          "to": [
+            "https://r.example.com/v1"
+          ]
+        }
+      },
+      "name": "email"
+    },
+    {
+      "json": {
+        "at": "2026-12-28T17:00:00Z",
+        "headline": {
+          "level": "unknown",
+          "note": "Something on the way, such as a VPN or firewall, accepts every connection.",
+          "title": "Can't tell what's open"
+        },
+        "record": "services",
+        "services": [
+          {
+            "details": [
+              "Web server, over TLS"
+            ],
+            "identified": true,
+            "name": "Caddy",
+            "port": 443,
+            "state": "open"
+          },
+          {
+            "port": 23,
+            "state": "closed"
+          },
+          {
+            "port": 9100,
+            "state": "no-answer"
+          }
+        ],
+        "target": "My router"
+      },
+      "name": "services"
+    },
+    {
+      "json": {
+        "at": "2026-12-28T17:00:00Z",
+        "down_mbps": 7.9,
+        "grade": "Too slow for HD video",
+        "record": "speed",
+        "router_busy_ms": 61,
+        "router_ms": 4
+      },
+      "name": "speed: the upload failed"
+    }
+  ],
+  "description": "The records of the command line's Modes (rules/cli.md, Records). JSON only."
+}

@@ -1,6 +1,6 @@
 # Speed test
 
-Weak Wi-Fi resends what it loses, so it can pass every ping and still be too slow for video. A Check-up App measures that on a button, never on its own: it is no Probe and feeds no Verdict. The addresses and limits are [`check-up.json`](../check-up.json) `speed_test`.
+Weak Wi-Fi resends what it loses, so it can pass every ping and still be too slow for video. A Check-up App measures that on a button, and a command line when asked for `speed` ([`cli.md`](cli.md)), never on its own: it is no Probe and feeds no Verdict. The addresses and limits are [`check-up.json`](../check-up.json) `speed_test`.
 
 ## Measuring
 

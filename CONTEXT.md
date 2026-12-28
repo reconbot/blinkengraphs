@@ -39,8 +39,12 @@ The host a network Probe measures: an IP address, a name, the Gateway, or, for D
 _Avoid_: host, endpoint, server
 
 **Chosen Target**:
-The one Target a Check-up App is asked about: what the person typed, pasted or picked. The app's own words call it the target.
+The one Target a Check-up App, or a command line's Mode, is asked about: what the person typed, pasted or picked. The app's own words call it the target.
 _Avoid_: destination, site, ping target
+
+**Mode**:
+The kind of question a computer's command line asks about the Chosen Target, named by its first word: check, ping, trace, domain, email, services or speed. It is the command line's counterpart of a view on the phone. Its other commands, such as status, are not Modes.
+_Avoid_: subcommand, tool, view
 
 **Target Check**:
 One way of reaching the Chosen Target: Ping, Web, DNS or Port. Each is one Probe, or one per IP version. It counts for nothing until it has answered once.
