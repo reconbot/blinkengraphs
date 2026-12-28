@@ -1,0 +1,118 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "addresses" : [
+          "192.0.2.10",
+          "2001:db8::10"
+        ],
+        "chain" : [
+          "www.example.com",
+          "a.example.net",
+          "b.example.net"
+        ],
+        "ttl" : 30
+      },
+      "host" : "WWW.example.com.",
+      "name" : "through two aliases",
+      "records" : [
+        {
+          "name" : "www.example.com",
+          "ttl" : 300,
+          "type" : "CNAME",
+          "value" : "a.example.net"
+        },
+        {
+          "name" : "a.example.net",
+          "ttl" : 60,
+          "type" : "CNAME",
+          "value" : "b.example.net"
+        },
+        {
+          "name" : "b.example.net",
+          "ttl" : 30,
+          "type" : "A",
+          "value" : "192.0.2.10"
+        },
+        {
+          "name" : "b.example.net",
+          "ttl" : 30,
+          "type" : "A",
+          "value" : "192.0.2.10"
+        },
+        {
+          "name" : "b.example.net",
+          "ttl" : 90,
+          "type" : "AAAA",
+          "value" : "2001:db8::10"
+        }
+      ]
+    },
+    {
+      "expected" : {
+        "addresses" : [
+          "192.0.2.1"
+        ],
+        "chain" : [
+          "example.com"
+        ],
+        "ttl" : 60
+      },
+      "host" : "example.com",
+      "name" : "no alias",
+      "records" : [
+        {
+          "name" : "example.com",
+          "ttl" : 60,
+          "type" : "A",
+          "value" : "192.0.2.1"
+        }
+      ]
+    },
+    {
+      "expected" : {
+        "addresses" : [
+
+        ],
+        "chain" : [
+          "example.com"
+        ],
+        "ttl" : null
+      },
+      "host" : "example.com",
+      "name" : "none",
+      "records" : [
+
+      ]
+    },
+    {
+      "expected" : {
+        "addresses" : [
+
+        ],
+        "chain" : [
+          "a.test",
+          "b.test"
+        ],
+        "ttl" : 9
+      },
+      "host" : "a.test",
+      "name" : "aliases in a circle",
+      "records" : [
+        {
+          "name" : "a.test",
+          "ttl" : 9,
+          "type" : "CNAME",
+          "value" : "b.test"
+        },
+        {
+          "name" : "b.test",
+          "ttl" : 9,
+          "type" : "CNAME",
+          "value" : "a.test"
+        }
+      ]
+    }
+  ],
+  "description" : "How a name leads to addresses: the aliases followed, the addresses once each, and the shortest time any of it may be kept."
+}

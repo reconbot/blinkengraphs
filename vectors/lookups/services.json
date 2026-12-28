@@ -1,0 +1,719 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "details" : [
+          "SSH",
+          "On Ubuntu Linux"
+        ],
+        "identified" : true,
+        "name" : "OpenSSH 9.6p1",
+        "warning" : null
+      },
+      "port" : 22,
+      "text" : "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It says “Something_1”"
+        ],
+        "identified" : true,
+        "name" : "SSH",
+        "warning" : null
+      },
+      "port" : 22,
+      "text" : "SSH-2.0-Something_1\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "SSH, over TLS"
+        ],
+        "identified" : true,
+        "name" : "OpenSSH 9.6",
+        "warning" : null
+      },
+      "port" : 443,
+      "text" : "SSH-2.0-OpenSSH_9.6\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "SSH"
+        ],
+        "identified" : true,
+        "name" : "Dropbear SSH 2022.83",
+        "warning" : null
+      },
+      "port" : 2222,
+      "text" : "SSH-2.0-dropbear_2022.83\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Web server",
+          "On Ubuntu",
+          "Page title “Welcome & hello”"
+        ],
+        "identified" : true,
+        "name" : "nginx 1.24.0",
+        "warning" : null
+      },
+      "port" : 80,
+      "text" : "HTTP/1.1 200 OK\r\nserver: nginx/1.24.0 (Ubuntu)\r\n\r\n<html><head><TITLE lang=en>Welcome &amp; hello</TITLE>"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Over TLS"
+        ],
+        "identified" : true,
+        "name" : "Web server",
+        "warning" : null
+      },
+      "port" : 8443,
+      "text" : "HTTP/1.0 200 ok\r\n\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Web server, over TLS",
+          "Served by Caddy",
+          "On Proxmox",
+          "Page title “pve - Proxmox Virtual Environment”"
+        ],
+        "identified" : true,
+        "name" : "Proxmox Virtual Environment",
+        "warning" : null
+      },
+      "port" : 8006,
+      "text" : "HTTP/1.1 200 OK\r\nServer: Caddy\r\n\r\n<title>pve - Proxmox Virtual Environment</title>"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Web server",
+          "Page title “Welcome to nginx!”"
+        ],
+        "identified" : true,
+        "name" : "nginx 1.24.0",
+        "warning" : null
+      },
+      "port" : 80,
+      "text" : "HTTP/1.1 200 OK\r\nServer: nginx/1.24.0\r\n\r\n<title>Welcome to nginx!</title>"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Sends visitors to https://example.com"
+        ],
+        "identified" : true,
+        "name" : "Web server",
+        "warning" : null
+      },
+      "port" : 80,
+      "text" : "HTTP/1.1 301 Moved Permanently\r\nLocation: https://example.com/a?b=c\r\n\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Asks for a password"
+        ],
+        "identified" : true,
+        "name" : "Web server",
+        "warning" : null
+      },
+      "port" : 80,
+      "text" : "HTTP/1.1 401 No\r\n\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Answers with error 503"
+        ],
+        "identified" : true,
+        "name" : "Web server",
+        "warning" : null
+      },
+      "port" : 80,
+      "text" : "HTTP/1.1 503 No\r\n\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "FTP"
+        ],
+        "identified" : true,
+        "name" : "vsFTPd 3.0.5",
+        "warning" : null
+      },
+      "port" : 21,
+      "text" : "220 (vsFTPd 3.0.5)\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Mail (SMTP)",
+          "On Ubuntu Linux"
+        ],
+        "identified" : true,
+        "name" : "Postfix",
+        "warning" : null
+      },
+      "port" : 25,
+      "text" : "220 mx.example.com ESMTP Postfix (Ubuntu)\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It says “mx.example.com”",
+          "It turns this network away"
+        ],
+        "identified" : true,
+        "name" : "Mail (SMTP)",
+        "warning" : null
+      },
+      "port" : 25,
+      "text" : "554 mx.example.com\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It says “Hello”"
+        ],
+        "identified" : true,
+        "name" : "FTP",
+        "warning" : null
+      },
+      "port" : 21,
+      "text" : "220-Hello\r\n220 there\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It says “220 there”",
+          "This port is usually a web app."
+        ],
+        "identified" : false,
+        "name" : "Open",
+        "warning" : null
+      },
+      "port" : 9090,
+      "text" : "220 there\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Mail (IMAP)",
+          "On Ubuntu Linux"
+        ],
+        "identified" : true,
+        "name" : "Dovecot",
+        "warning" : null
+      },
+      "port" : 143,
+      "text" : "* OK [CAPABILITY IMAP4rev1] Dovecot (Ubuntu) ready.\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Mail (POP3)"
+        ],
+        "identified" : true,
+        "name" : "Dovecot",
+        "warning" : null
+      },
+      "port" : 110,
+      "text" : "+OK Dovecot ready.\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "MySQL or MariaDB database",
+          "On Ubuntu Linux 22.04"
+        ],
+        "identified" : true,
+        "name" : "MySQL 8.0.36",
+        "warning" : null
+      },
+      "hex" : "1d0000000a382e302e33362d307562756e7475302e32322e30342e310001020304",
+      "port" : 3306
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It turns this device away"
+        ],
+        "identified" : true,
+        "name" : "MySQL or MariaDB database",
+        "warning" : null
+      },
+      "hex" : "05000000ff01020304",
+      "port" : 3306
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Offers TLS"
+        ],
+        "identified" : true,
+        "name" : "PostgreSQL database",
+        "warning" : null
+      },
+      "port" : 5432,
+      "text" : "S"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Doesn't offer TLS"
+        ],
+        "identified" : true,
+        "name" : "PostgreSQL database",
+        "warning" : null
+      },
+      "port" : 5432,
+      "text" : "N"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Asks for a password"
+        ],
+        "identified" : true,
+        "name" : "Redis database",
+        "warning" : null
+      },
+      "port" : 6379,
+      "text" : "-NOAUTH Authentication required.\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+
+        ],
+        "identified" : true,
+        "name" : "Redis database",
+        "warning" : "It lets anyone in without a password."
+      },
+      "port" : 6379,
+      "text" : "+PONG\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It turns this device away"
+        ],
+        "identified" : true,
+        "name" : "Redis database",
+        "warning" : null
+      },
+      "port" : 6379,
+      "text" : "-DENIED Redis is running in protected mode\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It didn't say what it is.",
+          "This port is usually Redis."
+        ],
+        "identified" : false,
+        "name" : "Open",
+        "warning" : null
+      },
+      "hex" : "009f01",
+      "port" : 6379
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Database",
+          "Version 16.0.4121"
+        ],
+        "identified" : true,
+        "name" : "SQL Server 2022",
+        "warning" : null
+      },
+      "hex" : "0401002b0000010000001a00060100200001020021000103002200000400220001ff100010190000020000",
+      "port" : 1433
+    },
+    {
+      "expected" : {
+        "details" : [
+
+        ],
+        "identified" : true,
+        "name" : "MQTT broker",
+        "warning" : "It lets anyone in without a password."
+      },
+      "hex" : "20020000",
+      "port" : 1883
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Asks for a password"
+        ],
+        "identified" : true,
+        "name" : "MQTT broker",
+        "warning" : null
+      },
+      "hex" : "20020005",
+      "port" : 1883
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It says “router login:”"
+        ],
+        "identified" : true,
+        "name" : "Telnet",
+        "warning" : "Anything typed here, passwords too, travels unencrypted."
+      },
+      "hex" : "fffd18fffb010d0a726f75746572206c6f67696e3a20",
+      "port" : 23
+    },
+    {
+      "expected" : {
+        "details" : [
+
+        ],
+        "identified" : true,
+        "name" : "Screen sharing (VNC)",
+        "warning" : null
+      },
+      "port" : 5900,
+      "text" : "RFB 003.008\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Screen sharing (VNC)"
+        ],
+        "identified" : true,
+        "name" : "macOS Screen Sharing",
+        "warning" : null
+      },
+      "port" : 5900,
+      "text" : "RFB 003.889\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Camera or video stream (RTSP)",
+          "Hipcam"
+        ],
+        "identified" : true,
+        "name" : "RealServer 1.0",
+        "warning" : null
+      },
+      "port" : 554,
+      "text" : "RTSP/1.0 200 OK\r\nCSeq: 1\r\nServer: Hipcam RealServer/V1.0\r\n\r\n"
+    },
+    {
+      "expected" : {
+        "details" : [
+
+        ],
+        "identified" : true,
+        "name" : "Remote Desktop",
+        "warning" : null
+      },
+      "hex" : "030000130ed000001234000200080002000000",
+      "port" : 3389
+    },
+    {
+      "expected" : {
+        "details" : [
+
+        ],
+        "identified" : true,
+        "name" : "Windows file sharing (SMB)",
+        "warning" : null
+      },
+      "hex" : "00000044fe534d4200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "port" : 445
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Over TLS"
+        ],
+        "identified" : true,
+        "name" : "Directory (LDAP)",
+        "warning" : null
+      },
+      "hex" : "300c02010165070a010004000400",
+      "port" : 636
+    },
+    {
+      "expected" : {
+        "details" : [
+          "Directory (LDAP)"
+        ],
+        "identified" : true,
+        "name" : "Active Directory",
+        "warning" : null
+      },
+      "hex" : "302802010164230400301f312e322e3834302e3131333535362e312e342e383030000000000000000000",
+      "port" : 389
+    },
+    {
+      "expected" : {
+        "details" : [
+          "This port is usually MongoDB."
+        ],
+        "identified" : false,
+        "name" : "Open",
+        "warning" : null
+      },
+      "port" : 27017,
+      "text" : ""
+    },
+    {
+      "expected" : {
+        "details" : [
+          "This port is usually a printer."
+        ],
+        "identified" : false,
+        "name" : "Open",
+        "warning" : null
+      },
+      "port" : 9100,
+      "text" : ""
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It didn't say what it is.",
+          "This port is usually a web app."
+        ],
+        "identified" : false,
+        "name" : "Open",
+        "warning" : null
+      },
+      "port" : 8080,
+      "text" : ""
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It didn't say what it is."
+        ],
+        "identified" : false,
+        "name" : "Open",
+        "warning" : null
+      },
+      "port" : 2222,
+      "text" : ""
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It didn't say what it is."
+        ],
+        "identified" : false,
+        "name" : "Open",
+        "warning" : null
+      },
+      "port" : 2222,
+      "text" : "hi\u001b[31m"
+    },
+    {
+      "expected" : {
+        "details" : [
+          "It says “hello there”"
+        ],
+        "identified" : false,
+        "name" : "Open",
+        "warning" : null
+      },
+      "port" : 2222,
+      "text" : "hello there\r\n"
+    }
+  ],
+  "description" : "What listens on a port, from the first thing it sent. `port` is one in lookups/ports.json, or one the person typed.",
+  "lists" : [
+    {
+      "expected" : [
+        21,
+        22,
+        23,
+        25,
+        53,
+        80,
+        110,
+        143,
+        389,
+        443,
+        445,
+        465,
+        554,
+        587,
+        631,
+        636,
+        993,
+        995,
+        1433,
+        1883,
+        3000,
+        3306,
+        3389,
+        5000,
+        5001,
+        5432,
+        5900,
+        5985,
+        6379,
+        7125,
+        8000,
+        8006,
+        8080,
+        8123,
+        8443,
+        8883,
+        9090,
+        9100,
+        27017,
+        32400
+      ],
+      "typed" : null
+    },
+    {
+      "expected" : [
+        21,
+        22,
+        23,
+        25,
+        53,
+        80,
+        110,
+        143,
+        389,
+        443,
+        445,
+        465,
+        554,
+        587,
+        631,
+        636,
+        993,
+        995,
+        1433,
+        1883,
+        3000,
+        3306,
+        3389,
+        5000,
+        5001,
+        5432,
+        5900,
+        5985,
+        6379,
+        7125,
+        8000,
+        8006,
+        8080,
+        8123,
+        8443,
+        8883,
+        9090,
+        9100,
+        27017,
+        32400
+      ],
+      "typed" : 443
+    },
+    {
+      "expected" : [
+        21,
+        22,
+        23,
+        25,
+        53,
+        80,
+        110,
+        143,
+        389,
+        443,
+        445,
+        465,
+        554,
+        587,
+        631,
+        636,
+        993,
+        995,
+        1433,
+        1883,
+        2222,
+        3000,
+        3306,
+        3389,
+        5000,
+        5001,
+        5432,
+        5900,
+        5985,
+        6379,
+        7125,
+        8000,
+        8006,
+        8080,
+        8123,
+        8443,
+        8883,
+        9090,
+        9100,
+        27017,
+        32400
+      ],
+      "typed" : 2222
+    }
+  ],
+  "openings" : [
+    {
+      "expected" : "GET / HTTP/1.1\r\nHost: example.com\r\nUser-Agent: blinkengraphs\r\nAccept: */*\r\nConnection: close\r\n\r\n",
+      "host" : "example.com",
+      "port" : 443
+    },
+    {
+      "expected" : "GET / HTTP/1.1\r\nHost: example.com:8080\r\nUser-Agent: blinkengraphs\r\nAccept: */*\r\nConnection: close\r\n\r\n",
+      "host" : "example.com",
+      "port" : 8080
+    },
+    {
+      "expected" : "GET / HTTP/1.1\r\nHost: [2001:db8::1]\r\nUser-Agent: blinkengraphs\r\nAccept: */*\r\nConnection: close\r\n\r\n",
+      "host" : "2001:db8::1",
+      "port" : 80
+    },
+    {
+      "expected" : null,
+      "host" : "example.com",
+      "port" : 22
+    },
+    {
+      "expected" : "PING\r\n",
+      "host" : "example.com",
+      "port" : 6379
+    }
+  ],
+  "wants_tls" : [
+    {
+      "expected" : true,
+      "hex" : "15030100020246",
+      "port" : 80
+    },
+    {
+      "expected" : true,
+      "port" : 80,
+      "text" : "HTTP/1.1 400 Bad Request\r\n\r\nThe plain HTTP request was sent to HTTPS port"
+    },
+    {
+      "expected" : false,
+      "port" : 80,
+      "text" : "HTTP/1.1 200 OK\r\n\r\nUse HTTPS"
+    }
+  ]
+}

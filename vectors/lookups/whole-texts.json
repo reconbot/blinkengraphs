@@ -1,0 +1,84 @@
+{
+  "cases" : [
+    {
+      "expected" : [
+        "one",
+        "two",
+        "v=spf1 -all"
+      ],
+      "name" : "a set cut short",
+      "servers" : [
+        "one",
+        "two",
+        "v=spf1 -all"
+      ],
+      "system" : [
+        "one",
+        "two"
+      ]
+    },
+    {
+      "expected" : [
+        "one"
+      ],
+      "name" : "the resolver says nothing",
+      "servers" : [
+        "one"
+      ],
+      "system" : null
+    },
+    {
+      "expected" : [
+        "one"
+      ],
+      "name" : "the resolver says there is none",
+      "servers" : [
+        "one"
+      ],
+      "system" : [
+
+      ]
+    },
+    {
+      "expected" : [
+        "one"
+      ],
+      "name" : "the servers can't be reached",
+      "servers" : null,
+      "system" : [
+        "one"
+      ]
+    },
+    {
+      "expected" : [
+        "one"
+      ],
+      "name" : "the servers have none",
+      "servers" : [
+
+      ],
+      "system" : [
+        "one"
+      ]
+    },
+    {
+      "expected" : [
+        "inside"
+      ],
+      "name" : "a network with answers of its own",
+      "servers" : [
+        "outside"
+      ],
+      "system" : [
+        "inside"
+      ]
+    },
+    {
+      "expected" : null,
+      "name" : "nobody answers",
+      "servers" : null,
+      "system" : null
+    }
+  ],
+  "description" : "A resolver's TXT set against the one the domain's own name servers sent over TCP. `system` is null when the resolver said nothing, `servers` when none could be reached."
+}

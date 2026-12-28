@@ -1,0 +1,657 @@
+{
+  "cases" : [
+    {
+      "asn" : "AS701",
+      "expected" : "Verizon"
+    },
+    {
+      "asn" : "7018",
+      "expected" : "AT&T"
+    },
+    {
+      "asn" : "as20115",
+      "expected" : "Spectrum"
+    },
+    {
+      "asn" : "64500",
+      "expected" : null
+    },
+    {
+      "asn" : "x",
+      "expected" : null
+    },
+    {
+      "asn" : "64500",
+      "expected" : "Example Fiber",
+      "rdap" : {
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "EXAMPLE-MNT"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "Example Fiber, Inc."
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "org"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-AS",
+        "objectClassName" : "autnum"
+      }
+    },
+    {
+      "asn" : "64500",
+      "expected" : "Cox Communications",
+      "rdap" : {
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "EXAMPLE-MNT"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "Cox Communications, LLC"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "org"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-AS",
+        "objectClassName" : "autnum"
+      }
+    },
+    {
+      "asn" : "64500",
+      "expected" : "T-Mobile USA",
+      "rdap" : {
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "EXAMPLE-MNT"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "T-Mobile USA, Inc."
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "org"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-AS",
+        "objectClassName" : "autnum"
+      }
+    },
+    {
+      "asn" : "64500",
+      "expected" : "Telefonica Germany GmbH & Co.OHG",
+      "rdap" : {
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "EXAMPLE-MNT"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "Telefonica Germany GmbH & Co.OHG"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "org"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-AS",
+        "objectClassName" : "autnum"
+      }
+    },
+    {
+      "asn" : "64500",
+      "expected" : "Orange",
+      "rdap" : {
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "EXAMPLE-MNT"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "Orange S.A."
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "org"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-AS",
+        "objectClassName" : "autnum"
+      }
+    },
+    {
+      "asn" : "64500",
+      "expected" : "SingTel Optus",
+      "rdap" : {
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "EXAMPLE-MNT"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "SingTel Optus Pty Ltd"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "org"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-AS",
+        "objectClassName" : "autnum"
+      }
+    },
+    {
+      "asn" : "64500",
+      "expected" : "Limited",
+      "rdap" : {
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "EXAMPLE-MNT"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "Limited"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "org"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-AS",
+        "objectClassName" : "autnum"
+      }
+    },
+    {
+      "asn" : "64500",
+      "expected" : null,
+      "rdap" : {
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "EXAMPLE-MNT"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "Example Fiber, Inc."
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "org"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-AS",
+        "objectClassName" : "ip network"
+      }
+    },
+    {
+      "asn" : "64500",
+      "expected" : null,
+      "rdap" : {
+        "name" : "EXAMPLE-AS",
+        "objectClassName" : "autnum"
+      }
+    }
+  ],
+  "description" : "What a person calls the network behind a public address: the brand its AS number has in lookups/internet-providers.json, else the name in the number's RDAP record (`rdap`) without the company form. Null where neither tells."
+}

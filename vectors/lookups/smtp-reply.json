@@ -1,0 +1,45 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "code" : 220,
+        "starttls" : false
+      },
+      "text" : "220 mx.test ESMTP\r\n"
+    },
+    {
+      "expected" : null,
+      "text" : "250-mx.test\r\n250-SIZE 1\r\n"
+    },
+    {
+      "expected" : null,
+      "text" : "250 mx.te"
+    },
+    {
+      "expected" : {
+        "code" : 250,
+        "starttls" : true
+      },
+      "text" : "250-mx.test\r\n250-STARTTLS\r\n250 SIZE 1\r\n"
+    },
+    {
+      "expected" : {
+        "code" : 250,
+        "starttls" : false
+      },
+      "text" : "250 STARTTLS.test\r\n"
+    },
+    {
+      "expected" : {
+        "code" : 220,
+        "starttls" : false
+      },
+      "text" : "220 lone.test\n"
+    },
+    {
+      "expected" : null,
+      "text" : "HTTP/1.1 400\r\n"
+    }
+  ],
+  "description" : "A reply as SMTP frames it; null until all of it is in. `starttls`: it offers STARTTLS, read as the reply to EHLO."
+}

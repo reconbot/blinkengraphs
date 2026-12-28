@@ -1,0 +1,180 @@
+{
+  "cases" : [
+    {
+      "expected" : null,
+      "name" : "still trying",
+      "readings" : [
+        "closed"
+      ],
+      "total" : 3
+    },
+    {
+      "expected" : {
+        "level" : "fine",
+        "note" : "example.com answers, but none of the 2 common ports is open.",
+        "title" : "No services found"
+      },
+      "name" : "nothing open",
+      "readings" : [
+        "closed",
+        "silent"
+      ],
+      "total" : 2
+    },
+    {
+      "expected" : {
+        "level" : "unknown",
+        "note" : "example.com may be off, or a firewall may be hiding it.",
+        "title" : "Nothing answered"
+      },
+      "name" : "nothing answers",
+      "readings" : [
+        "silent",
+        "silent"
+      ],
+      "total" : 2
+    },
+    {
+      "expected" : {
+        "level" : "unknown",
+        "note" : "Allow it in Settings, Privacy & Security, Local Network.",
+        "title" : "Local Network is off"
+      },
+      "name" : "Local Network is off",
+      "readings" : [
+        "denied",
+        "denied"
+      ],
+      "total" : 2
+    },
+    {
+      "expected" : {
+        "level" : "unknown",
+        "note" : "example.com has no address to connect to.",
+        "title" : "No address"
+      },
+      "name" : "no address",
+      "readings" : [
+        "no-address",
+        "no-address"
+      ],
+      "total" : 2
+    },
+    {
+      "expected" : {
+        "level" : "fine",
+        "note" : "Of 2 common ports on example.com.",
+        "title" : "1 service found"
+      },
+      "name" : "one service",
+      "readings" : [
+        {
+          "port" : 22,
+          "text" : "SSH-2.0-OpenSSH_9.6\r\n"
+        },
+        "closed"
+      ],
+      "total" : 2
+    },
+    {
+      "expected" : {
+        "level" : "warn",
+        "note" : "Check port 6379, Redis database.",
+        "title" : "2 services found"
+      },
+      "name" : "two, one of them open to anyone",
+      "readings" : [
+        {
+          "port" : 22,
+          "text" : "SSH-2.0-OpenSSH_9.6\r\n"
+        },
+        {
+          "port" : 6379,
+          "text" : "+PONG\r\n"
+        },
+        "closed"
+      ],
+      "total" : 3
+    },
+    {
+      "expected" : {
+        "level" : "unknown",
+        "note" : "Something on the way, such as a VPN or firewall, accepts every connection.",
+        "title" : "Can't tell what's open"
+      },
+      "name" : "something on the way accepts everything",
+      "readings" : [
+        {
+          "port" : 8080,
+          "text" : ""
+        },
+        {
+          "port" : 8080,
+          "text" : ""
+        },
+        {
+          "port" : 8080,
+          "text" : ""
+        },
+        {
+          "port" : 8080,
+          "text" : ""
+        },
+        {
+          "port" : 22,
+          "text" : "SSH-2.0-OpenSSH_9.6\r\n"
+        }
+      ],
+      "total" : 5
+    },
+    {
+      "expected" : {
+        "level" : "fine",
+        "note" : "Of 5 common ports on example.com.",
+        "title" : "5 services found"
+      },
+      "name" : "most say what they are",
+      "readings" : [
+        {
+          "port" : 22,
+          "text" : "SSH-2.0-OpenSSH_9.6\r\n"
+        },
+        {
+          "port" : 22,
+          "text" : "SSH-2.0-OpenSSH_9.6\r\n"
+        },
+        {
+          "port" : 22,
+          "text" : "SSH-2.0-OpenSSH_9.6\r\n"
+        },
+        {
+          "port" : 8080,
+          "text" : ""
+        },
+        {
+          "port" : 8080,
+          "text" : ""
+        }
+      ],
+      "total" : 5
+    },
+    {
+      "expected" : {
+        "level" : "fine",
+        "note" : "Of 3 common ports on example.com.",
+        "title" : "1 service found"
+      },
+      "name" : "one open port that says nothing",
+      "readings" : [
+        {
+          "port" : 8080,
+          "text" : ""
+        },
+        "closed",
+        "closed"
+      ],
+      "total" : 3
+    }
+  ],
+  "description" : "The line the Services view opens with. `readings` are of ports 1, 2, 3 and so on: a word, or what an open one sent on the port it is usually for. `expected` is null until every port has been tried."
+}

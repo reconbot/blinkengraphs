@@ -1,0 +1,56 @@
+{
+  "cases" : [
+    {
+      "domain" : [
+        "a.test",
+        "b.test"
+      ],
+      "expected" : null,
+      "name" : "the same, whatever the order and case",
+      "registry" : [
+        "B.test.",
+        "a.test"
+      ]
+    },
+    {
+      "domain" : [
+        "a.test",
+        "new.test"
+      ],
+      "expected" : {
+        "only_domain" : [
+          "new.test"
+        ],
+        "only_registry" : [
+          "old.test"
+        ]
+      },
+      "name" : "each has one of its own",
+      "registry" : [
+        "a.test",
+        "old.test"
+      ]
+    },
+    {
+      "domain" : [
+        "a.test"
+      ],
+      "expected" : null,
+      "name" : "the registry names none",
+      "registry" : [
+
+      ]
+    },
+    {
+      "domain" : [
+
+      ],
+      "expected" : null,
+      "name" : "the domain names none",
+      "registry" : [
+        "a.test"
+      ]
+    }
+  ],
+  "description" : "The name servers the registration and the NS records don't share; null where they agree or either side is unknown."
+}

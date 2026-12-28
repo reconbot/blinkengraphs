@@ -1,0 +1,81 @@
+{
+  "cases" : [
+    {
+      "expected" : [
+
+      ],
+      "name" : "fits",
+      "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.2\" baseProfile=\"tiny-ps\"><title>A</title></svg>"
+    },
+    {
+      "expected" : [
+        {
+          "kind" : "profile"
+        }
+      ],
+      "name" : "not marked as Tiny PS",
+      "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\"><title>A</title></svg>"
+    },
+    {
+      "expected" : [
+        {
+          "kind" : "no-title"
+        }
+      ],
+      "name" : "a title further in doesn't count",
+      "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.2\" baseProfile=\"tiny-ps\"><g><title>A</title></g></svg>"
+    },
+    {
+      "expected" : [
+        {
+          "elements" : [
+            "image",
+            "script"
+          ],
+          "kind" : "forbidden"
+        }
+      ],
+      "name" : "elements ruled out",
+      "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.2\" baseProfile=\"tiny-ps\"><title>A</title><script/><g><image/></g></svg>"
+    },
+    {
+      "expected" : [
+        {
+          "kind" : "not-svg"
+        }
+      ],
+      "name" : "another kind of file",
+      "svg" : "<html><body/></html>"
+    },
+    {
+      "expected" : [
+        {
+          "kind" : "not-svg"
+        }
+      ],
+      "name" : "cut short",
+      "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.2\" baseProfile=\"tiny-ps\"><title>A"
+    },
+    {
+      "expected" : [
+        {
+          "kind" : "not-svg"
+        }
+      ],
+      "name" : "empty",
+      "svg" : ""
+    },
+    {
+      "expected" : [
+        {
+          "bytes" : 40111,
+          "kind" : "large"
+        }
+      ],
+      "fill" : 40000,
+      "name" : "large",
+      "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.2\" baseProfile=\"tiny-ps\"><title>A</title><desc>{}</desc></svg>"
+    }
+  ],
+  "description" : "An SVG against the profile inboxes accept. All but `large` are fatal."
+}

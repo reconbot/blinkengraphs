@@ -153,7 +153,7 @@ def check_vector_names():
 # Bare filenames are skipped: many name a platform repo's file, such as `defaults.override.json`.
 LINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
 EXTERNAL_LINK = re.compile(r"\[[^\]]*\]\([a-z]+:[^)]*\)")
-TICKED = re.compile(r"`((?:rules|vectors|docs|fixtures|tokens|brand)/[^`\s]*)`")
+TICKED = re.compile(r"`((?:rules|vectors|docs|fixtures|tokens|brand|lookups)/[^`\s]*)`")
 
 
 def check_links():

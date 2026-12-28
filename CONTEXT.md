@@ -50,6 +50,14 @@ _Avoid_: service, test
 A host known to answer that shows whether the internet works. Two stand for each Internet member of Diagnostics, and one answering is enough. A Chosen Target is never one: its own silence can't say whose fault it is.
 _Avoid_: canary, control, fallback
 
+**Lookup**:
+One question about the Chosen Target's name or address, asked when its view is opened and not measured over time: a DNS record, a registration, a certificate, a mail server or a port. Laid out by `rules/lookups.md`. It takes no part in the Verdict. The Public Address is a Probe, though the ways it asks are called lookups too.
+_Avoid_: check (a Target Check is a Probe), scan, test
+
+**Unanswered**:
+A Lookup that got no reply, as opposed to **none**, a reply that says there is nothing. Silence is never shown as absence.
+_Avoid_: missing, failed, empty
+
 **Gateway**:
 The first-hop router on a Link's default route. Behind a VPN tunnel, which has none, the Gateway is that of the Link carrying the tunnel. A cellular Link has none: its first hop is the carrier's router, not part of the user's network.
 _Avoid_: router, default gateway IP
@@ -151,7 +159,7 @@ The detail view that opens from a Meter, a hotkey or the app itself. It shows th
 _Avoid_: popup, dashboard, flyout
 
 **Network View**:
-A Check-up App's one screen, laid out by `rules/network-view.md`: what is at fault, the Path, and the measurements of the Chosen Target and its network. A Monitor App has the Panel's Network tab instead.
+A Check-up App's main screen, laid out by `rules/network-view.md`: what is at fault, the Path, and the measurements of the Chosen Target and its network. A Monitor App has the Panel's Network tab instead.
 _Avoid_: dashboard, network tab
 
 **Device Tests**:

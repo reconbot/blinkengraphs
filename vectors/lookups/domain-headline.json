@@ -1,0 +1,513 @@
+{
+  "cases" : [
+    {
+      "certificate" : null,
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "fine",
+        "note" : "2 of 2 name servers answered",
+        "title" : "The domain is working"
+      },
+      "host" : "example.com",
+      "name" : "all is well",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : null,
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "bad",
+        "note" : "example.com ran out 3 days ago",
+        "title" : "The registration has expired"
+      },
+      "host" : "example.com",
+      "name" : "the registration has expired",
+      "registration" : {
+        "expires" : "2027-01-12",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : null,
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "warn",
+        "note" : "example.com",
+        "title" : "The registration ends today"
+      },
+      "host" : "example.com",
+      "name" : "it ends today",
+      "registration" : {
+        "expires" : "2027-01-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : null,
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "warn",
+        "note" : "example.com",
+        "title" : "The registration ends in 1 day"
+      },
+      "host" : "example.com",
+      "name" : "it ends tomorrow",
+      "registration" : {
+        "expires" : "2027-01-16",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : null,
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "warn",
+        "note" : "example.com",
+        "title" : "The registration ends in 30 days"
+      },
+      "host" : "example.com",
+      "name" : "it ends in thirty days",
+      "registration" : {
+        "expires" : "2027-02-14",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : null,
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "fine",
+        "note" : "2 of 2 name servers answered",
+        "title" : "The domain is working"
+      },
+      "host" : "example.com",
+      "name" : "thirty-one is far enough",
+      "registration" : {
+        "expires" : "2027-02-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : {
+        "expires" : "2027-01-12",
+        "issuer" : "R1",
+        "named" : true,
+        "starts" : "2026-10-07",
+        "subject" : "example.com",
+        "trusted" : true
+      },
+      "dnssec" : "broken",
+      "expected" : {
+        "level" : "bad",
+        "note" : "Its signatures don't hold, so many networks can't find example.com",
+        "title" : "DNSSEC is broken"
+      },
+      "host" : "example.com",
+      "name" : "broken signatures",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : {
+        "expires" : "2027-01-12",
+        "issuer" : "R1",
+        "named" : true,
+        "starts" : "2026-10-07",
+        "subject" : "example.com",
+        "trusted" : true
+      },
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "bad",
+        "note" : "It ran out 3 days ago, so browsers refuse www.example.com",
+        "title" : "The web certificate has expired"
+      },
+      "host" : "www.example.com",
+      "name" : "the certificate has expired",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : {
+        "expires" : "2027-04-15",
+        "issuer" : "R1",
+        "named" : true,
+        "starts" : "2027-01-16",
+        "subject" : "example.com",
+        "trusted" : true
+      },
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "bad",
+        "note" : "Browsers refuse example.com until it is",
+        "title" : "The web certificate isn't valid yet"
+      },
+      "host" : "example.com",
+      "name" : "it isn't valid yet",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : {
+        "expires" : "2027-04-05",
+        "issuer" : "R1",
+        "named" : true,
+        "starts" : "2027-01-05",
+        "subject" : "example.com",
+        "trusted" : false
+      },
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "bad",
+        "note" : "Browsers warn before they open example.com",
+        "title" : "The web certificate isn't trusted"
+      },
+      "host" : "example.com",
+      "name" : "it isn't trusted",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : {
+        "expires" : "2027-04-05",
+        "issuer" : "R1",
+        "named" : false,
+        "starts" : "2027-01-05",
+        "subject" : "example.com",
+        "trusted" : true
+      },
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "bad",
+        "note" : "Browsers warn before they open example.com",
+        "title" : "The web certificate is for another name"
+      },
+      "host" : "example.com",
+      "name" : "it is for another name",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : {
+        "expires" : "2027-01-20",
+        "issuer" : "R1",
+        "named" : true,
+        "starts" : "2026-10-22",
+        "subject" : "example.com",
+        "trusted" : true
+      },
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "warn",
+        "note" : "example.com's renewal looks overdue",
+        "title" : "The web certificate ends in 5 days"
+      },
+      "host" : "example.com",
+      "name" : "it ends soon",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : {
+        "expires" : "2027-01-16",
+        "issuer" : "R1",
+        "named" : true,
+        "starts" : "2026-10-18",
+        "subject" : "example.com",
+        "trusted" : true
+      },
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "warn",
+        "note" : "example.com's renewal looks overdue",
+        "title" : "The web certificate ends within a day"
+      },
+      "host" : "example.com",
+      "name" : "it ends within a day",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : null,
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "warn",
+        "note" : "example.com's registration and its NS records don't match",
+        "title" : "The registry lists other name servers"
+      },
+      "host" : "example.com",
+      "name" : "the registry names other servers",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "name_servers" : [
+          "ns1.example.net",
+          "old.example.org"
+        ],
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : null,
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "fine",
+        "note" : "2 of 3 name servers answered",
+        "title" : "The domain is working"
+      },
+      "host" : "example.com",
+      "name" : "a silent server is no fault",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns3.example.net",
+          "outcome" : "silent"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : null,
+      "dnssec" : "unsigned",
+      "expected" : {
+        "level" : "fine",
+        "note" : "example.com",
+        "title" : "The domain is working"
+      },
+      "host" : "example.com",
+      "name" : "no registration to read",
+      "registration" : {
+        "reading" : "not-offered"
+      },
+      "servers" : [
+
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    },
+    {
+      "certificate" : null,
+      "dnssec" : "incomplete",
+      "expected" : {
+        "level" : "fine",
+        "note" : "2 of 2 name servers answered",
+        "title" : "The domain is working"
+      },
+      "host" : "example.com",
+      "name" : "keys nobody vouches for are no fault",
+      "registration" : {
+        "expires" : "2027-04-15",
+        "reading" : "found"
+      },
+      "servers" : [
+        {
+          "host" : "ns1.example.net",
+          "outcome" : "answered"
+        },
+        {
+          "host" : "ns2.example.net",
+          "outcome" : "answered"
+        }
+      ],
+      "today" : "2027-01-15",
+      "zone" : "example.com"
+    }
+  ],
+  "description" : "The line the Domain view opens with, the worst thing first. `certificate` is null where nothing serves one."
+}

@@ -1,0 +1,411 @@
+{
+  "cases" : [
+    {
+      "domain" : "example.edu",
+      "expected" : {
+        "expires" : "2027-02-01",
+        "name_servers" : [
+          "ns1.example.net",
+          "ns2.example.net"
+        ],
+        "reading" : "found",
+        "registered" : "1985-05-23",
+        "registrar" : null,
+        "status" : [
+
+        ]
+      },
+      "name" : "EDUCAUSE's",
+      "reply" : "This Registry database contains ONLY .EDU domains.\r\nA Web interface for the .EDU EDUCAUSE Whois Server is\r\navailable at: http://whois.educause.edu\r\n-------------------------------------------------------------\r\nDomain Name: EXAMPLE.EDU\r\n\r\nRegistrant:\r\n\tExample University\r\n\tCambridge, MA 02139\r\n\r\nName Servers:\r\n\tNS2.EXAMPLE.NET\r\n\tNS1.EXAMPLE.NET\r\n\r\nDomain record activated:    23-May-1985\r\nDomain record last updated: 26-Dec-2026\r\nDomain expires:             01-Feb-2027\r"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : "2027-02-01",
+        "name_servers" : [
+          "ns1.example.net"
+        ],
+        "reading" : "found",
+        "registered" : "2002-10-01",
+        "registrar" : "Example Registrar, Inc.",
+        "status" : [
+          "client transfer prohibited",
+          "ok"
+        ]
+      },
+      "name" : "ICANN's",
+      "reply" : "Domain Name: example.io\nRegistrar WHOIS Server:\nRegistrar URL:\nCreation Date: 2002-10-01T01:00:00Z\nRegistry Expiry Date: 2027-02-01T01:00:00Z\nRegistrar: Example Registrar, Inc.\nDomain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\nDomain Status: ok https://icann.org/epp#ok\nRegistrant State/Province: CA\nName Server: NS1.EXAMPLE.NET\n>>> Last update of WHOIS database: 2026-12-28T03:07:06Z <<<"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : "2027-02-01",
+        "name_servers" : [
+          "ns1.example.net"
+        ],
+        "reading" : "found",
+        "registered" : null,
+        "registrar" : "Example Registrar",
+        "status" : [
+          "ok"
+        ]
+      },
+      "name" : "a contact and a registrar with dates of their own",
+      "reply" : "Domain:             example.it\nStatus:             ok\nExpire Date:        2027-02-01\n\nRegistrant\n  Organization:     Example S.p.A.\n  Created:          2018-03-02 19:04:02\n\nRegistrar\n  Organization:     Example Registrar\n  Web:              https://www.example.com/\n\nNameservers\n  ns1.example.net"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : null,
+        "name_servers" : [
+          "ns1.example.net"
+        ],
+        "reading" : "found",
+        "registered" : "2000-12-04",
+        "registrar" : "Example",
+        "status" : [
+
+        ]
+      },
+      "name" : "a contact's fields without a heading",
+      "reply" : "domain:            example.at\nregistrar:         Example ( https://nic.at/registrar/1 )\nnserver:           ns1.example.net\nregistered:        20001204 00:00:00\n\norganization:      Example LLC\nnic-hdl:           EX1-NICAT\nstatus:            linked\ncreated:           19990101"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : null,
+        "name_servers" : [
+
+        ],
+        "reading" : "found",
+        "registered" : "2027-02-01",
+        "registrar" : "Example Registrar",
+        "status" : [
+
+        ]
+      },
+      "name" : "a handle gives way to the name",
+      "reply" : "Domain:       example.sk\nCreated:      2027-02-01\nAuthorised Registrar: EXAM-0001\n\nRegistrar:    EXAM-0001\nName:         Example Registrar\nOrganization: Example Holding\nCreated:      2018-06-27"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : null,
+        "name_servers" : [
+
+        ],
+        "reading" : "found",
+        "registered" : "2027-02-01",
+        "registrar" : "EXAMPLE-RU",
+        "status" : [
+
+        ]
+      },
+      "name" : "a person among the domain's fields",
+      "reply" : "domain:        EXAMPLE.RU\nperson:        Private Person\nregistrar:     EXAMPLE-RU\ncreated:       2027-02-01T21:00:00Z"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : "2027-02-01",
+        "name_servers" : [
+          "ns1.example.net"
+        ],
+        "reading" : "found",
+        "registered" : "2027-02-01",
+        "registrar" : null,
+        "status" : [
+
+        ]
+      },
+      "name" : "dates in sentences",
+      "reply" : "Domain Name: example.mo\nRecord created on 2027-02-01 22:59:12.55172\nRecord expires on 2027-02-01\n\nDomain name servers:\n--------------------\nns1.example.net"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : "2027-02-01",
+        "name_servers" : [
+          "ns1.example.net"
+        ],
+        "reading" : "found",
+        "registered" : null,
+        "registrar" : null,
+        "status" : [
+
+        ]
+      },
+      "name" : "Japan's",
+      "reply" : "[ JPRS database provides information on network administration. ]\n[Domain Name]    EXAMPLE.JP\np. [Name Server]    ns1.example.net\n[Expires on]     2027/02/01"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : null,
+        "name_servers" : [
+          "ns1.example.net"
+        ],
+        "reading" : "found",
+        "registered" : "2027-02-01",
+        "registrar" : "Example Inc.",
+        "status" : [
+          "active"
+        ]
+      },
+      "name" : "Guernsey's",
+      "reply" : "Domain Status:\n     Active\n\nRegistrar:\n     Example Inc. (http://www.example.com)\n\nRelevant dates:\n     Registered on 1st February 2027 at 00:00:00.000\n\nName servers:\n     ns1.example.net"
+    },
+    {
+      "domain" : "example.dk",
+      "expected" : {
+        "expires" : "2027-02-01",
+        "name_servers" : [
+          "ns1.example.net"
+        ],
+        "reading" : "found",
+        "registered" : null,
+        "registrar" : null,
+        "status" : [
+
+        ]
+      },
+      "name" : "Denmark's, whose DNS is the domain",
+      "reply" : "Domain:   example.dk\nDNS:      example.dk\nExpires:  2027-02-01\n\nNameservers\nHostname: ns1.example.net"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : "2027-02-01",
+        "name_servers" : [
+
+        ],
+        "reading" : "found",
+        "registered" : null,
+        "registrar" : null,
+        "status" : [
+
+        ]
+      },
+      "name" : "Kazakhstan's",
+      "reply" : "Registrant\nName...................: Example\nState..................: CA\n\nPrimary server.........: x\nExpiration date........: 2027-02-01 19:00:00 (GMT+0:00)"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "expires" : null,
+        "name_servers" : [
+
+        ],
+        "reading" : "found",
+        "registered" : "2027-02-01",
+        "registrar" : null,
+        "status" : [
+
+        ]
+      },
+      "name" : "Belgium's",
+      "reply" : "Domain: example.be\nStatus:\tNOT AVAILABLE\nRegistered:\tMon Feb 1 2027"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "reading" : "missing"
+      },
+      "name" : "not found",
+      "reply" : "Domain Name: x.edu\nThe domain name you requested was not found in our database."
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "reading" : "missing"
+      },
+      "name" : "free",
+      "reply" : "Domain: x.de\nStatus: free"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "reading" : "missing"
+      },
+      "name" : "available",
+      "reply" : "Domain:\tx.be\nStatus:\tAVAILABLE"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "reading" : "missing"
+      },
+      "name" : "no object found",
+      "reply" : "Domain Name: x.gs\nDomain Status: No Object Found"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "reading" : "missing"
+      },
+      "name" : "only a comment",
+      "reply" : "% nothing found"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "reading" : "missing"
+      },
+      "name" : "no match",
+      "reply" : "No match!!"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "reading" : "missing"
+      },
+      "name" : "it doesn't exist",
+      "reply" : "The queried object does not exist: DOMAIN NOT FOUND"
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "reading" : "withheld"
+      },
+      "name" : "a refusal isn't an absence",
+      "reply" : "Requests of this client are not permitted. Please use https://www.nic.ch/whois/ for queries."
+    },
+    {
+      "domain" : "example.test",
+      "expected" : {
+        "reading" : "withheld"
+      },
+      "name" : "nothing",
+      "reply" : ""
+    }
+  ],
+  "dates" : [
+    {
+      "expected" : "2027-02-01",
+      "text" : "2027-02-01T01:00:00Z"
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "2027. 02. 01."
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "2027/02/01"
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "20270201 #162310"
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "01-02-2027"
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "01/02/2027 23:59:39"
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "1.2.2027"
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "01-Feb-2027"
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "2027-Feb-01."
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "February  1 2027"
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "Mon Feb 1 2027"
+    },
+    {
+      "expected" : "2027-02-01",
+      "text" : "1st February 2027 at 00"
+    },
+    {
+      "expected" : null,
+      "text" : ""
+    },
+    {
+      "expected" : null,
+      "text" : "never"
+    },
+    {
+      "expected" : null,
+      "text" : "2027"
+    },
+    {
+      "expected" : null,
+      "text" : "2027-13-01"
+    },
+    {
+      "expected" : null,
+      "text" : "01-02-27"
+    },
+    {
+      "expected" : null,
+      "text" : "99999999999"
+    },
+    {
+      "expected" : null,
+      "text" : "N/A"
+    },
+    {
+      "expected" : null,
+      "text" : "Feb 2027"
+    }
+  ],
+  "description" : "whois replies in the layouts registries use, with the names changed. `reading`: found; missing, the registry has no record of it; or withheld, it answered with nothing about the domain.",
+  "queries" : [
+    {
+      "domain" : "example.edu",
+      "expected" : "example.edu\r\n",
+      "server" : "whois.educause.edu"
+    },
+    {
+      "domain" : "example.de",
+      "expected" : "-T dn example.de\r\n",
+      "server" : "whois.denic.de"
+    },
+    {
+      "domain" : "example.jp",
+      "expected" : "example.jp/e\r\n",
+      "server" : "whois.jprs.jp"
+    },
+    {
+      "domain" : "example.edu\r\nother.edu",
+      "expected" : null,
+      "server" : "whois.educause.edu"
+    }
+  ],
+  "servers" : [
+    {
+      "expected" : {
+        "host" : "whois.educause.edu",
+        "reading" : "at"
+      },
+      "name" : "the root names it",
+      "reply" : "% IANA WHOIS server\n\ndomain:       EDU\n\nwhois:        whois.educause.edu\n"
+    },
+    {
+      "expected" : {
+        "reading" : "none"
+      },
+      "name" : "there is none",
+      "reply" : "domain:       GR\n\nwhois:\n\nstatus:       ACTIVE\n"
+    },
+    {
+      "expected" : {
+        "reading" : "unanswered"
+      },
+      "name" : "an answer of another kind",
+      "reply" : "try later"
+    }
+  ]
+}

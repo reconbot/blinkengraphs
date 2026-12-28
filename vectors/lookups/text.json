@@ -1,0 +1,69 @@
+{
+  "cases" : [
+    {
+      "expected" : "one two three four",
+      "fit" : "line",
+      "name" : "a line break in a line",
+      "text" : "one\r\ntwo\tthree   four"
+    },
+    {
+      "expected" : "abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi …",
+      "fit" : "line",
+      "name" : "a hundred characters at most",
+      "text" : "abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi "
+    },
+    {
+      "expected" : "abcdefghi",
+      "fit" : "line",
+      "name" : "direction overrides and zero-width characters go",
+      "text" : "abc‮def​ghi﻿"
+    },
+    {
+      "expected" : "é́́́x",
+      "fit" : "line",
+      "name" : "accents stack four high at most",
+      "text" : "é́́́́́́́́x"
+    },
+    {
+      "expected" : "a\nb\nc",
+      "fit" : "block",
+      "limit" : 100,
+      "lines" : 40,
+      "name" : "lines are kept",
+      "text" : "a\nb\nc"
+    },
+    {
+      "expected" : "a\nb c d",
+      "fit" : "block",
+      "limit" : 100,
+      "lines" : 2,
+      "name" : "past the last line, breaks are spaces",
+      "text" : "a\nb\nc\nd"
+    },
+    {
+      "expected" : "abcde…",
+      "fit" : "block",
+      "limit" : 5,
+      "lines" : 1,
+      "name" : "cut where the limit is",
+      "text" : "abcdefgh"
+    },
+    {
+      "expected" : "abcde",
+      "fit" : "block",
+      "limit" : 5,
+      "lines" : 1,
+      "name" : "exactly the limit isn't cut",
+      "text" : "abcde"
+    },
+    {
+      "expected" : "hi [31m",
+      "fit" : "block",
+      "limit" : 100,
+      "lines" : 1,
+      "name" : "an escape becomes a space",
+      "text" : "hi\u001b[31m"
+    }
+  ],
+  "description" : "Text a stranger sent, made fit to draw. `line`: one short line; `block`: at most `limit` characters on at most `lines` lines."
+}

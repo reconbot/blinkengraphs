@@ -108,9 +108,14 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`rules/plain-words.md`](rules/plain-words.md) | Phone and TV apps: the public address line, and the TV's Answer |
 | [`rules/speed-test.md`](rules/speed-test.md) | Phone and TV apps: the speed test, on a button |
 | [`rules/network-view.md`](rules/network-view.md) | Phone and TV apps: what the screen shows, in what order, and the report |
+| [`rules/lookups.md`](rules/lookups.md) | Phone and tablet apps: looking up the target's domain, email and services, and reading what strangers send |
+| [`rules/domain.md`](rules/domain.md) | Registration, name servers, certificate, who runs a site and what it was built with |
+| [`rules/email.md`](rules/email.md) | Mail servers, SPF, DMARC, DKIM, MTA-STS and BIMI |
+| [`rules/services.md`](rules/services.md) | Which ports to try, and naming what answers |
 | [`rules/records.md`](rules/records.md) | Records: results, the Verdict and exported Rows as JSON Lines and CSV, for command lines and exports |
 | [`defaults.json`](defaults.json) | Shared defaults: Diagnostics, Probe Groups, intervals, timeouts and history lengths. Platforms override it per [`rules/defaults.md`](rules/defaults.md) |
 | [`check-up.json`](check-up.json) | What the phone and TV apps share beyond `defaults.json`: presets, options, graph span and speed test |
+| [`lookups/`](lookups/) | What the lookups know: companies by their marks, internet providers, ports, web products, [Recog](lookups/recog/LICENSE)'s patterns, and limits |
 | [`vectors/verdict/`](vectors/verdict/) | Test vectors: inputs and the Findings each platform must produce |
 | [`vectors/verdict-settling/`](vectors/verdict-settling/) | Test vectors: the rules' Findings over time and the Verdict Settling shows |
 | [`vectors/verdict-state/`](vectors/verdict-state/) | Test vectors: the Verdict's state and what it shows, over time |
@@ -129,6 +134,7 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`vectors/answer/`](vectors/answer/) | Diagnostics, checks and speed → the Answer |
 | [`vectors/address-line/`](vectors/address-line/) | Public Address readings → the line shown |
 | [`vectors/speed-test/`](vectors/speed-test/) | Bytes over time → rate, and rate → grade |
+| [`vectors/lookups/`](vectors/lookups/) | Records, replies and pages → what the lookups say of them |
 | [`vectors/defaults/`](vectors/defaults/) | Defaults and overrides → merged defaults |
 | [`vectors/sketch/`](vectors/sketch/) | Histogram index, encoding and merged aggregates |
 | [`vectors/records/`](vectors/records/) | Records → JSON and exact CSV lines |
