@@ -1,5 +1,17 @@
 # Changelog
 
+## [17.0.0](https://github.com/reconbot/blinkengraphs/compare/v16.4.0...v17.0.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* rule 5 tells the pings' loss, and gives the new Fault Domain Internet when the Gateway answers no ping.
+
+### Features
+
+* provider loss is counted in pings, and blamed on nobody while the Gateway is unseen ([#144](https://github.com/reconbot/blinkengraphs/issues/144)) ([3409b1f](https://github.com/reconbot/blinkengraphs/commit/3409b1f9e46327102b3f1c96392784f185e6c519))
+* the report holds what each view shows and every lookup ([#146](https://github.com/reconbot/blinkengraphs/issues/146)) ([0cf2976](https://github.com/reconbot/blinkengraphs/commit/0cf2976d548985f37159aebe874dea7941365df5))
+
 ## [16.4.0](https://github.com/reconbot/blinkengraphs/compare/v16.3.0...v16.4.0) (2026-12-28)
 
 
