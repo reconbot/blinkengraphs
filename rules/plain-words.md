@@ -27,12 +27,10 @@ A severity, a headline, a reason, something to try, and sometimes a second fault
 
 **The nearest fault leads.** The Verdict lists the most severe first. The Answer takes the first of these that shows: `gateway-unreachable`, `captive-portal`, `internet-unreachable`, `ipv4-broken`, `lan-unstable`, `isp-loss`, `dns`, `remote-loss`. With none, the target's fault, then "no answer yet", then working. A filtered ping or broken IPv6 alone stops no app, so neither is an Answer.
 
-**When `lan-unstable` shows,** pings to the router are compared with pings through it. *near* is the Gateway's loss. *far* is the least loss of the ICMP Internet members, or of the HTTPS ones where ping is filtered or not measured. The loss past the router is `beyond = max(0, 1 − (1 − far) / (1 − near))`.
+**When `lan-unstable` shows,** pings to the router are compared with pings through it, as in [`verdict.md`](verdict.md), "A Gateway that ignores ping", which also defines *far*. *near* is the Gateway's loss. The loss past the router is `beyond = max(0, 1 − (1 − far) / (1 − near))`, or 0 where *near* is 100%.
 
 | When | Then |
 |---|---|
-| *near* is 100% | Leave `lan-unstable` out: the router ignores pings |
-| *far* < 5% and *far* < *near* / 2 | Leave it out: the router is slow to answer its own pings |
 | `beyond` ≤ *near* | It leads, and every fault but `captive-portal` is dropped. When `beyond` ≥ 10%, the second fault is "{provider} is losing data too." |
 | Otherwise | The other faults lead; with none, it stays |
 

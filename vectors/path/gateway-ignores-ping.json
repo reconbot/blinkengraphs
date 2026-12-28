@@ -1,0 +1,71 @@
+{
+  "description": "It answers no ping and the target answers through it",
+  "expected": [
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "device"
+    },
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "gateway"
+    },
+    {
+      "loss": 0.0,
+      "rtt_ms": 8.0,
+      "severity": "ok",
+      "stop": "isp",
+      "ttl": 3
+    },
+    {
+      "loss": 0.0,
+      "rtt_ms": 14.0,
+      "severity": "ok",
+      "stop": "target"
+    }
+  ],
+  "gateway": {
+    "loss": 1.0,
+    "rtt_ms": null
+  },
+  "hops": [
+    {
+      "addr": "192.168.1.1",
+      "loss": 0,
+      "p95_ms": 2.0,
+      "ttl": 1
+    },
+    {
+      "addr": null,
+      "loss": 1.0,
+      "p95_ms": null,
+      "ttl": 2
+    },
+    {
+      "addr": "100.64.0.1",
+      "loss": 0,
+      "p95_ms": 8.0,
+      "ttl": 3
+    },
+    {
+      "addr": "203.0.113.9",
+      "loss": 0,
+      "p95_ms": 11.0,
+      "ttl": 4
+    },
+    {
+      "addr": "1.1.1.1",
+      "loss": 0,
+      "p95_ms": 14.0,
+      "ttl": 5
+    }
+  ],
+  "name": "gateway-ignores-ping",
+  "target": {
+    "loss": 0.0,
+    "rtt_ms": 14.0
+  }
+}

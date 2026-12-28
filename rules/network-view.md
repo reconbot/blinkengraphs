@@ -18,7 +18,7 @@ The target box is at the top: a tap opens the presets and the recent targets, wi
 4. **Latency:** a line for each check that has answered.
 5. **Checks:** each check's latency, loss and state.
 6. **Addresses:** the target's, with the reverse name of each and which ones are measured.
-7. **Public Address:** the connection, the provider, and a line per IP version.
+7. **Public Address:** the connection, the provider, and a line per IP version. On Wi-Fi, a button shows the network's name where the OS gives it: the OS may ask for the location first, so only a tap asks. The app never reads the location, keeps the name in memory, and leaves it out of the report.
 8. **Speed test** ([`speed-test.md`](speed-test.md)).
 9. **Hop Traces** to the target ([`hop-trace.md`](hop-trace.md)).
 
@@ -37,7 +37,7 @@ Every step the Verdict took, as a list, so a person sees what was checked and no
 |---|---|---|
 | Connected | `offline` | The connection |
 | Taking measurements | `resuming`, `checking` | Only while one of them shows |
-| Router answers | `gateway-unreachable`, `lan-unstable` | The Gateway's loss |
+| Router answers | `gateway-unreachable`, `lan-unstable` | The Gateway's loss, or that it ignores ping and traffic through it arrives |
 | No sign-in page | `captive-portal` | What the test page returned |
 | Internet works | `internet-unreachable`, `isp-loss` | The least loss, and the Reference Hosts by name, "not your target; one answering is enough" |
 | IPv4 and IPv6 both work | `ipv6-broken`, `ipv4-broken` | The least loss of each |
@@ -46,6 +46,12 @@ Every step the Verdict took, as a list, so a person sees what was checked and no
 | {name} answers | the target's own fault | Each measured check's loss |
 
 A row is **passed**; a **fault**, with its Finding's severity; **pending**, failing for less than `sustain_s`; **waiting**, with nothing to judge yet; or **skipped**, because a step above decided it or its members have no stats. The target's row is skipped while the network comes first.
+
+## Asked by voice
+
+Where the phone has a voice assistant or shortcuts, "Check the network" says the Verdict and doesn't open the app. A measuring app answers at once. A closed one measures for the Settle Time, one Diagnostics Round and `sustain_s`, about 8 s, answers and stops.
+
+It says "All clear on {connection}.", or "{connection}, {where the trouble is}: {headline}." with the other Findings after "Also:". With nothing to judge yet it says "Still measuring. Try again in a few seconds."
 
 ## Report
 

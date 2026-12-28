@@ -1,0 +1,32 @@
+{
+  "description": "It answers no ping, and the target's loss starts past it",
+  "expected": [
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "device"
+    },
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "gateway"
+    },
+    {
+      "loss": 0.28,
+      "rtt_ms": 14.0,
+      "severity": "crit",
+      "stop": "target"
+    }
+  ],
+  "gateway": {
+    "loss": 1.0,
+    "rtt_ms": null
+  },
+  "name": "gateway-ignores-ping-target-losing",
+  "target": {
+    "loss": 0.28,
+    "rtt_ms": 14.0
+  }
+}

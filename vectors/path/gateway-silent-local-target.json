@@ -1,0 +1,33 @@
+{
+  "description": "A target on the same network is reached without the Gateway, so its silence counts",
+  "expected": [
+    {
+      "loss": null,
+      "rtt_ms": null,
+      "severity": "ok",
+      "stop": "device"
+    },
+    {
+      "loss": 1.0,
+      "rtt_ms": null,
+      "severity": "crit",
+      "stop": "gateway"
+    },
+    {
+      "loss": 0.0,
+      "rtt_ms": 14.0,
+      "severity": "ok",
+      "stop": "target"
+    }
+  ],
+  "gateway": {
+    "loss": 1.0,
+    "rtt_ms": null
+  },
+  "local": true,
+  "name": "gateway-silent-local-target",
+  "target": {
+    "loss": 0.0,
+    "rtt_ms": 14.0
+  }
+}

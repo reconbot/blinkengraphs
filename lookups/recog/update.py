@@ -20,8 +20,6 @@ FAMILIES = {
 }
 # A nested repeat that takes ICU, the regular expressions of Apple's platforms, too long on Recog's own example.
 REWRITTEN = {"(.+)* http": ".* http"}
-# This repository holds no email addresses (.github/scripts/spec_checks.py), a few of which are in Recog.
-ADDRESS = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 KEPT = ["service.vendor", "service.product", "service.version", "os.vendor", "os.product", "os.version", "hw.vendor", "hw.product"]
 
 root = pathlib.Path(__file__).resolve().parent
@@ -31,8 +29,6 @@ for family, name in FAMILIES.items():
     patterns[family], examples[family] = [], []
     for f in ET.parse(recog / "xml" / f"{name}.xml").getroot().iter("fingerprint"):
         pattern = f.get("pattern")
-        if ADDRESS.search(pattern):
-            continue
         i = len(patterns[family])
         for old, new in REWRITTEN.items():
             pattern = pattern.replace(old, new)
@@ -55,8 +51,6 @@ for family, name in FAMILIES.items():
             if e.get("_encoding") == "base64":
                 text = base64.b64decode(text).decode("utf-8", "replace")
             elif e.get("_filename"):
-                continue
-            if ADDRESS.search(text):
                 continue
             examples[family].append({"index": i, "text": text, "expected": {k: v for k, v in e.attrib.items() if k in KEPT}})
 

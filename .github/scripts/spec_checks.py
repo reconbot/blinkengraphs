@@ -216,8 +216,13 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 ALLOWED_EMAIL = re.compile(r"^noreply@anthropic\.com$|noreply\.github\.com$")
 
 
+# Published by others, whose licenses keep their notices and whose data holds public addresses.
+THIRD_PARTY = ["lookups/recog", "vectors/lookups/rfc7208"]
+
+
 def check_private(base):
-    added = [l[1:] for l in git("diff", "-U0", f"{base}...HEAD").splitlines() if l.startswith("+") and not l.startswith("+++")]
+    ours = [f":(exclude){path}" for path in THIRD_PARTY]
+    added = [l[1:] for l in git("diff", "-U0", f"{base}...HEAD", "--", ".", *ours).splitlines() if l.startswith("+") and not l.startswith("+++")]
     for i, msg in enumerate(git("log", "--format=%B%x00", f"{base}..HEAD").split("\0")):
         added += [f"(commit message) {l}" for l in msg.splitlines()]
     for line in added:

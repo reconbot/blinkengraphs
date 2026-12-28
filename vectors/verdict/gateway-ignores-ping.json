@@ -1,15 +1,10 @@
 {
-  "description": "A Gateway that answers no ping says nothing about the way through it, so the Internet members are judged by their own loss",
+  "description": "A Gateway that answers no ping says nothing about the way through it: it isn't blamed, and the Internet members are judged by their own loss",
   "expected": [
     {
       "domain": "Isp",
       "headline": "Your provider is losing 28% of packets",
       "severity": "Crit"
-    },
-    {
-      "domain": "Lan",
-      "headline": "Losing 100% of packets on the way to your router",
-      "severity": "Warn"
     }
   ],
   "input": {
