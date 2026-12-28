@@ -1,5 +1,5 @@
 {
-  "$description": "Hacker: a blinkengraphs Theme (tokens/README.md). Green phosphor on black, monospace, glow.",
+  "$description": "Hacker: a blinkengraphs Theme (tokens/README.md). Green on black, monospace, flat.",
   "$extensions": {
     "app.blinkengraphs.theme": {
       "format": 2,
@@ -23,12 +23,12 @@
     },
     "glow": {
       "$type": "number",
-      "$value": 6,
+      "$value": 0,
       "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
     },
     "text-glow": {
       "$type": "number",
-      "$value": 4,
+      "$value": 0,
       "$description": "Blur radius of a glow around text in its own color, in points; 0 for none."
     },
     "crt": {
