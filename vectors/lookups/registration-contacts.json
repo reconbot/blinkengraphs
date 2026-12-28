@@ -1,0 +1,759 @@
+{
+  "description": "The contacts a registration publishes. `rdap` cases read an RDAP domain object and `whois` cases a whois reply. `registrar` cases find the address of the registrar's own RDAP record in the registry's reply; null where there is none.",
+  "rdap": [
+    {
+      "expected": [
+        {
+          "address": "1 Example Street, Springfield, NY, 10001, US",
+          "email": "person@example",
+          "form": null,
+          "name": "A Person",
+          "organization": "Example Company",
+          "phone": "+1.2025550100 ext. 12",
+          "roles": [
+            "registrant"
+          ]
+        }
+      ],
+      "name": "all of it public",
+      "rdap": {
+        "entities": [
+          {
+            "roles": [
+              "registrant"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "A Person"
+                ],
+                [
+                  "org",
+                  {},
+                  "text",
+                  "Example Company"
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "person@example"
+                ],
+                [
+                  "tel",
+                  {
+                    "type": [
+                      "voice"
+                    ]
+                  },
+                  "uri",
+                  "tel:+1.2025550100;ext=12"
+                ],
+                [
+                  "tel",
+                  {
+                    "type": "fax"
+                  },
+                  "uri",
+                  "tel:+1.2025550199"
+                ],
+                [
+                  "adr",
+                  {
+                    "cc": "US"
+                  },
+                  "text",
+                  [
+                    "",
+                    "",
+                    "1 Example Street",
+                    "Springfield",
+                    "NY",
+                    "10001",
+                    ""
+                  ]
+                ]
+              ]
+            ]
+          }
+        ],
+        "ldhName": "example.com",
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": [
+        {
+          "address": null,
+          "email": null,
+          "form": null,
+          "name": "A Person",
+          "organization": null,
+          "phone": null,
+          "roles": [
+            "registrant",
+            "technical"
+          ]
+        },
+        {
+          "address": null,
+          "email": null,
+          "form": null,
+          "name": "Accounts",
+          "organization": null,
+          "phone": null,
+          "roles": [
+            "billing"
+          ]
+        }
+      ],
+      "name": "the same party in several roles is one contact, registrant first",
+      "rdap": {
+        "entities": [
+          {
+            "roles": [
+              "technical"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "A Person"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles": [
+              "registrant"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "A Person"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles": [
+              "billing"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Accounts"
+                ]
+              ]
+            ]
+          }
+        ],
+        "ldhName": "example.com",
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": [
+        {
+          "address": null,
+          "email": null,
+          "form": null,
+          "name": "A Person",
+          "organization": null,
+          "phone": null,
+          "roles": [
+            "registrant",
+            "administrative"
+          ]
+        }
+      ],
+      "name": "one entity with several roles",
+      "rdap": {
+        "entities": [
+          {
+            "roles": [
+              "administrative",
+              "registrant"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "A Person"
+                ]
+              ]
+            ]
+          }
+        ],
+        "ldhName": "example.com",
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": [],
+      "name": "redacted",
+      "rdap": {
+        "entities": [
+          {
+            "roles": [
+              "registrant"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "REDACTED FOR PRIVACY"
+                ],
+                [
+                  "org",
+                  {},
+                  "text",
+                  ""
+                ],
+                [
+                  "email",
+                  {},
+                  "text",
+                  "Please query the RDDS service of the Registrar of Record"
+                ],
+                [
+                  "adr",
+                  {},
+                  "text",
+                  [
+                    "",
+                    "",
+                    "REDACTED FOR PRIVACY",
+                    "REDACTED FOR PRIVACY",
+                    "REDACTED FOR PRIVACY",
+                    "REDACTED FOR PRIVACY",
+                    ""
+                  ]
+                ]
+              ]
+            ]
+          }
+        ],
+        "ldhName": "example.com",
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": [
+        {
+          "address": "CA, US",
+          "email": null,
+          "form": "https://registrar.example/contact?domain=example.com",
+          "name": null,
+          "organization": "Example Company",
+          "phone": null,
+          "roles": [
+            "registrant"
+          ]
+        }
+      ],
+      "name": "partly redacted, with a form in place of the address for mail",
+      "rdap": {
+        "entities": [
+          {
+            "roles": [
+              "registrant"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Redacted for Privacy"
+                ],
+                [
+                  "org",
+                  {},
+                  "text",
+                  "Example Company"
+                ],
+                [
+                  "contact-uri",
+                  {},
+                  "uri",
+                  "https://registrar.example/contact?domain=example.com"
+                ],
+                [
+                  "adr",
+                  {},
+                  "text",
+                  [
+                    "",
+                    "",
+                    "Data Protected",
+                    "",
+                    "CA",
+                    "",
+                    "US"
+                  ]
+                ]
+              ]
+            ]
+          }
+        ],
+        "ldhName": "example.com",
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": [
+        {
+          "address": null,
+          "email": null,
+          "form": null,
+          "name": "Example Privacy Service",
+          "organization": null,
+          "phone": null,
+          "roles": [
+            "registrant"
+          ]
+        }
+      ],
+      "name": "a privacy service is shown as what it is",
+      "rdap": {
+        "entities": [
+          {
+            "roles": [
+              "registrant"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Example Privacy Service"
+                ],
+                [
+                  "org",
+                  {},
+                  "text",
+                  "Example Privacy Service"
+                ]
+              ]
+            ]
+          }
+        ],
+        "ldhName": "example.com",
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": [
+        {
+          "address": "1 Example Street, Springfield, USA",
+          "email": null,
+          "form": null,
+          "name": null,
+          "organization": null,
+          "phone": null,
+          "roles": [
+            "registrant"
+          ]
+        },
+        {
+          "address": "Floor 2, 1 Example Street, Springfield",
+          "email": null,
+          "form": null,
+          "name": null,
+          "organization": null,
+          "phone": null,
+          "roles": [
+            "technical"
+          ]
+        }
+      ],
+      "name": "an address in one piece, and one with several lines of street",
+      "rdap": {
+        "entities": [
+          {
+            "roles": [
+              "registrant"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "adr",
+                  {
+                    "label": "1 Example Street\nSpringfield\nUSA"
+                  },
+                  "text",
+                  [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "roles": [
+              "technical"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "adr",
+                  {},
+                  "text",
+                  [
+                    "",
+                    "",
+                    [
+                      "Floor 2",
+                      "1 Example Street"
+                    ],
+                    "Springfield",
+                    "",
+                    "",
+                    ""
+                  ]
+                ]
+              ]
+            ]
+          }
+        ],
+        "ldhName": "example.com",
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": [],
+      "name": "the registrar, its abuse contact and a reseller are not the domain's",
+      "rdap": {
+        "entities": [
+          {
+            "entities": [
+              {
+                "roles": [
+                  "abuse"
+                ],
+                "vcardArray": [
+                  "vcard",
+                  [
+                    [
+                      "version",
+                      {},
+                      "text",
+                      "4.0"
+                    ],
+                    [
+                      "email",
+                      {},
+                      "text",
+                      "abuse@example"
+                    ]
+                  ]
+                ]
+              }
+            ],
+            "roles": [
+              "registrar"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Example Registrar"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles": [
+              "reseller"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "Example Reseller"
+                ]
+              ]
+            ]
+          }
+        ],
+        "ldhName": "example.com",
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": [
+        {
+          "address": null,
+          "email": null,
+          "form": null,
+          "name": "A Person",
+          "organization": null,
+          "phone": null,
+          "roles": [
+            "registrant"
+          ]
+        }
+      ],
+      "name": "only an https link is a form",
+      "rdap": {
+        "entities": [
+          {
+            "roles": [
+              "registrant"
+            ],
+            "vcardArray": [
+              "vcard",
+              [
+                [
+                  "version",
+                  {},
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {},
+                  "text",
+                  "A Person"
+                ],
+                [
+                  "contact-uri",
+                  {},
+                  "uri",
+                  "javascript:alert(1)"
+                ]
+              ]
+            ]
+          }
+        ],
+        "ldhName": "example.com",
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": [],
+      "name": "no entities",
+      "rdap": {
+        "objectClassName": "domain"
+      }
+    }
+  ],
+  "registrar": [
+    {
+      "expected": "https://rdap.registrar.example/domain/EXAMPLE.COM",
+      "name": "a registry that names its registrar's server",
+      "rdap": {
+        "links": [
+          {
+            "href": "https://rdap.registry.example/domain/EXAMPLE.COM",
+            "rel": "self",
+            "type": "application/rdap+json"
+          },
+          {
+            "href": "https://rdap.registrar.example/domain/EXAMPLE.COM",
+            "rel": "related",
+            "type": "application/rdap+json"
+          }
+        ],
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": null,
+      "name": "a web page is not RDAP",
+      "rdap": {
+        "links": [
+          {
+            "href": "https://registrar.example/",
+            "rel": "related",
+            "type": "text/html"
+          }
+        ],
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": null,
+      "name": "plain HTTP",
+      "rdap": {
+        "links": [
+          {
+            "href": "http://rdap.registrar.example/domain/EXAMPLE.COM",
+            "rel": "related",
+            "type": "application/rdap+json"
+          }
+        ],
+        "objectClassName": "domain"
+      }
+    },
+    {
+      "expected": null,
+      "name": "no links",
+      "rdap": {
+        "objectClassName": "domain"
+      }
+    }
+  ],
+  "whois": [
+    {
+      "expected": [
+        {
+          "address": "1 Example Street, Springfield, NY, 10001, US",
+          "email": "person@example",
+          "form": null,
+          "name": "A Person",
+          "organization": "Example Company",
+          "phone": "+1.2025550100 ext. 12",
+          "roles": [
+            "registrant"
+          ]
+        },
+        {
+          "address": null,
+          "email": null,
+          "form": null,
+          "name": "A Person",
+          "organization": null,
+          "phone": null,
+          "roles": [
+            "administrative"
+          ]
+        },
+        {
+          "address": null,
+          "email": null,
+          "form": "https://registrar.example/contact",
+          "name": "Help Desk",
+          "organization": null,
+          "phone": null,
+          "roles": [
+            "technical"
+          ]
+        }
+      ],
+      "name": "ICANN's layout",
+      "reply": "Domain Name: example.io\nRegistrar: Example Registrar, Inc.\nRegistrant Name: A Person\nRegistrant Organization: Example Company\nRegistrant Street: 1 Example Street\nRegistrant City: Springfield\nRegistrant State/Province: NY\nRegistrant Postal Code: 10001\nRegistrant Country: US\nRegistrant Phone: +1.2025550100\nRegistrant Phone Ext: 12\nRegistrant Fax: +1.2025550199\nRegistrant Email: person@example\nAdmin Name: A Person\nTech Name: Help Desk\nTech Email: https://registrar.example/contact\nBilling Name: REDACTED FOR PRIVACY\n"
+    },
+    {
+      "expected": [],
+      "name": "redacted",
+      "reply": "Domain Name: example.io\nRegistrar: Example Registrar\nRegistrant Name: REDACTED FOR PRIVACY\nRegistrant Email: Please query the RDDS service of the Registrar of Record\nRegistrant Country: REDACTED FOR PRIVACY\n"
+    },
+    {
+      "expected": [],
+      "name": "another layout is left unread",
+      "reply": "Domain:  example.io\nRegistrar: Example Registrar\n\nRegistrant:\n\tExample University\n"
+    }
+  ]
+}
