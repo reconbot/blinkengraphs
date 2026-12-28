@@ -4,7 +4,7 @@
     {
       "domain": "Isp",
       "end": 13,
-      "headline": "Gateway OK, icmp://1.1.1.1 losing 23%: ISP problem",
+      "headline": "Your provider is losing 23% of packets",
       "open": false,
       "rule": "isp-loss",
       "severity": "Crit",
@@ -18,7 +18,7 @@
       "verdict": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }
@@ -29,7 +29,7 @@
       "verdict": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 23%: ISP problem",
+          "headline": "Your provider is losing 23% of packets",
           "rule": "isp-loss",
           "severity": "Crit"
         }
@@ -40,7 +40,7 @@
       "verdict": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 31%: ISP problem",
+          "headline": "Your provider is losing 31% of packets",
           "rule": "isp-loss",
           "severity": "Crit"
         }
@@ -51,7 +51,7 @@
       "verdict": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 5%: ISP problem",
+          "headline": "Your provider is losing 5% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }

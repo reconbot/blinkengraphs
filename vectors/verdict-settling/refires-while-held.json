@@ -15,7 +15,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }
@@ -33,7 +33,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }
@@ -51,7 +51,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }
@@ -69,7 +69,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }
@@ -87,7 +87,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }
@@ -98,14 +98,14 @@
       "expected": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "severity": "Warn"
         }
       ],
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }
@@ -116,7 +116,7 @@
       "expected": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "severity": "Warn"
         }
       ],
@@ -127,7 +127,7 @@
       "expected": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 8%: ISP problem",
+          "headline": "Your provider is losing 8% of packets",
           "severity": "Warn"
         }
       ],
@@ -138,14 +138,14 @@
       "expected": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 25%: ISP problem",
+          "headline": "Your provider is losing 25% of packets",
           "severity": "Crit"
         }
       ],
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 25%: ISP problem",
+          "headline": "Your provider is losing 25% of packets",
           "rule": "isp-loss",
           "severity": "Crit"
         }
@@ -156,14 +156,14 @@
       "expected": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 6%: ISP problem",
+          "headline": "Your provider is losing 6% of packets",
           "severity": "Warn"
         }
       ],
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 6%: ISP problem",
+          "headline": "Your provider is losing 6% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }

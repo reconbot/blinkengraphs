@@ -34,11 +34,11 @@ The sentence at the top is the **Verdict**. Some of what it can say:
 
 | Verdict | What it means |
 |---|---|
-| Gateway unreachable: Wi-Fi or LAN problem | Your router isn't answering. The trouble is in your home or office. |
-| Gateway OK, icmp://1.1.1.1 losing 23%: ISP problem | Your router is fine. Your internet provider is dropping traffic. |
+| Your router isn't answering | The trouble is in your home or office: the router, or the Wi-Fi or cable to it. |
+| Your provider is losing 23% of packets | Your router is fine. The trouble is past it, at your internet provider. |
 | Upload saturated (10.7 MB/s): 87 ms vs 12 ms normal | Something on your side, such as a backup, is filling the connection. |
 | Your DNS server is slow (412 ms) | Sites are slow to start loading because looking up their names is slow. |
-| Sign-in page is blocking the internet | Hotel or café Wi-Fi is waiting for you to sign in. |
+| This network wants you to sign in | Hotel or café Wi-Fi is waiting for you to sign in. |
 | CPU pinned at 96% | It's the computer, not the network. Windows and Mac only. |
 | All clear | Nothing it checks is wrong. |
 
@@ -64,7 +64,7 @@ Screenshots are rendered from demo data by each app's CI on every change, so the
 
 ## How it works
 
-Every second, blinkengraphs sends small **Probes** to your router and to a well-known internet address, in several ways: ping, HTTPS, DNS, and a **Hop Trace** that times each router along the way. Comparing which ones fail shows where the fault is. You can add your own Probes, written as URLs such as `https://example.com/` or `icmp://192.168.1.10`.
+Every second, blinkengraphs sends small **Probes** to your router and to two well-known internet hosts, so one of them being down isn't mistaken for no internet, in several ways: ping, HTTPS, DNS, and a **Hop Trace** that times each router along the way. Comparing which ones fail shows where the fault is. You can add your own Probes, written as URLs such as `https://example.com/` or `icmp://192.168.1.10`.
 
 - **History:** scroll back from the last minute to a year.
 - **Public Address:** your IPv4 and IPv6 as the internet sees them.
@@ -105,7 +105,7 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`rules/episodes.md`](rules/episodes.md) | Episodes: each rule's stretch in the Verdict, kept as recent events |
 | [`rules/path.md`](rules/path.md) | The Path: this device, the Gateway, the ISP and the target in one line, colored by loss |
 | [`rules/target.md`](rules/target.md) | Phone and TV apps: the one target, its checks, the hosts that judge the internet, and who is at fault |
-| [`rules/plain-words.md`](rules/plain-words.md) | Phone and TV apps: the Verdict in plain words, and the TV's Answer |
+| [`rules/plain-words.md`](rules/plain-words.md) | Phone and TV apps: the public address line, and the TV's Answer |
 | [`rules/speed-test.md`](rules/speed-test.md) | Phone and TV apps: the speed test, on a button |
 | [`rules/network-view.md`](rules/network-view.md) | Phone and TV apps: what the screen shows, in what order, and the report |
 | [`rules/records.md`](rules/records.md) | Records: results, the Verdict and exported Rows as JSON Lines and CSV, for command lines and exports |
@@ -125,7 +125,7 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`vectors/target/`](vectors/target/) | Typed text → the Chosen Target |
 | [`vectors/target-checks/`](vectors/target-checks/) | Target and options → its Probes and the Reference Hosts |
 | [`vectors/target-verdict/`](vectors/target-verdict/) | Checks and network Findings over time → the network, the target's fault, or neither |
-| [`vectors/plain-words/`](vectors/plain-words/) | Findings → plain headlines |
+| [`vectors/reference-hosts/`](vectors/reference-hosts/) | Diagnostics members → the hosts that stand for each, and which one the Verdict reads |
 | [`vectors/answer/`](vectors/answer/) | Diagnostics, checks and speed → the Answer |
 | [`vectors/address-line/`](vectors/address-line/) | Public Address readings → the line shown |
 | [`vectors/speed-test/`](vectors/speed-test/) | Bytes over time → rate, and rate → grade |

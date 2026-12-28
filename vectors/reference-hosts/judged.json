@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "description": "Both fine: the first",
+      "expected": "icmp://1.1.1.1",
+      "hosts": [
+        {
+          "stat": {
+            "baseline_ms": 12.0,
+            "jitter_ms": null,
+            "loss": 0,
+            "rtt_ms": 12.0
+          },
+          "url": "icmp://1.1.1.1"
+        },
+        {
+          "stat": {
+            "baseline_ms": 12.0,
+            "jitter_ms": null,
+            "loss": 0,
+            "rtt_ms": 9.0
+          },
+          "url": "icmp://8.8.8.8"
+        }
+      ],
+      "role": "icmp-ip4"
+    },
+    {
+      "description": "The first is down: the internet still works",
+      "expected": "icmp://8.8.8.8",
+      "hosts": [
+        {
+          "stat": {
+            "baseline_ms": 12.0,
+            "jitter_ms": null,
+            "loss": 1.0,
+            "rtt_ms": null
+          },
+          "url": "icmp://1.1.1.1"
+        },
+        {
+          "stat": {
+            "baseline_ms": 12.0,
+            "jitter_ms": null,
+            "loss": 0,
+            "rtt_ms": 12.0
+          },
+          "url": "icmp://8.8.8.8"
+        }
+      ],
+      "role": "icmp-ip4"
+    },
+    {
+      "description": "Both lose: the one losing least",
+      "expected": "icmp://8.8.8.8",
+      "hosts": [
+        {
+          "stat": {
+            "baseline_ms": 12.0,
+            "jitter_ms": null,
+            "loss": 0.3,
+            "rtt_ms": 12.0
+          },
+          "url": "icmp://1.1.1.1"
+        },
+        {
+          "stat": {
+            "baseline_ms": 12.0,
+            "jitter_ms": null,
+            "loss": 0.12,
+            "rtt_ms": 12.0
+          },
+          "url": "icmp://8.8.8.8"
+        }
+      ],
+      "role": "icmp-ip4"
+    },
+    {
+      "description": "Loss is compared as measured, not as shown",
+      "expected": "icmp://8.8.8.8",
+      "hosts": [
+        {
+          "stat": {
+            "baseline_ms": 12.0,
+            "jitter_ms": null,
+            "loss": 0.123,
+            "rtt_ms": 12.0
+          },
+          "url": "icmp://1.1.1.1"
+        },
+        {
+          "stat": {
+            "baseline_ms": 12.0,
+            "jitter_ms": null,
+            "loss": 0.121,
+            "rtt_ms": 12.0
+          },
+          "url": "icmp://8.8.8.8"
+        }
+      ],
+      "role": "icmp-ip4"
+    },
+    {
+      "description": "Only the second has stats",
+      "expected": "icmp://8.8.8.8",
+      "hosts": [
+        {
+          "url": "icmp://1.1.1.1"
+        },
+        {
+          "stat": {
+            "baseline_ms": 12.0,
+            "jitter_ms": null,
+            "loss": 0.5,
+            "rtt_ms": 12.0
+          },
+          "url": "icmp://8.8.8.8"
+        }
+      ],
+      "role": "icmp-ip4"
+    },
+    {
+      "description": "Neither has",
+      "expected": null,
+      "hosts": [
+        {
+          "url": "icmp://1.1.1.1"
+        },
+        {
+          "url": "icmp://8.8.8.8"
+        }
+      ],
+      "role": "icmp-ip4"
+    }
+  ],
+  "description": "The hosts that stand for one member, with their stats, and the URL the Verdict reads for that role",
+  "name": "judged"
+}

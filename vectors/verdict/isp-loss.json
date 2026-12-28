@@ -2,7 +2,7 @@
   "expected": [
     {
       "domain": "Isp",
-      "headline": "Gateway OK, icmp://1.1.1.1 losing 23%: ISP problem",
+      "headline": "Your provider is losing 23% of packets",
       "severity": "Crit"
     }
   ],

@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "description": "The defaults: the member's own host, then the other",
+      "expected": [
+        "icmp://1.1.1.1",
+        "icmp://8.8.8.8"
+      ],
+      "role": "icmp-ip4",
+      "url": "icmp://1.1.1.1"
+    },
+    {
+      "description": "IPv6 over HTTPS",
+      "expected": [
+        "https://[2606:4700:4700::1111]/",
+        "https://[2001:4860:4860::8888]/"
+      ],
+      "role": "https-ip6",
+      "url": "https://[2606:4700:4700::1111]/"
+    },
+    {
+      "description": "A member pointed at the second Reference Host keeps it first",
+      "expected": [
+        "icmp://8.8.8.8",
+        "icmp://1.1.1.1"
+      ],
+      "role": "icmp-ip4",
+      "url": "icmp://8.8.8.8"
+    },
+    {
+      "description": "A member pointed at a host of the person's own",
+      "expected": [
+        "https://status.example.com/?family=ip4",
+        "https://1.1.1.1/"
+      ],
+      "role": "https-ip4",
+      "url": "https://status.example.com/?family=ip4"
+    },
+    {
+      "chosen_target": [
+        "1.1.1.1",
+        "2606:4700:4700::1111"
+      ],
+      "description": "The Chosen Target isn't one, even as the member's own",
+      "expected": [
+        "icmp://8.8.8.8"
+      ],
+      "role": "icmp-ip4",
+      "url": "icmp://1.1.1.1"
+    },
+    {
+      "chosen_target": [
+        "8.8.8.8",
+        "2001:4860:4860::8888"
+      ],
+      "description": "The Chosen Target is matched at its other address too",
+      "expected": [
+        "icmp://1.1.1.1"
+      ],
+      "role": "icmp-ip4",
+      "url": "icmp://1.1.1.1"
+    },
+    {
+      "chosen_target": [
+        "shop.example.com"
+      ],
+      "description": "Another Chosen Target takes nobody's place",
+      "expected": [
+        "icmp://[2606:4700:4700::1111]",
+        "icmp://[2001:4860:4860::8888]"
+      ],
+      "role": "icmp-ip6",
+      "url": "icmp://[2606:4700:4700::1111]"
+    }
+  ],
+  "description": "An Internet member's role and URL, and the Chosen Target's hosts in a Check-up App, with diagnostics.reference_hosts as in defaults.json: the URLs that stand for the member, in order",
+  "name": "hosts"
+}

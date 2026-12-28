@@ -10,7 +10,7 @@
         "verdict": [
           {
             "domain": "Paused",
-            "headline": "Resuming measurements",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -24,7 +24,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -38,7 +38,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -46,7 +46,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "headline": "No internet from your provider",
           "rule": "internet-unreachable",
           "severity": "Crit"
         }
@@ -60,7 +60,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -68,7 +68,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "headline": "No internet from your provider",
           "rule": "internet-unreachable",
           "severity": "Crit"
         }
@@ -82,7 +82,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -90,7 +90,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "headline": "No internet from your provider",
           "rule": "internet-unreachable",
           "severity": "Crit"
         }
@@ -104,7 +104,7 @@
         "verdict": [
           {
             "domain": "Isp",
-            "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+            "headline": "No internet from your provider",
             "severity": "Crit"
           }
         ]
@@ -112,7 +112,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, internet unreachable: ISP or WAN problem",
+          "headline": "No internet from your provider",
           "rule": "internet-unreachable",
           "severity": "Crit"
         }

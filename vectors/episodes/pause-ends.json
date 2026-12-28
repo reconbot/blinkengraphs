@@ -4,7 +4,7 @@
     {
       "domain": "Offline",
       "end": 11,
-      "headline": "Offline: no network path",
+      "headline": "No network connection",
       "open": false,
       "rule": "offline",
       "severity": "Crit",
@@ -13,7 +13,7 @@
     {
       "domain": "Offline",
       "end": 41,
-      "headline": "Offline: no network path",
+      "headline": "No network connection",
       "open": false,
       "rule": "offline",
       "severity": "Crit",
@@ -27,7 +27,7 @@
       "verdict": [
         {
           "domain": "Offline",
-          "headline": "Offline: no network path",
+          "headline": "No network connection",
           "rule": "offline",
           "severity": "Crit"
         }
@@ -38,7 +38,7 @@
       "verdict": [
         {
           "domain": "Offline",
-          "headline": "Offline: no network path",
+          "headline": "No network connection",
           "rule": "offline",
           "severity": "Crit"
         }
@@ -50,13 +50,13 @@
       "verdict": [
         {
           "domain": "Paused",
-          "headline": "Resuming measurements",
+          "headline": "Taking measurements",
           "rule": "resuming",
           "severity": "Ok"
         },
         {
           "domain": "Offline",
-          "headline": "Offline: no network path",
+          "headline": "No network connection",
           "rule": "offline",
           "severity": "Crit"
         }
@@ -67,7 +67,7 @@
       "verdict": [
         {
           "domain": "Offline",
-          "headline": "Offline: no network path",
+          "headline": "No network connection",
           "rule": "offline",
           "severity": "Crit"
         }

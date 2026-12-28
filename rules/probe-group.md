@@ -35,7 +35,20 @@ Where a fixed-family member's host is a name, its URL carries that `family`; an 
 
 **Off.** Turning Diagnostics off stops every member, and there is no Verdict. The Verdict line reads "Diagnostics off", and anything colored by the Verdict draws uncolored.
 
-**In a Check-up App** the person edits no groups. The Chosen Target's checks are the one user group, and Reference Hosts stand in for the Internet members' URLs ([`target.md`](target.md)).
+**In a Check-up App** the person edits no groups. The Chosen Target's checks are the one user group ([`target.md`](target.md)).
+
+## Reference Hosts
+
+One host's outage, or a network that blocks it, must not read as no internet, so two hosts stand for each Internet member that is on. In order, the first two of:
+
+1. the member's own URL;
+2. each of `diagnostics.reference_hosts` in `defaults.json`, at the role's IP version and with its scheme: `icmp://8.8.8.8`, `https://[2001:4860:4860::8888]/`.
+
+A host already taken is skipped, and so is a Check-up App's Chosen Target, at any of its addresses: its silence can't say whose fault it is. `vectors/reference-hosts/hosts.json` is the authority.
+
+- Both run on Diagnostics' `via`, at the member's interval and timeout. A member that is off has none.
+- **The Verdict reads one per role:** the one with the least `loss`, the first of equals, under its own URL. The internet then works while either answers, and the rules in [`verdict.md`](verdict.md) don't change. `vectors/reference-hosts/judged.json` is the authority. One without stats doesn't stand.
+- The second host has a History series like any Probe and is listed under Diagnostics with its `name`, but has no Meter and no graph unless asked for. In a Monitor App the Path and the Hop Traces stay with the member's own.
 
 ## Shared Probes
 

@@ -1,10 +1,10 @@
 {
-  "description": "Two Internet members lose 23.1% and 23.4%. Both show 23%, so the first in role order is named, not the one a fraction worse",
+  "description": "Two hosts lose 23.1% and 23.4% while a third is fine. Both show 23%, so the first in role order is named, not the one a fraction worse",
   "expected": [
     {
-      "domain": "Isp",
-      "headline": "Gateway OK, icmp://1.1.1.1 losing 23%: ISP problem",
-      "severity": "Crit"
+      "domain": "Remote",
+      "headline": "1.1.1.1 is losing 23%; 2001:db8::1 is fine",
+      "severity": "Warn"
     }
   ],
   "input": {
@@ -30,6 +30,16 @@
         "url": "icmp://1.1.1.1"
       },
       {
+        "role": "icmp-ip6",
+        "stat": {
+          "baseline_ms": 13.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 13.0
+        },
+        "url": "icmp://[2001:db8::1]"
+      },
+      {
         "role": "https-ip4",
         "stat": {
           "baseline_ms": 14.0,
@@ -37,9 +47,9 @@
           "loss": 0.234,
           "rtt_ms": 92.0
         },
-        "url": "https://9.9.9.9/"
+        "url": "https://8.8.8.8/"
       }
     ]
   },
-  "name": "isp-loss-tie"
+  "name": "remote-loss-tie"
 }

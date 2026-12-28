@@ -28,7 +28,7 @@
       "network": [
         {
           "domain": "Remote",
-          "headline": "icmp://1.1.1.1 losing 12%, icmp://8.8.8.8 fine: problem is on their side",
+          "headline": "1.1.1.1 is losing 12%; 8.8.8.8 is fine",
           "rule": "remote-loss",
           "severity": "Warn"
         }
@@ -61,7 +61,7 @@
       "network": [
         {
           "domain": "Remote",
-          "headline": "icmp://1.1.1.1 losing 12%, icmp://8.8.8.8 fine: problem is on their side",
+          "headline": "1.1.1.1 is losing 12%; 8.8.8.8 is fine",
           "rule": "remote-loss",
           "severity": "Warn"
         }
@@ -94,7 +94,7 @@
       "network": [
         {
           "domain": "Remote",
-          "headline": "icmp://1.1.1.1 losing 12%, icmp://8.8.8.8 fine: problem is on their side",
+          "headline": "1.1.1.1 is losing 12%; 8.8.8.8 is fine",
           "rule": "remote-loss",
           "severity": "Warn"
         }
@@ -122,7 +122,7 @@
       "network": [
         {
           "domain": "IcmpFiltering",
-          "headline": "ICMP blocked; TCP gets through: something filters ping",
+          "headline": "This network blocks ping; the web works",
           "rule": "icmp-filtered",
           "severity": "Warn"
         }

@@ -2,7 +2,7 @@
   "expected": [
     {
       "domain": "Vpn",
-      "headline": "Internet unreachable through VPN: VPN or its exit problem",
+      "headline": "No internet through your VPN",
       "severity": "Crit"
     }
   ],

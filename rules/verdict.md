@@ -11,7 +11,7 @@ The Verdict is an ordered list of Findings, most severe first, and is never empt
 - **`via_vpn`**, optional, default `false`: whether the traffic goes through a VPN tunnel, such as a VPN app or a Tailscale exit node.
 - **`captive_portal`**, optional, default `false`: the OS reports a captive network.
 
-A Check-up App judges each Internet role by the best of its Reference Hosts, and gives that one here ([`target.md`](target.md)).
+Each Internet role is judged by two hosts, and the one losing least is given here ([`probe-group.md`](probe-group.md), "Reference Hosts").
 
 The network members all run on Diagnostics' Link. Other active Links show their state in the Panel, not in the Verdict.
 
@@ -27,18 +27,20 @@ A sign-in page holds back the internet when `captive_portal` is `true`, or when 
 
 A Gateway or Internet member only counts once it has a baseline or has recorded loss.
 
-An Internet member's **family** is its role's: IPv4 for `-ip4`, IPv6 for `-ip6`. Its **host** is its URL's host. Headlines name a member by its URL as written, such as `https://[2606:4700:4700::1111]/`, in `{target}`, `{bad}`, `{good}` and the DNS rule's "{url} answers fine", so a headline says which kind of Probe failed ([ADR 0006](../docs/adr/0006-headlines-name-urls-and-cpu-reports-busy.md)).
+An Internet member's **family** is its role's: IPv4 for `-ip4`, IPv6 for `-ip6`. Its **host** is its URL's host.
+
+Headlines are for someone who doesn't know what a Gateway or an ISP is, so none carries a URL, and only rule 6 names a host, without the brackets of an IPv6 address ([ADR 0015](../docs/adr/0015-one-plain-verdict-everywhere.md)). Which Probe failed is in the evidence each platform shows under the headline.
 
 ## Network rules, in order
 
 | # | Condition | Finding |
 |---|---|---|
-| 1 | Gateway loss ≥ 50% and every Internet member's loss ≥ 50% | Crit `Lan` "Gateway unreachable: Wi-Fi or LAN problem". Stop evaluating network rules and the DNS rule. |
-| 2 | Gateway loss ≥ 5% | `Lan` "Local network unstable: gateway losing {loss}". Crit when the Gateway explains most of a loss that would be Crit (below), otherwise Warn. |
-| 3 | Best Internet loss past the Gateway ≥ 50% | Crit `Isp` "Gateway OK, internet unreachable: ISP or WAN problem". With no Gateway member: "Internet unreachable, gateway not measured: ISP or WAN problem". While rule 2 fires: "Internet unreachable past the gateway: ISP or WAN problem" |
-| 4 | Every ICMP Internet member's loss ≥ 50% and some HTTPS Internet member's loss < 5% | Warn `IcmpFiltering` "ICMP blocked; TCP gets through: something filters ping" |
-| 5 | Every Internet member has loss past the Gateway ≥ 5% | `Isp` "Gateway OK, {target} losing {loss}: ISP problem", naming the worst, without "Gateway OK, " when there is no Gateway member or rule 2 fires. Crit when its loss past the Gateway ≥ 20%, otherwise Warn. |
-| 6 | The worst Internet member has loss past the Gateway ≥ 5%, and a member with another host has loss < 5% | Warn `Remote` "{bad} losing {loss}, {good} fine: problem is on their side" |
+| 1 | Gateway loss ≥ 50% and every Internet member's loss ≥ 50% | Crit `Lan` "Your router isn't answering". Stop evaluating network rules and the DNS rule. |
+| 2 | Gateway loss ≥ 5% | `Lan` "Losing {loss} of packets on the way to your router". Crit when the Gateway explains most of a loss that would be Crit (below), otherwise Warn. |
+| 3 | Best Internet loss past the Gateway ≥ 50% | Crit `Isp` "No internet from your provider" |
+| 4 | Every ICMP Internet member's loss ≥ 50% and some HTTPS Internet member's loss < 5% | Warn `IcmpFiltering` "This network blocks ping; the web works" |
+| 5 | Every Internet member has loss past the Gateway ≥ 5% | `Isp` "Your provider is losing {loss} of packets", the worst's. Crit when its loss past the Gateway ≥ 20%, otherwise Warn. |
+| 6 | The worst Internet member has loss past the Gateway ≥ 5%, and a member with another host has loss < 5% | Warn `Remote` "{bad} is losing {loss}; {good} is fine", naming their hosts |
 | 7 | Otherwise: some Internet RTT > 3 × its baseline and more than 30 ms above it, while the `net` member's `up` > 1 MB/s and ≥ 80% of `upload_peak_bps` | Warn `SelfSaturation` "Upload saturated ({upload}/s): {rtt} ms vs {baseline} ms normal" |
 
 ## Loss past the Gateway
@@ -60,7 +62,7 @@ Why: [ADR 0013](../docs/adr/0013-local-loss-is-not-the-isp-s.md).
 
 ## Captive Portal
 
-When the captive portal signal is on, after rules 1 and 2: Warn `CaptivePortal` "Sign-in page is blocking the internet". The family rules, rules 3–7 and the DNS rule don't run: a portal explains Internet loss and hijacked DNS. Rule 1 still stops evaluation first, because an unreachable Gateway can't serve a sign-in page.
+When the captive portal signal is on, after rules 1 and 2: Warn `CaptivePortal` "This network wants you to sign in". The family rules, rules 3–7 and the DNS rule don't run: a portal explains Internet loss and hijacked DNS. Rule 1 still stops evaluation first, because an unreachable Gateway can't serve a sign-in page.
 
 Wherever a platform shows this Finding, it offers **Sign in**, a button or link that opens the Captive-portal member's URL in the default browser, even with the member off. The portal intercepts that plain-HTTP request as it did the member's, so the browser lands on a fresh sign-in page rather than a redirect whose session may have expired.
 
@@ -70,8 +72,8 @@ Between rules 2 and 3, when Internet members of both families count:
 
 | Condition | Finding |
 |---|---|
-| Best IPv6 loss ≥ 50% and some IPv4 loss < 5% | Warn `Isp` "IPv6 broken; IPv4 works: ISP or router IPv6 problem" |
-| Otherwise, best IPv4 loss ≥ 50% and some IPv6 loss < 5% | Crit `Isp` "IPv4 broken; IPv6 works: ISP or router IPv4 problem" |
+| Best IPv6 loss ≥ 50% and some IPv4 loss < 5% | Warn `Isp` "IPv6 is broken here; IPv4 works" |
+| Otherwise, best IPv4 loss ≥ 50% and some IPv6 loss < 5% | Crit `Isp` "IPv4 is broken here; IPv6 works" |
 
 When one fires, rules 3–7 consider only the working family's members, so a broken family never reads as a remote host's problem.
 
@@ -79,7 +81,7 @@ Rules 3–7 are exclusive: the first that matches wins.
 
 Rule 6 compares hosts, not members: ICMP lost to a host whose HTTPS is fine is not that host's problem, so `vectors/verdict/remote-same-host.json` is All clear.
 
-**Choosing the member a headline names.** "Worst" and "best" compare loss rounded to a whole percent, as it is shown. Among equals, the member first in role order wins. Rule 6's `{good}` is the first Internet member, in role order, whose host differs from `{bad}`'s and whose loss < 5%. Without this, two members losing the same shown amount name whichever is a fraction higher at that moment, and the headline flips between refreshes. `vectors/verdict/isp-loss-tie.json` covers the rounding.
+**Choosing the member a headline speaks of.** "Worst" and "best" compare loss rounded to a whole percent, as it is shown. Among equals, the member first in role order wins. Rule 6's `{good}` is the first Internet member, in role order, whose host differs from `{bad}`'s and whose loss < 5%. Without this, two members losing the same shown amount name whichever is a fraction higher at that moment, and the headline flips between refreshes. `vectors/verdict/remote-loss-tie.json` covers the rounding.
 
 ## Through a VPN
 
@@ -87,18 +89,17 @@ When `via_vpn` is `true`, the Gateway is that of the Link carrying the tunnel ([
 
 | Rule | Finding |
 |---|---|
-| IPv6 broken | Warn `Vpn` "IPv6 broken; IPv4 works: VPN has no IPv6 route" |
-| IPv4 broken | Crit `Vpn` "IPv4 broken; IPv6 works: VPN has no IPv4 route" |
-| 3 | Crit `Vpn` "Internet unreachable through VPN: VPN or its exit problem" |
-| 4 | Warn `Vpn` "ICMP blocked; TCP gets through: VPN filters ping" |
-| 5 | `Vpn` "{target} losing {loss} through VPN: VPN or its exit problem", with rule 5's severity |
+| IPv6 broken | Warn `Vpn` "Your VPN doesn't carry IPv6; IPv4 works" |
+| IPv4 broken | Crit `Vpn` "Your VPN doesn't carry IPv4; IPv6 works" |
+| 3 | Crit `Vpn` "No internet through your VPN" |
+| 4 | Warn `Vpn` "Your VPN blocks ping; the web works" |
+| 5 | `Vpn` "Your VPN is losing {loss} of packets", with rule 5's severity |
 
 The other rules are unchanged.
 
-
 ## DNS rule
 
-A DNS member is bad when its loss ≥ 30% or its RTT > 250 ms. If the `system-dns` member is bad, the Finding is Warn `Dns` "Your DNS server is {slow ({rtt} ms) | losing {loss}}". When the `direct-dns` member is present and fine, the headline ends with "; {url} answers fine", naming its URL.
+A DNS member is bad when its loss ≥ 30% or its RTT > 250 ms. If the `system-dns` member is bad, the Finding is Warn `Dns` "Your DNS server is {slow ({rtt} ms) | losing {loss}}". A platform that shows its evidence says there whether the `direct-dns` member is fine.
 
 ## Local rules
 

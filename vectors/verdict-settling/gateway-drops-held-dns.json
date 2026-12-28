@@ -123,7 +123,7 @@
       "firing": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }
@@ -141,7 +141,7 @@
       "firing": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }
@@ -159,7 +159,7 @@
       "firing": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }
@@ -177,7 +177,7 @@
       "firing": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }
@@ -195,7 +195,7 @@
       "firing": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }
@@ -206,14 +206,14 @@
       "expected": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "severity": "Crit"
         }
       ],
       "firing": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }

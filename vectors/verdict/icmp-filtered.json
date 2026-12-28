@@ -2,7 +2,7 @@
   "expected": [
     {
       "domain": "IcmpFiltering",
-      "headline": "ICMP blocked; TCP gets through: something filters ping",
+      "headline": "This network blocks ping; the web works",
       "severity": "Warn"
     }
   ],

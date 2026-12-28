@@ -2,7 +2,7 @@
   "expected": [
     {
       "domain": "Isp",
-      "headline": "Internet unreachable, gateway not measured: ISP or WAN problem",
+      "headline": "No internet from your provider",
       "severity": "Crit"
     }
   ],

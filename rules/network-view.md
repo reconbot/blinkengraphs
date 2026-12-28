@@ -11,7 +11,7 @@ A section with nothing to show is left out. The router and the provider keep the
 The target box is at the top: a tap opens the presets and the recent targets, with Cancel beside them. The app then shows these, top to bottom:
 
 1. **Options**, folded away ([`target.md`](target.md)).
-2. **Verdict:** the plain headline ([`plain-words.md`](plain-words.md)) of the network's Verdict, or of the target's own fault. It opens into the steps below. A Captive Portal Finding shows **Sign in** with it.
+2. **Verdict:** the headline of the network's Verdict, or of the target's own fault ([`plain-words.md`](plain-words.md)). It opens into the steps below. A Captive Portal Finding shows **Sign in** with it.
 3. **Path** ([`path.md`](path.md)), ending at the target's lead check.
 4. **Latency:** a line for each check that has answered.
 5. **Checks:** each check's latency, loss and state.

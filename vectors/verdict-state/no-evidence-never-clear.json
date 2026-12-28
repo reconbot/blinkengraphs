@@ -10,7 +10,7 @@
         "verdict": [
           {
             "domain": "Paused",
-            "headline": "Resuming measurements",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -24,7 +24,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -37,7 +37,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -50,7 +50,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -63,7 +63,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]

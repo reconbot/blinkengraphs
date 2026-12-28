@@ -2,7 +2,7 @@
   "expected": [
     {
       "domain": "Isp",
-      "headline": "IPv6 broken; IPv4 works: ISP or router IPv6 problem",
+      "headline": "IPv6 is broken here; IPv4 works",
       "severity": "Warn"
     }
   ],

@@ -1,27 +1,10 @@
 # Plain words
 
-A Check-up App speaks to someone who doesn't know what a Gateway is. It judges nothing new: it words what the Verdict ([`verdict.md`](verdict.md)) and the Chosen Target's judge ([`target.md`](target.md)) found. A phone or tablet shows the plain headline; a TV, read from across a room by whoever is there, shows the Answer.
+What a Check-up App says beside the Verdict. It judges nothing new: it words what the Verdict ([`verdict.md`](verdict.md)) and the Chosen Target's judge ([`target.md`](target.md)) found. A phone or tablet shows the headline; a TV, read from across a room by whoever is there, shows the Answer.
 
 ## Headlines
 
-`vectors/plain-words/headlines.json` is the authority: each Finding gives the headline shown.
-
-| Rule | Headline | Through a VPN |
-|---|---|---|
-| `resuming`, `checking` | Taking measurements | |
-| `gateway-unreachable` | Your router isn't answering | |
-| `lan-unstable` | Losing {loss} of packets on the way to your router | |
-| `captive-portal` | This network wants you to sign in | |
-| `ipv6-broken` | IPv6 is broken here; IPv4 works | Your VPN doesn't carry IPv6; IPv4 works |
-| `ipv4-broken` | IPv4 is broken here; IPv6 works | Your VPN doesn't carry IPv4; IPv6 works |
-| `internet-unreachable` | No internet from your provider | No internet through your VPN |
-| `icmp-filtered` | This network blocks ping; the web works | Your VPN blocks ping; the web works |
-| `isp-loss` | Your provider is losing {loss} of packets | Your VPN is losing {loss} of packets |
-| `dns` | The Verdict's, up to its semicolon | |
-
-Any other keeps its own. No headline carries an address or a URL.
-
-Under a target's fault on one IP version ([`target.md`](target.md)): "IPv4 works, so you may not notice. The loss could be at {name} or in your provider's IPv6.", with "network's" for "provider's" when the target is `local`. The checks can't tell which, so neither is blamed.
+The Verdict's own ([`verdict.md`](verdict.md)), or the target's fault. Under a target's fault on one IP version ([`target.md`](target.md)) stands: "IPv4 works, so you may not notice. The loss could be at {name} or in your provider's IPv6.", with "network's" for "provider's" when the target is `local`. The checks can't tell which, so neither is blamed.
 
 ## The Public Address line
 

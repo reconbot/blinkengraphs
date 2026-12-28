@@ -2,7 +2,7 @@
   "expected": [
     {
       "domain": "Vpn",
-      "headline": "ICMP blocked; TCP gets through: VPN filters ping",
+      "headline": "Your VPN blocks ping; the web works",
       "severity": "Warn"
     }
   ],

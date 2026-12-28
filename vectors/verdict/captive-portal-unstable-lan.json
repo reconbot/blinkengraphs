@@ -2,12 +2,12 @@
   "expected": [
     {
       "domain": "Lan",
-      "headline": "Local network unstable: gateway losing 10%",
+      "headline": "Losing 10% of packets on the way to your router",
       "severity": "Warn"
     },
     {
       "domain": "CaptivePortal",
-      "headline": "Sign-in page is blocking the internet",
+      "headline": "This network wants you to sign in",
       "severity": "Warn"
     }
   ],
