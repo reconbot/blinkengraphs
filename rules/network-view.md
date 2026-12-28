@@ -55,4 +55,4 @@ It says "All clear on {connection}.", or "{connection}, {where the trouble is}: 
 
 ## Report
 
-One plain-text report, shared from Settings: the app and spec versions, the OS, the Verdict, the connection, each Probe's stats or reason, the Hop Traces, and the platform's crash reports where it has them. The person can hide addresses and names in it: a public IPv4 address then keeps its first three octets (`203.0.113.x`), a public IPv6 address its first two groups (`2001:db8::x`), and hop names are dropped.
+One plain-text report, shared from Settings: the app and spec versions, the OS, the Verdict, the connection, each Probe's stats or reason, the Hop Traces, what each view shows of the Chosen Target, every request made for those views with its reply or how it failed, and the platform's crash reports where it has them. The person can hide addresses and names in it: a public IPv4 address then keeps its first three octets (`203.0.113.x`), a public IPv6 address its first two groups (`2001:db8::x`), hop names are dropped, and replies are left out, since a server may repeat the person's address and a registry can name a person.
