@@ -48,6 +48,7 @@ A severity, a headline, a reason, something to try, and sometimes a second fault
 | `ipv4-broken` | Crit | Your internet is half down | {router fine}Only addresses of the newer kind, IPv6, answer, and many apps need the older kind. |
 | `lan-unstable` | Crit from 20% to the router, else Warn | {local} is dropping data | {loss} of what this {device} sends to your router gets lost.⏎Everything past the router suffers from it. |
 | `isp-loss` | the Finding's | {provider} is losing data | {router fine}The loss starts past it. |
+| `isp-loss` of the domain `Internet` | the Finding's | Data is getting lost on the way to the internet | Your router doesn't answer this {device}, so the app can't tell whether the loss is at home or at your provider. |
 | `dns` | the Finding's | Apps can't find their servers | Your DNS server, which turns names like example.com into addresses, is slow or not answering. |
 | `remote-loss` | the Finding's | One site is having trouble | Your internet is fine: other sites answer. |
 | Target's fault | the Finding's | the Finding's | Your internet is fine, so the problem is at {name}. For a `local` target, "{local} is fine, …". On one IP version, the note above |

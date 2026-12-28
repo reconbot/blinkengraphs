@@ -39,7 +39,7 @@ Headlines are for someone who doesn't know what a Gateway or an ISP is, so none 
 | 2 | Gateway loss ≥ 5%, and the Gateway isn't just ignoring ping (below) | `Lan` "Losing {loss} of packets on the way to your router". Crit when the Gateway explains most of a loss that would be Crit (below), otherwise Warn. |
 | 3 | Best Internet loss past the Gateway ≥ 50% | Crit `Isp` "No internet from your provider" |
 | 4 | Every ICMP Internet member's loss ≥ 50% and some HTTPS Internet member's loss < 5% | Warn `IcmpFiltering` "This network blocks ping; the web works" |
-| 5 | Every Internet member has loss past the Gateway ≥ 5% | `Isp` "Your provider is losing {loss} of packets", the worst's. Crit when its loss past the Gateway ≥ 20%, otherwise Warn. |
+| 5 | Every Internet member has loss past the Gateway ≥ 5% | `Isp` "Your provider is losing {loss} of packets", or, with the Gateway unseen (below), `Internet` "Losing {loss} of packets on the way to the internet". {loss} is the worst ping's (below). Crit when its loss past the Gateway ≥ 20%, otherwise Warn. |
 | 6 | The worst Internet member has loss past the Gateway ≥ 5%, and a member with another host has loss < 5% | Warn `Remote` "{bad} is losing {loss}; {good} is fine", naming their hosts |
 | 7 | Otherwise: some Internet RTT > 3 × its baseline and more than 30 ms above it, while the `net` member's `up` > 1 MB/s and ≥ 80% of `upload_peak_bps` | Warn `SelfSaturation` "Upload saturated ({upload}/s): {rtt} ms vs {baseline} ms normal" |
 
@@ -51,6 +51,12 @@ Many routers answer pings to themselves late or never, and carry everyone else's
 - *far* < 5% and *far* < half the Gateway loss, where *far* is the least loss of the ICMP Internet members, or of the HTTPS ones when there are none or rule 4's condition holds. HTTPS resends what is lost, so it speaks only where ping can't.
 
 A platform that lists the rules says under this one that the Gateway ignores ping and that traffic through it arrives ([ADR 0017](../docs/adr/0017-a-gateway-may-ignore-ping.md)).
+
+## Whose loss rule 5 tells
+
+**Pings are counted.** An HTTPS member fails when any one of its several round trips is late, so its loss is not a share of packets: with 6% of pings lost, a third of HTTPS checks can fail. {loss} is that of the worst ICMP member. Where ping can't speak, because there is no ICMP Internet member or every one's loss ≥ 50%, it is that of the worst HTTPS member, or without one the worst ICMP member.
+
+**The Gateway is unseen** when it doesn't count or its loss is 100%. Loss on the local network then looks the same as loss at the provider, so neither is blamed ([ADR 0022](../docs/adr/0022-loss-is-counted-in-pings.md)).
 
 ## Loss past the Gateway
 
@@ -102,7 +108,7 @@ When `via_vpn` is `true`, the Gateway is that of the Link carrying the tunnel ([
 | IPv4 broken | Crit `Vpn` "Your VPN doesn't carry IPv4; IPv6 works" |
 | 3 | Crit `Vpn` "No internet through your VPN" |
 | 4 | Warn `Vpn` "Your VPN blocks ping; the web works" |
-| 5 | `Vpn` "Your VPN is losing {loss} of packets", with rule 5's severity |
+| 5 | `Vpn` "Your VPN is losing {loss} of packets", with rule 5's severity, whether or not the Gateway is seen |
 
 The other rules are unchanged.
 
