@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Is it my computer, my Wi-Fi, or my internet provider?</strong></p>
 
-<p align="center"><a href="#download">Windows</a> · <a href="#download">Mac</a> · <a href="#download">iPhone, iPad and Apple TV</a> · <a href="#how-it-works">How it works</a></p>
+<p align="center"><a href="#download">Windows</a> · <a href="#download">Mac</a> · <a href="#download">iPhone, iPad and Apple TV</a> · <a href="#download">Android</a> · <a href="#how-it-works">How it works</a></p>
 
 When a page won't load or a call breaks up, blinkengraphs tells you where the trouble is in one plain sentence, and shows the graphs behind it. On a computer it sits in the taskbar or menu bar and watches CPU, memory, disk, network and latency. On a phone or TV it checks the network that device is on.
 
@@ -23,6 +23,7 @@ When a page won't load or a call breaks up, blinkengraphs tells you where the tr
 | **Windows 11** (Intel, AMD, Arm) | [Download the installer](https://github.com/reconbot/blinkengraphs-win/releases/latest) · [how to install](https://github.com/reconbot/blinkengraphs-win#install) | Signed. No administrator rights needed for a per-user install |
 | **macOS 26** or later (Apple silicon, Intel) | [Download the app](https://github.com/reconbot/blinkengraphs-mac/releases/latest) · [how to install](https://github.com/reconbot/blinkengraphs-mac#install) | Not notarized by Apple: you allow it once in System Settings |
 | **iPhone and iPad**, iOS 18 or later | [Download the IPA](https://github.com/reconbot/blinkengraphs-ios/releases/latest/download/blinkengraphs-unsigned.ipa) · [how to install](https://github.com/reconbot/blinkengraphs-ios#install) | Not on the App Store: you sideload it with your Apple ID |
+| **Android** phones and tablets, Android 12 or later | [Build it from source](https://github.com/reconbot/blinkengraphs-android#building) | New: no download yet |
 | **Apple TV**, tvOS 18 or later | [Build it with Xcode](https://github.com/reconbot/blinkengraphs-ios#building) | No download yet |
 | **Linux** command line (Intel, AMD, Arm) | [Download the program](https://github.com/reconbot/blinkengraphs-linux/releases/latest) · [how to install](https://github.com/reconbot/blinkengraphs-linux#install) | One file for any distribution. No root needed to run it |
 
@@ -56,6 +57,11 @@ It also recognizes broken IPv4 or IPv6, blocked ping, a VPN fault, a fault at on
 | Network checks while the app is open, on Wi-Fi and cellular. iOS doesn't let apps see system CPU or memory. | The same checks for the network the TV is on, readable from the sofa. |
 | <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/cellular-light-top.png" width="220" alt="iPhone on 5G: All clear, with a latency chart"> | <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/tv-wifi-dark-top.png" width="520" alt="Apple TV on Wi-Fi: All clear, with networks and public address"> |
 
+| Android phones and tablets |
+|---|
+| The iPhone app's checks and lookups: Connection, Domain, Email and Services. |
+| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-android/ci-screenshots/main/phone.png" width="220" alt="Android on Wi-Fi: All clear, with the path from the device to Cloudflare"> &nbsp; <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-android/ci-screenshots/main/domain-top.png" width="220" alt="Android: who runs a domain and what its website was built with"> &nbsp; <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-android/ci-screenshots/main/services.png" width="220" alt="Android: the services found on a host"> |
+
 The graphs are always in view. This is the Windows taskbar, on a dark and a light theme, while an upload fills the connection:
 
 <p align="center"><img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/strip-upload-saturation.png" width="462" alt="Five taskbar graphs: CPU, memory, network, disk and ping, with ping in red"></p>
@@ -82,6 +88,7 @@ Inspired by [iStat Menus](https://bjango.com/mac/istatmenus/), [MenuMeters](http
 | [blinkengraphs-linux](https://github.com/reconbot/blinkengraphs-linux) | Linux command line (Rust) |
 | [blinkengraphs-mac](https://github.com/reconbot/blinkengraphs-mac) | macOS menu bar app and command line (Swift) |
 | [blinkengraphs-ios](https://github.com/reconbot/blinkengraphs-ios) | iPhone, iPad and Apple TV app (Swift) |
+| [blinkengraphs-android](https://github.com/reconbot/blinkengraphs-android) | Android app (Kotlin) |
 | [blinkengraphs-kit](https://github.com/reconbot/blinkengraphs-kit) | Swift package the Apple apps share |
 | [blinkengraphs-rs](https://github.com/reconbot/blinkengraphs-rs) | Rust crates the Windows and Linux programs share |
 
