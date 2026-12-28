@@ -1,5 +1,14 @@
 # Changelog
 
+## [16.1.0](https://github.com/reconbot/blinkengraphs/compare/v16.0.0...v16.1.0) (2026-12-28)
+
+
+### Features
+
+* All draws as the shortest range that reaches the oldest data ([#127](https://github.com/reconbot/blinkengraphs/issues/127)) ([3f11cc7](https://github.com/reconbot/blinkengraphs/commit/3f11cc7f499ddfeb4f0d34018d6a774f8ad0b6c6))
+* the command line asks about a target, in modes ([#129](https://github.com/reconbot/blinkengraphs/issues/129)) ([d81cd8a](https://github.com/reconbot/blinkengraphs/commit/d81cd8abb48a4b1b6eaa6d933e3573dd719bb50c))
+* the command line stands alone ([#130](https://github.com/reconbot/blinkengraphs/issues/130)) ([4e87927](https://github.com/reconbot/blinkengraphs/commit/4e87927c90dc1fb3d8d8116cba1ab428f20e20b5))
+
 ## [16.0.0](https://github.com/reconbot/blinkengraphs/compare/v15.3.0...v16.0.0) (2026-12-28)
 
 
