@@ -1,5 +1,13 @@
 # Changelog
 
+## [16.3.0](https://github.com/reconbot/blinkengraphs/compare/v16.2.0...v16.3.0) (2026-12-28)
+
+
+### Features
+
+* Hacker no longer glows, and CRT scanlines show one by one ([#137](https://github.com/reconbot/blinkengraphs/issues/137)) ([d55fdf7](https://github.com/reconbot/blinkengraphs/commit/d55fdf76318dea05dcbbff5541830c45c03fbad2))
+* old light fades on a CRT ([#139](https://github.com/reconbot/blinkengraphs/issues/139)) ([cb7a5bb](https://github.com/reconbot/blinkengraphs/commit/cb7a5bb76a568a9dc124cc42153daebc392edb1c))
+
 ## [16.2.0](https://github.com/reconbot/blinkengraphs/compare/v16.1.0...v16.2.0) (2026-12-28)
 
 
