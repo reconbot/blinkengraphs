@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.0.1](https://github.com/reconbot/blinkengraphs/compare/v17.0.0...v17.0.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* the "Internet works" step tells the loss its headline tells ([#148](https://github.com/reconbot/blinkengraphs/issues/148)) ([25bb197](https://github.com/reconbot/blinkengraphs/commit/25bb1978b88a475d09b688775bd00148561972aa))
+
 ## [17.0.0](https://github.com/reconbot/blinkengraphs/compare/v16.4.0...v17.0.0) (2026-12-28)
 
 
