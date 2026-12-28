@@ -39,7 +39,7 @@ Every step the Verdict took, as a list, so a person sees what was checked and no
 | Taking measurements | `resuming`, `checking` | Only while one of them shows |
 | Router answers | `gateway-unreachable`, `lan-unstable` | The Gateway's loss, or that it ignores ping and traffic through it arrives |
 | No sign-in page | `captive-portal` | What the test page returned |
-| Internet works | `internet-unreachable`, `isp-loss` | The least loss, and the Reference Hosts by name, "not your target; one answering is enough" |
+| Internet works | `internet-unreachable`, `isp-loss` | The least loss, or, while `isp-loss` fires, the {loss} its headline tells ([`verdict.md`](verdict.md), "Whose loss rule 5 tells"), so the two agree. Then the Reference Hosts by name, "not your target; one answering is enough" |
 | IPv4 and IPv6 both work | `ipv6-broken`, `ipv4-broken` | The least loss of each |
 | Ping isn't blocked | `icmp-filtered` | The least loss of ping and of HTTPS |
 | Your DNS server answers | `dns` | Its loss and latency |
