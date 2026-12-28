@@ -1,5 +1,5 @@
 {
-  "description": "Each graph range's span, source and point width (history.md, Graph ranges). All has no fixed span; its width is 86400 × k.",
+  "description": "Each graph range's span, source and point width (history.md, Graph ranges). All has no fixed span; this is what it draws from past 7 d, its width 86400 × k.",
   "ranges": [
     {
       "range": "1m",

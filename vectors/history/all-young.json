@@ -1,0 +1,864 @@
+{
+  "aggregate": "p95",
+  "cases": [
+    {
+      "expected": {
+        "draws_as": "1m",
+        "oldest": 1800093600,
+        "points": [
+          {
+            "at": 1800093600,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4024000000000000",
+              "value": 10
+            }
+          },
+          {
+            "at": 1800093610,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4031000000000000",
+              "value": 17
+            }
+          },
+          {
+            "at": 1800093620,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4038000000000000",
+              "value": 24
+            }
+          },
+          {
+            "at": 1800093630,
+            "loss": 1,
+            "provisional": false,
+            "state": "lost",
+            "value": null
+          },
+          {
+            "at": 1800093640,
+            "loss": 0,
+            "provisional": true,
+            "state": "value",
+            "value": {
+              "bits": "4043000000000000",
+              "value": 38
+            }
+          }
+        ]
+      },
+      "name": "40 s old: draws as 1m",
+      "now": 1800093640,
+      "results": [
+        {
+          "at": 1800093600,
+          "rtt_ms": 10
+        },
+        {
+          "at": 1800093610,
+          "rtt_ms": 17
+        },
+        {
+          "at": 1800093620,
+          "rtt_ms": 24
+        },
+        {
+          "at": 1800093630,
+          "rtt_ms": null
+        },
+        {
+          "at": 1800093640,
+          "rtt_ms": 38
+        }
+      ]
+    },
+    {
+      "expected": {
+        "draws_as": "15m",
+        "oldest": 1800093600,
+        "points": [
+          {
+            "at": 1800093600,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4024000000000000",
+              "value": 10
+            }
+          },
+          {
+            "at": 1800093660,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4031000000000000",
+              "value": 17
+            }
+          },
+          {
+            "at": 1800093720,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4038000000000000",
+              "value": 24
+            }
+          },
+          {
+            "at": 1800093780,
+            "loss": 1,
+            "provisional": false,
+            "state": "lost",
+            "value": null
+          },
+          {
+            "at": 1800093840,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4043000000000000",
+              "value": 38
+            }
+          },
+          {
+            "at": 1800093900,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4046800000000000",
+              "value": 45
+            }
+          },
+          {
+            "at": 1800093960,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4028000000000000",
+              "value": 12
+            }
+          },
+          {
+            "at": 1800094020,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4033000000000000",
+              "value": 19
+            }
+          },
+          {
+            "at": 1800094080,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "403a000000000000",
+              "value": 26
+            }
+          },
+          {
+            "at": 1800094140,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4040800000000000",
+              "value": 33
+            }
+          },
+          {
+            "at": 1800094200,
+            "loss": 0,
+            "provisional": true,
+            "state": "value",
+            "value": {
+              "bits": "4044000000000000",
+              "value": 40
+            }
+          }
+        ]
+      },
+      "name": "10 minutes old: draws as 15m",
+      "now": 1800094200,
+      "results": [
+        {
+          "at": 1800093600,
+          "rtt_ms": 10
+        },
+        {
+          "at": 1800093660,
+          "rtt_ms": 17
+        },
+        {
+          "at": 1800093720,
+          "rtt_ms": 24
+        },
+        {
+          "at": 1800093780,
+          "rtt_ms": null
+        },
+        {
+          "at": 1800093840,
+          "rtt_ms": 38
+        },
+        {
+          "at": 1800093900,
+          "rtt_ms": 45
+        },
+        {
+          "at": 1800093960,
+          "rtt_ms": 12
+        },
+        {
+          "at": 1800094020,
+          "rtt_ms": 19
+        },
+        {
+          "at": 1800094080,
+          "rtt_ms": 26
+        },
+        {
+          "at": 1800094140,
+          "rtt_ms": 33
+        },
+        {
+          "at": 1800094200,
+          "rtt_ms": 40
+        }
+      ]
+    },
+    {
+      "expected": {
+        "draws_as": "24h",
+        "oldest": 1800093600,
+        "points": [
+          {
+            "at": 1800093600,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4024000000000000",
+              "value": 10
+            }
+          },
+          {
+            "at": 1800094500,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4031000000000000",
+              "value": 17
+            }
+          },
+          {
+            "at": 1800095400,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4038000000000000",
+              "value": 24
+            }
+          },
+          {
+            "at": 1800096300,
+            "loss": 1,
+            "provisional": false,
+            "state": "lost",
+            "value": null
+          },
+          {
+            "at": 1800097200,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4043000000000000",
+              "value": 38
+            }
+          },
+          {
+            "at": 1800098100,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4046800000000000",
+              "value": 45
+            }
+          },
+          {
+            "at": 1800099000,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4028000000000000",
+              "value": 12
+            }
+          },
+          {
+            "at": 1800099900,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4033000000000000",
+              "value": 19
+            }
+          },
+          {
+            "at": 1800100800,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "403a000000000000",
+              "value": 26
+            }
+          },
+          {
+            "at": 1800101700,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4040800000000000",
+              "value": 33
+            }
+          },
+          {
+            "at": 1800102600,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4044000000000000",
+              "value": 40
+            }
+          },
+          {
+            "at": 1800103500,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4047800000000000",
+              "value": 47
+            }
+          },
+          {
+            "at": 1800104400,
+            "loss": 0,
+            "provisional": true,
+            "state": "value",
+            "value": {
+              "bits": "402c000000000000",
+              "value": 14
+            }
+          }
+        ]
+      },
+      "name": "3 hours old, with no A3 Row yet: draws as 24h",
+      "now": 1800104400,
+      "results": [
+        {
+          "at": 1800093600,
+          "rtt_ms": 10
+        },
+        {
+          "at": 1800094500,
+          "rtt_ms": 17
+        },
+        {
+          "at": 1800095400,
+          "rtt_ms": 24
+        },
+        {
+          "at": 1800096300,
+          "rtt_ms": null
+        },
+        {
+          "at": 1800097200,
+          "rtt_ms": 38
+        },
+        {
+          "at": 1800098100,
+          "rtt_ms": 45
+        },
+        {
+          "at": 1800099000,
+          "rtt_ms": 12
+        },
+        {
+          "at": 1800099900,
+          "rtt_ms": 19
+        },
+        {
+          "at": 1800100800,
+          "rtt_ms": 26
+        },
+        {
+          "at": 1800101700,
+          "rtt_ms": 33
+        },
+        {
+          "at": 1800102600,
+          "rtt_ms": 40
+        },
+        {
+          "at": 1800103500,
+          "rtt_ms": 47
+        },
+        {
+          "at": 1800104400,
+          "rtt_ms": 14
+        }
+      ]
+    },
+    {
+      "expected": {
+        "draws_as": "24h",
+        "oldest": 1800057000,
+        "points": [
+          {
+            "at": 1800057000,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4024000000000000",
+              "value": 10
+            }
+          },
+          {
+            "at": 1800057900,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4031000000000000",
+              "value": 17
+            }
+          },
+          {
+            "at": 1800058800,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4038000000000000",
+              "value": 24
+            }
+          },
+          {
+            "at": 1800059700,
+            "loss": 1,
+            "provisional": false,
+            "state": "lost",
+            "value": null
+          },
+          {
+            "at": 1800060600,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4043000000000000",
+              "value": 38
+            }
+          },
+          {
+            "at": 1800061500,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4046800000000000",
+              "value": 45
+            }
+          },
+          {
+            "at": 1800062400,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4028000000000000",
+              "value": 12
+            }
+          },
+          {
+            "at": 1800063300,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4033000000000000",
+              "value": 19
+            }
+          },
+          {
+            "at": 1800064200,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "403a000000000000",
+              "value": 26
+            }
+          },
+          {
+            "at": 1800065100,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4040800000000000",
+              "value": 33
+            }
+          },
+          {
+            "at": 1800066000,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4044000000000000",
+              "value": 40
+            }
+          },
+          {
+            "at": 1800066900,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4047800000000000",
+              "value": 47
+            }
+          },
+          {
+            "at": 1800067800,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "402c000000000000",
+              "value": 14
+            }
+          }
+        ]
+      },
+      "name": "joined 10 minutes before midnight, 3 hours ago: its A3 Row starts a day earlier, and it still draws as 24h",
+      "now": 1800068400,
+      "results": [
+        {
+          "at": 1800057000,
+          "rtt_ms": 10
+        },
+        {
+          "at": 1800057900,
+          "rtt_ms": 17
+        },
+        {
+          "at": 1800058800,
+          "rtt_ms": 24
+        },
+        {
+          "at": 1800059700,
+          "rtt_ms": null
+        },
+        {
+          "at": 1800060600,
+          "rtt_ms": 38
+        },
+        {
+          "at": 1800061500,
+          "rtt_ms": 45
+        },
+        {
+          "at": 1800062400,
+          "rtt_ms": 12
+        },
+        {
+          "at": 1800063300,
+          "rtt_ms": 19
+        },
+        {
+          "at": 1800064200,
+          "rtt_ms": 26
+        },
+        {
+          "at": 1800065100,
+          "rtt_ms": 33
+        },
+        {
+          "at": 1800066000,
+          "rtt_ms": 40
+        },
+        {
+          "at": 1800066900,
+          "rtt_ms": 47
+        },
+        {
+          "at": 1800067800,
+          "rtt_ms": 14
+        }
+      ]
+    },
+    {
+      "expected": {
+        "draws_as": "7d",
+        "oldest": 1800093600,
+        "points": [
+          {
+            "at": 1800093600,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4024000000000000",
+              "value": 10
+            }
+          },
+          {
+            "at": 1800100800,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4031000000000000",
+              "value": 17
+            }
+          },
+          {
+            "at": 1800108000,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4038000000000000",
+              "value": 24
+            }
+          },
+          {
+            "at": 1800115200,
+            "loss": 1,
+            "provisional": false,
+            "state": "lost",
+            "value": null
+          },
+          {
+            "at": 1800122400,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4043000000000000",
+              "value": 38
+            }
+          },
+          {
+            "at": 1800129600,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4046800000000000",
+              "value": 45
+            }
+          },
+          {
+            "at": 1800136800,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4028000000000000",
+              "value": 12
+            }
+          },
+          {
+            "at": 1800144000,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4033000000000000",
+              "value": 19
+            }
+          },
+          {
+            "at": 1800151200,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "403a000000000000",
+              "value": 26
+            }
+          },
+          {
+            "at": 1800158400,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4040800000000000",
+              "value": 33
+            }
+          },
+          {
+            "at": 1800165600,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4044000000000000",
+              "value": 40
+            }
+          },
+          {
+            "at": 1800172800,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4047800000000000",
+              "value": 47
+            }
+          },
+          {
+            "at": 1800180000,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "402c000000000000",
+              "value": 14
+            }
+          },
+          {
+            "at": 1800187200,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "4035000000000000",
+              "value": 21
+            }
+          },
+          {
+            "at": 1800194400,
+            "loss": 0,
+            "provisional": false,
+            "state": "value",
+            "value": {
+              "bits": "403c000000000000",
+              "value": 28
+            }
+          },
+          {
+            "at": 1800201600,
+            "loss": 0,
+            "provisional": true,
+            "state": "value",
+            "value": {
+              "bits": "4041800000000000",
+              "value": 35
+            }
+          }
+        ]
+      },
+      "name": "30 hours old: draws as 7d",
+      "now": 1800201600,
+      "results": [
+        {
+          "at": 1800093600,
+          "rtt_ms": 10
+        },
+        {
+          "at": 1800100800,
+          "rtt_ms": 17
+        },
+        {
+          "at": 1800108000,
+          "rtt_ms": 24
+        },
+        {
+          "at": 1800115200,
+          "rtt_ms": null
+        },
+        {
+          "at": 1800122400,
+          "rtt_ms": 38
+        },
+        {
+          "at": 1800129600,
+          "rtt_ms": 45
+        },
+        {
+          "at": 1800136800,
+          "rtt_ms": 12
+        },
+        {
+          "at": 1800144000,
+          "rtt_ms": 19
+        },
+        {
+          "at": 1800151200,
+          "rtt_ms": 26
+        },
+        {
+          "at": 1800158400,
+          "rtt_ms": 33
+        },
+        {
+          "at": 1800165600,
+          "rtt_ms": 40
+        },
+        {
+          "at": 1800172800,
+          "rtt_ms": 47
+        },
+        {
+          "at": 1800180000,
+          "rtt_ms": 14
+        },
+        {
+          "at": 1800187200,
+          "rtt_ms": 21
+        },
+        {
+          "at": 1800194400,
+          "rtt_ms": 28
+        },
+        {
+          "at": 1800201600,
+          "rtt_ms": 35
+        }
+      ]
+    }
+  ],
+  "description": "The All range before History is over seven days old: it draws as the shortest range that reaches the oldest data (history.md, Graph ranges). Results are recorded in order, and Rows written as time passes.",
+  "timeout_ms": 1000
+}
