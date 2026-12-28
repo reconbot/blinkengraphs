@@ -1,0 +1,133 @@
+{
+  "cases" : [
+    {
+      "expected" : true,
+      "term" : "a"
+    },
+    {
+      "expected" : true,
+      "term" : "a/24//64"
+    },
+    {
+      "expected" : true,
+      "term" : "mx:b.test/24"
+    },
+    {
+      "expected" : true,
+      "term" : "a:%{d}//64"
+    },
+    {
+      "expected" : true,
+      "term" : "ip4:192.0.2.0/24"
+    },
+    {
+      "expected" : true,
+      "term" : "ip6:2001:db8::/32"
+    },
+    {
+      "expected" : true,
+      "term" : "exists:%{ir}.%{l1r-}.b.test"
+    },
+    {
+      "expected" : true,
+      "term" : "~ALL"
+    },
+    {
+      "expected" : true,
+      "term" : "-all"
+    },
+    {
+      "expected" : true,
+      "term" : "?include:b.test"
+    },
+    {
+      "expected" : true,
+      "term" : "note=anything/%_"
+    },
+    {
+      "expected" : true,
+      "term" : "a:b.test."
+    },
+    {
+      "expected" : true,
+      "term" : "ptr"
+    },
+    {
+      "expected" : true,
+      "term" : "exp=why.b.test"
+    },
+    {
+      "expected" : false,
+      "term" : "a/33"
+    },
+    {
+      "expected" : false,
+      "term" : "a//129"
+    },
+    {
+      "expected" : false,
+      "term" : "a/024"
+    },
+    {
+      "expected" : false,
+      "term" : "ip4:192.0.2.0/33"
+    },
+    {
+      "expected" : false,
+      "term" : "ip4:192.0.2"
+    },
+    {
+      "expected" : false,
+      "term" : "ip6:192.0.2.1"
+    },
+    {
+      "expected" : false,
+      "term" : "include"
+    },
+    {
+      "expected" : false,
+      "term" : "include:"
+    },
+    {
+      "expected" : false,
+      "term" : "include:test"
+    },
+    {
+      "expected" : false,
+      "term" : "all:b.test"
+    },
+    {
+      "expected" : false,
+      "term" : "%all"
+    },
+    {
+      "expected" : false,
+      "term" : "exists:%{z}.test"
+    },
+    {
+      "expected" : false,
+      "term" : "+a=b"
+    },
+    {
+      "expected" : false,
+      "term" : "a:b.test/"
+    },
+    {
+      "expected" : false,
+      "term" : ":"
+    },
+    {
+      "expected" : false,
+      "term" : "-"
+    },
+    {
+      "expected" : false,
+      "term" : "redirect="
+    },
+    {
+      "expected" : false,
+      "term" : "ip4:192.0.2.300"
+    }
+  ],
+  "description" : "Whether a term fits RFC 7208 section 12. One that doesn't voids the whole record."
+}

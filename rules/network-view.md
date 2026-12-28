@@ -1,8 +1,10 @@
 # Network View
 
-The one screen of a Check-up App: what it shows about the Chosen Target ([`target.md`](target.md)) and the network, and in what order. A Monitor App doesn't draw it; its Panel's Network tab covers the network beside CPU, memory and disk.
+The main screen of a Check-up App, and on a TV the only one: what it shows about the Chosen Target ([`target.md`](target.md)) and the network, and in what order. A Monitor App doesn't draw it; its Panel's Network tab covers the network beside CPU, memory and disk.
 
 It measures one Link at a time, the default route's or the one the options name. Results stay in memory: the app is never open long enough for a baseline, so it writes no History, and [`history.md`](history.md)'s Archives and graph ranges don't apply. Rounds, Pauses, the Settle Time and Link settle do. The graphs show `graph_window_s` and scroll back through `graph_history_s` ([`check-up.json`](../check-up.json)).
+
+A phone or tablet has three more views of the same target, for its domain, its email and its services ([`lookups.md`](lookups.md)); this one is named Connection there.
 
 A section with nothing to show is left out. The router and the provider keep their rows on the Path while nothing is measured, so what is below doesn't jump when they arrive.
 

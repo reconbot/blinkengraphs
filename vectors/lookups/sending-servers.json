@@ -1,0 +1,242 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "_submission._tcp.a.test" : {
+          "SRV" : [
+            "1 587 out.a.test"
+          ]
+        },
+        "_submissions._tcp.a.test" : {
+          "SRV" : [
+            "5 465 b.a.test",
+            "1 465 a.a.test"
+          ]
+        },
+        "a.test" : {
+          "MX" : [
+            "1 aspmx.l.google.com"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : [
+        {
+          "host" : "a.a.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "published"
+        },
+        {
+          "host" : "b.a.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "published"
+        },
+        {
+          "host" : "out.a.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "published"
+        }
+      ],
+      "name" : "what the domain publishes"
+    },
+    {
+      "dns" : {
+        "_submission._tcp.a.test" : {
+          "SRV" : [
+            "0 0 ."
+          ]
+        },
+        "a.test" : {
+          "MX" : [
+            "1 aspmx.l.google.com"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : [
+
+      ],
+      "name" : "it says it offers none"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "MX" : [
+            "1 a-test.mail.protection.outlook.com"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : [
+        {
+          "host" : "smtp.office365.com",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "provider"
+        }
+      ],
+      "name" : "Microsoft"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "MX" : [
+            "1 aspmx.l.google.com"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : [
+        {
+          "host" : "smtp.gmail.com",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "provider"
+        },
+        {
+          "host" : "smtp.gmail.com",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "provider"
+        }
+      ],
+      "name" : "Google"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "MX" : [
+            "1 mx.notgoogle.test"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : [
+        {
+          "host" : "smtp.a.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "guess"
+        },
+        {
+          "host" : "smtp.a.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mail.a.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mail.a.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mx.notgoogle.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mx.notgoogle.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "guess"
+        }
+      ],
+      "name" : "only the end of the name counts"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "MX" : [
+            "1 mx.a.test",
+            "2 mx2.a.test"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : [
+        {
+          "host" : "smtp.a.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "guess"
+        },
+        {
+          "host" : "smtp.a.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mail.a.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mail.a.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mx.a.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mx.a.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "guess"
+        }
+      ],
+      "name" : "guesses, then the first mail server"
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : [
+        {
+          "host" : "smtp.a.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "guess"
+        },
+        {
+          "host" : "smtp.a.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mail.a.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "guess"
+        },
+        {
+          "host" : "mail.a.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "guess"
+        }
+      ],
+      "name" : "takes no mail, or has no MX"
+    }
+  ],
+  "description" : "The servers to try for sending, best first: what the domain publishes (`priority port host`), else what Microsoft or Google tells its customers, else guesses."
+}

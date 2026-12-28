@@ -1,0 +1,626 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "_spf.one.test" : {
+          "TXT" : [
+            "v=spf1 include:two.test -all"
+          ]
+        },
+        "example.com" : {
+          "TXT" : [
+            "other",
+            "v=spf1 a mx include:_spf.one.test ip4:192.0.2.0/24 ~all"
+          ]
+        },
+        "two.test" : {
+          "TXT" : [
+            "v=spf1 ip4:198.51.100.1 -all"
+          ]
+        },
+        "x" : {
+          "TXT" : [
+
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+          "_spf.one.test"
+        ],
+        "lookups" : 4,
+        "problems" : [
+
+        ],
+        "record" : "v=spf1 a mx include:_spf.one.test ip4:192.0.2.0/24 ~all",
+        "rest" : "softfail"
+      },
+      "name" : "lookups in includes count"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf10 -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+
+        ],
+        "lookups" : 0,
+        "problems" : [
+
+        ],
+        "record" : null,
+        "rest" : null
+      },
+      "name" : "no record"
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : null,
+      "name" : "no answer",
+      "silent" : [
+        "a.test"
+      ]
+    },
+    {
+      "dns" : {
+        "h0.test" : {
+          "TXT" : [
+            "v=spf1 include:h1.test -all"
+          ]
+        },
+        "h1.test" : {
+          "TXT" : [
+            "v=spf1 include:h2.test -all"
+          ]
+        },
+        "h2.test" : {
+          "TXT" : [
+            "v=spf1 include:h3.test -all"
+          ]
+        },
+        "h3.test" : {
+          "TXT" : [
+            "v=spf1 include:h4.test -all"
+          ]
+        },
+        "h4.test" : {
+          "TXT" : [
+            "v=spf1 include:h5.test -all"
+          ]
+        },
+        "h5.test" : {
+          "TXT" : [
+            "v=spf1 include:h6.test -all"
+          ]
+        },
+        "h6.test" : {
+          "TXT" : [
+            "v=spf1 include:h7.test -all"
+          ]
+        },
+        "h7.test" : {
+          "TXT" : [
+            "v=spf1 include:h8.test -all"
+          ]
+        },
+        "h8.test" : {
+          "TXT" : [
+            "v=spf1 include:h9.test -all"
+          ]
+        },
+        "h9.test" : {
+          "TXT" : [
+            "v=spf1 include:h10.test -all"
+          ]
+        },
+        "h10.test" : {
+          "TXT" : [
+            "v=spf1 include:h11.test -all"
+          ]
+        },
+        "h11.test" : {
+          "TXT" : [
+            "v=spf1 include:h12.test -all"
+          ]
+        }
+      },
+      "domain" : "h0.test",
+      "expected" : {
+        "broken" : true,
+        "includes" : [
+          "h1.test"
+        ],
+        "lookups" : 11,
+        "problems" : [
+          {
+            "kind" : "too-many-lookups"
+          }
+        ],
+        "record" : "v=spf1 include:h1.test -all",
+        "rest" : "fail"
+      },
+      "name" : "more than ten lookups"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 redirect=b.test"
+          ]
+        },
+        "b.test" : {
+          "MX" : [
+            "1 mx.b.test"
+          ],
+          "TXT" : [
+            "v=spf1 mx -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+
+        ],
+        "lookups" : 2,
+        "problems" : [
+
+        ],
+        "record" : "v=spf1 redirect=b.test",
+        "rest" : "fail"
+      },
+      "name" : "a redirect decides the rest"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 redirect=b.test ?all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+
+        ],
+        "lookups" : 0,
+        "problems" : [
+          {
+            "kind" : "ignored",
+            "terms" : [
+              "redirect=b.test"
+            ]
+          }
+        ],
+        "record" : "v=spf1 redirect=b.test ?all",
+        "rest" : "neutral"
+      },
+      "name" : "a redirect beside all is ignored"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 -all",
+            "v=spf1 ~all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : true,
+        "includes" : [
+
+        ],
+        "lookups" : 0,
+        "problems" : [
+          {
+            "kind" : "several-records"
+          }
+        ],
+        "record" : "v=spf1 -all",
+        "rest" : null
+      },
+      "name" : "two records"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 include:gone.test -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : true,
+        "includes" : [
+          "gone.test"
+        ],
+        "lookups" : 1,
+        "problems" : [
+          {
+            "kind" : "broken-include",
+            "name" : "gone.test"
+          }
+        ],
+        "record" : "v=spf1 include:gone.test -all",
+        "rest" : "fail"
+      },
+      "name" : "an include that isn't there"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 include:a.test -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : true,
+        "includes" : [
+          "a.test"
+        ],
+        "lookups" : 1,
+        "problems" : [
+          {
+            "kind" : "broken-include",
+            "name" : "a.test"
+          }
+        ],
+        "record" : "v=spf1 include:a.test -all",
+        "rest" : "fail"
+      },
+      "name" : "it includes itself"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 -all ip4:192.0.2.300"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : true,
+        "includes" : [
+
+        ],
+        "lookups" : 0,
+        "problems" : [
+          {
+            "domain" : "a.test",
+            "kind" : "syntax",
+            "term" : "ip4:192.0.2.300"
+          }
+        ],
+        "record" : "v=spf1 -all ip4:192.0.2.300",
+        "rest" : null
+      },
+      "name" : "an error after all still voids it"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 include:b.test -all"
+          ]
+        },
+        "b.test" : {
+          "TXT" : [
+            "v=spf1 inlcude:c.test"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : true,
+        "includes" : [
+          "b.test"
+        ],
+        "lookups" : 1,
+        "problems" : [
+          {
+            "domain" : "b.test",
+            "kind" : "syntax",
+            "term" : "inlcude:c.test"
+          }
+        ],
+        "record" : "v=spf1 include:b.test -all",
+        "rest" : "fail"
+      },
+      "name" : "an error in an include"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 a:x.test exists:y.test -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+
+        ],
+        "lookups" : 2,
+        "problems" : [
+
+        ],
+        "record" : "v=spf1 a:x.test exists:y.test -all",
+        "rest" : "fail"
+      },
+      "name" : "two lookups that find nothing are allowed"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 a:x.test exists:y.test mx:z.test -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : true,
+        "includes" : [
+
+        ],
+        "lookups" : 3,
+        "problems" : [
+          {
+            "kind" : "too-many-void-lookups",
+            "names" : [
+              "x.test",
+              "y.test",
+              "z.test"
+            ]
+          }
+        ],
+        "record" : "v=spf1 a:x.test exists:y.test mx:z.test -all",
+        "rest" : "fail"
+      },
+      "name" : "a third isn't"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "MX" : [
+            "0 mx0.test",
+            "1 mx1.test",
+            "2 mx2.test",
+            "3 mx3.test",
+            "4 mx4.test",
+            "5 mx5.test",
+            "6 mx6.test",
+            "7 mx7.test",
+            "8 mx8.test",
+            "9 mx9.test",
+            "10 mx10.test"
+          ],
+          "TXT" : [
+            "v=spf1 mx -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : true,
+        "includes" : [
+
+        ],
+        "lookups" : 1,
+        "problems" : [
+          {
+            "kind" : "too-many-mail-servers",
+            "name" : "a.test"
+          }
+        ],
+        "record" : "v=spf1 mx -all",
+        "rest" : "fail"
+      },
+      "name" : "eleven mail servers"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "MX" : [
+            "0 mx0.test",
+            "1 mx1.test",
+            "2 mx2.test",
+            "3 mx3.test",
+            "4 mx4.test",
+            "5 mx5.test",
+            "6 mx6.test",
+            "7 mx7.test",
+            "8 mx8.test",
+            "9 mx9.test"
+          ],
+          "TXT" : [
+            "v=spf1 mx -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+
+        ],
+        "lookups" : 1,
+        "problems" : [
+
+        ],
+        "record" : "v=spf1 mx -all",
+        "rest" : "fail"
+      },
+      "name" : "ten mail servers"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 ptr include:b.test include:b.test ~all ip4:192.0.2.1 exp=why.a.test redirect=c.test"
+          ]
+        },
+        "b.test" : {
+          "TXT" : [
+            "v=spf1 ptr -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+          "b.test",
+          "b.test"
+        ],
+        "lookups" : 5,
+        "problems" : [
+          {
+            "kind" : "uses-ptr"
+          },
+          {
+            "kind" : "ignored",
+            "terms" : [
+              "ip4:192.0.2.1",
+              "redirect=c.test"
+            ]
+          },
+          {
+            "kind" : "repeated-include",
+            "name" : "b.test"
+          }
+        ],
+        "record" : "v=spf1 ptr include:b.test include:b.test ~all ip4:192.0.2.1 exp=why.a.test redirect=c.test",
+        "rest" : "softfail"
+      },
+      "name" : "what works but misleads"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "SPF" : [
+            "v=spf1 -all"
+          ],
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+
+        ],
+        "lookups" : 0,
+        "problems" : [
+          {
+            "kind" : "old-type"
+          }
+        ],
+        "record" : "v=spf1 -all",
+        "rest" : "fail"
+      },
+      "name" : "the retired record type"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 include:b.test -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+          "b.test"
+        ],
+        "lookups" : 1,
+        "problems" : [
+          {
+            "kind" : "unanswered",
+            "name" : "b.test"
+          }
+        ],
+        "record" : "v=spf1 include:b.test -all",
+        "rest" : "fail"
+      },
+      "name" : "an include that goes unanswered",
+      "silent" : [
+        "b.test"
+      ]
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 +all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+
+        ],
+        "lookups" : 0,
+        "problems" : [
+
+        ],
+        "record" : "v=spf1 +all",
+        "rest" : "pass"
+      },
+      "name" : "everyone may send"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.1"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "broken" : false,
+        "includes" : [
+
+        ],
+        "lookups" : 0,
+        "problems" : [
+
+        ],
+        "record" : "v=spf1 ip4:192.0.2.1",
+        "rest" : null
+      },
+      "name" : "a record that doesn't say what becomes of others"
+    }
+  ],
+  "description" : "An SPF record read without a sender: what it includes, how many lookups it costs, what becomes of others (`rest`, null when it doesn't say) and what is wrong with it. `expected` is null when the question went unanswered."
+}

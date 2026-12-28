@@ -1,0 +1,84 @@
+{
+  "cases" : [
+    {
+      "expected" : [
+        {
+          "evidence" : "kim.ns.cloudflare.com",
+          "name" : "Cloudflare",
+          "sure" : true
+        }
+      ],
+      "name" : "one company",
+      "servers" : [
+        "kim.ns.cloudflare.com",
+        "WALT.ns.cloudflare.com."
+      ],
+      "zone" : "a.test"
+    },
+    {
+      "expected" : [
+        {
+          "evidence" : "dns1.p08.nsone.net",
+          "name" : "NS1",
+          "sure" : true
+        },
+        {
+          "evidence" : "ns-1453.awsdns-53.org",
+          "name" : "Amazon Route 53",
+          "sure" : true
+        }
+      ],
+      "name" : "two",
+      "servers" : [
+        "dns1.p08.nsone.net",
+        "ns-1453.awsdns-53.org",
+        "ns-1932.awsdns-49.co.uk"
+      ],
+      "zone" : "a.test"
+    },
+    {
+      "expected" : [
+        {
+          "evidence" : "ns1.host.co.uk",
+          "name" : "host.co.uk",
+          "sure" : true
+        }
+      ],
+      "name" : "one the table doesn't know",
+      "servers" : [
+        "ns1.host.co.uk",
+        "ns2.host.co.uk"
+      ],
+      "zone" : "a.test"
+    },
+    {
+      "expected" : [
+        {
+          "evidence" : "a.ns.a.test",
+          "name" : "its own name servers",
+          "sure" : false
+        }
+      ],
+      "name" : "the domain's own",
+      "servers" : [
+        "a.ns.a.test"
+      ],
+      "zone" : "a.test"
+    },
+    {
+      "expected" : [
+        {
+          "evidence" : "ns1.nota.test",
+          "name" : "nota.test",
+          "sure" : true
+        }
+      ],
+      "name" : "only looks like the domain's own",
+      "servers" : [
+        "ns1.nota.test"
+      ],
+      "zone" : "a.test"
+    }
+  ],
+  "description" : "Who answers for a domain's DNS, one for each company."
+}

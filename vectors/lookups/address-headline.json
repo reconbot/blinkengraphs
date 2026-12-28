@@ -1,0 +1,92 @@
+{
+  "cases" : [
+    {
+      "address" : "192.0.2.1",
+      "certificate" : null,
+      "expected" : {
+        "level" : "fine",
+        "note" : "192.0.2.1",
+        "title" : "Run by Example Networks"
+      },
+      "name" : "whose it is",
+      "owner" : {
+        "name" : "Example Networks",
+        "reading" : "found"
+      },
+      "today" : "2027-01-15"
+    },
+    {
+      "address" : "192.0.2.1",
+      "certificate" : {
+        "expires" : "2027-04-05",
+        "issuer" : "R1",
+        "named" : false,
+        "starts" : "2027-01-05",
+        "subject" : "example.com",
+        "trusted" : true
+      },
+      "expected" : {
+        "level" : "fine",
+        "note" : "192.0.2.1",
+        "title" : "Run by Example Networks"
+      },
+      "name" : "a certificate for a site's name is normal",
+      "owner" : {
+        "name" : "Example Networks",
+        "reading" : "found"
+      },
+      "today" : "2027-01-15"
+    },
+    {
+      "address" : "192.0.2.1",
+      "certificate" : {
+        "expires" : "2027-01-12",
+        "issuer" : "R1",
+        "named" : true,
+        "starts" : "2026-10-07",
+        "subject" : "example.com",
+        "trusted" : true
+      },
+      "expected" : {
+        "level" : "warn",
+        "note" : "example.com",
+        "title" : "Its web certificate has expired"
+      },
+      "name" : "an expired one isn't",
+      "owner" : {
+        "name" : "Example Networks",
+        "reading" : "found"
+      },
+      "today" : "2027-01-15"
+    },
+    {
+      "address" : "192.0.2.1",
+      "certificate" : null,
+      "expected" : {
+        "level" : "unknown",
+        "note" : "192.0.2.1",
+        "title" : "No registry lists this address"
+      },
+      "name" : "in no registry",
+      "owner" : {
+        "reading" : "unlisted"
+      },
+      "today" : "2027-01-15"
+    },
+    {
+      "address" : "192.0.2.1",
+      "certificate" : null,
+      "expected" : {
+        "level" : "unknown",
+        "note" : "192.0.2.1",
+        "title" : "The registry didn't answer"
+      },
+      "name" : "no answer",
+      "owner" : {
+        "reading" : "unanswered"
+      },
+      "today" : "2027-01-15"
+    }
+  ],
+  "description" : "The line the Domain view opens with for an address."
+}

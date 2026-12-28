@@ -1,0 +1,217 @@
+{
+  "cases" : [
+    {
+      "chain" : [
+        "www.a.test",
+        "shops.myshopify.com"
+      ],
+      "expected" : {
+        "front" : {
+          "evidence" : "Its cf-ray header",
+          "name" : "Cloudflare",
+          "sure" : true
+        },
+        "host" : {
+          "evidence" : "Its powered-by header",
+          "name" : "Shopify",
+          "sure" : true
+        }
+      },
+      "headers" : {
+        "cf-ray" : "a7-IAD",
+        "powered-by" : "Shopify",
+        "server" : "cloudflare"
+      },
+      "name" : "a header names the host behind a front",
+      "owner" : "Cloudflare, Inc."
+    },
+    {
+      "chain" : [
+        "www.a.test",
+        "www-a.fastly-edge.com"
+      ],
+      "expected" : {
+        "front" : {
+          "evidence" : "Its x-served-by header",
+          "name" : "Fastly",
+          "sure" : true
+        },
+        "host" : {
+          "evidence" : "Its via header",
+          "name" : "Google Cloud",
+          "sure" : true
+        }
+      },
+      "headers" : {
+        "via" : "1.1 google, 1.1 varnish",
+        "x-served-by" : "cache-lga-1-LGA"
+      },
+      "name" : "headers name both",
+      "owner" : null
+    },
+    {
+      "chain" : [
+        "www.a.test",
+        "www.a.test.edgekey.net",
+        "e1.dsca.akamaiedge.net"
+      ],
+      "expected" : {
+        "front" : {
+          "evidence" : "e1.dsca.akamaiedge.net",
+          "name" : "Akamai",
+          "sure" : true
+        },
+        "host" : null
+      },
+      "headers" : {
+        "server" : "Apache"
+      },
+      "name" : "a front alone hides the host",
+      "owner" : "Akamai Technologies, Inc."
+    },
+    {
+      "chain" : [
+        "a.test"
+      ],
+      "expected" : {
+        "front" : {
+          "evidence" : "Its address",
+          "name" : "Cloudflare",
+          "sure" : true
+        },
+        "host" : null
+      },
+      "headers" : {
+
+      },
+      "name" : "only the address tells of the front",
+      "owner" : "Cloudflare, Inc."
+    },
+    {
+      "chain" : [
+        "www.a.test",
+        "x.vercel-dns.com"
+      ],
+      "expected" : {
+        "front" : null,
+        "host" : {
+          "evidence" : "x.vercel-dns.com",
+          "name" : "Vercel",
+          "sure" : true
+        }
+      },
+      "headers" : {
+
+      },
+      "name" : "an alias names the host",
+      "owner" : null
+    },
+    {
+      "chain" : [
+        "www.a.test",
+        "a.github.io"
+      ],
+      "expected" : {
+        "front" : {
+          "evidence" : "Its x-served-by header",
+          "name" : "Fastly",
+          "sure" : true
+        },
+        "host" : {
+          "evidence" : "a.github.io",
+          "name" : "GitHub Pages",
+          "sure" : true
+        }
+      },
+      "headers" : {
+        "x-served-by" : "cache-iad-1"
+      },
+      "name" : "the last alias is nearest the server",
+      "owner" : null
+    },
+    {
+      "chain" : [
+        "www.vercel-dns.com"
+      ],
+      "expected" : {
+        "front" : null,
+        "host" : null
+      },
+      "headers" : {
+
+      },
+      "name" : "the name typed isn't an alias",
+      "owner" : null
+    },
+    {
+      "chain" : [
+        "www.a.test",
+        "a.pages.dev"
+      ],
+      "expected" : {
+        "front" : null,
+        "host" : {
+          "evidence" : "a.pages.dev",
+          "name" : "Cloudflare Pages",
+          "sure" : true
+        }
+      },
+      "headers" : {
+        "cf-ray" : "1"
+      },
+      "name" : "one company isn't in front of itself",
+      "owner" : null
+    },
+    {
+      "chain" : [
+        "a.test"
+      ],
+      "expected" : {
+        "front" : null,
+        "host" : {
+          "evidence" : "It runs the network the site is on",
+          "name" : "Hetzner",
+          "sure" : false
+        }
+      },
+      "headers" : {
+        "server" : "nginx"
+      },
+      "name" : "the network's owner is only likely",
+      "owner" : "Hetzner Online GmbH"
+    },
+    {
+      "chain" : [
+        "a.test"
+      ],
+      "expected" : {
+        "front" : null,
+        "host" : {
+          "evidence" : "It runs the network the site is on",
+          "name" : "Example Hosting, Inc.",
+          "sure" : false
+        }
+      },
+      "headers" : {
+
+      },
+      "name" : "an owner nobody knows goes by its own name",
+      "owner" : "Example Hosting, Inc."
+    },
+    {
+      "chain" : [
+        "a.test"
+      ],
+      "expected" : {
+        "front" : null,
+        "host" : null
+      },
+      "headers" : {
+
+      },
+      "name" : "nothing tells",
+      "owner" : null
+    }
+  ],
+  "description" : "Who answers for a website: `front`, a network that passes visitors on, and `host` behind it. `chain`: the aliases followed, the name typed first. `owner`: whom the address registry names."
+}

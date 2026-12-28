@@ -1,0 +1,89 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "_smtp._tls.a.test" : {
+          "TXT" : [
+            "v=TLSRPTv1; rua=https://r.a.test/v1,https://r.test/v1"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "found",
+        "to" : [
+          "https://r.a.test/v1",
+          "https://r.test/v1"
+        ]
+      },
+      "name" : "two places"
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "none"
+      },
+      "name" : "none"
+    },
+    {
+      "dns" : {
+        "_smtp._tls.a.test" : {
+          "TXT" : [
+            "v=TLSRPTv1;"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "bad-record"
+      },
+      "name" : "nowhere to report to"
+    },
+    {
+      "dns" : {
+        "_smtp._tls.a.test" : {
+          "TXT" : [
+            "v=TLSRPTv1; rua=https://a.test/",
+            "v=TLSRPTv1; rua=https://b.test/"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "bad-record"
+      },
+      "name" : "two records"
+    },
+    {
+      "dns" : {
+        "_smtp._tls.a.test" : {
+          "TXT" : [
+            "v=TLSRPTv1; rua=ftp://a.test/"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "bad-record"
+      },
+      "name" : "an address of another kind"
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "unanswered"
+      },
+      "name" : "no answer",
+      "silent" : [
+        "_smtp._tls.a.test"
+      ]
+    }
+  ],
+  "description" : "Where senders report encryption that failed."
+}

@@ -1,0 +1,237 @@
+{
+  "cases" : [
+    {
+      "expected" : "signed",
+      "name" : "signed",
+      "replies" : {
+        "1.1.1.1" : {
+          "soa" : {
+            "authentic" : true,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "soa" : {
+            "authentic" : true,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "zone" : "a.test"
+    },
+    {
+      "expected" : "unsigned",
+      "name" : "not signed",
+      "replies" : {
+        "1.1.1.1" : {
+          "dnskey" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "soa" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "dnskey" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "soa" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "zone" : "a.test"
+    },
+    {
+      "expected" : "incomplete",
+      "name" : "keys nobody vouches for",
+      "replies" : {
+        "1.1.1.1" : {
+          "dnskey" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "DNSKEY",
+                "value" : "key"
+              }
+            ]
+          },
+          "soa" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "dnskey" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "DNSKEY",
+                "value" : "key"
+              }
+            ]
+          },
+          "soa" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "zone" : "a.test"
+    },
+    {
+      "expected" : "broken",
+      "name" : "signatures that don't hold",
+      "replies" : {
+        "1.1.1.1" : {
+          "soa" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 2,
+            "records" : [
+
+            ]
+          },
+          "soa_unchecked" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "soa" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 2,
+            "records" : [
+
+            ]
+          },
+          "soa_unchecked" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "zone" : "a.test"
+    },
+    {
+      "expected" : "unanswered",
+      "name" : "down whether checked or not",
+      "replies" : {
+        "1.1.1.1" : {
+          "soa" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 2,
+            "records" : [
+
+            ]
+          },
+          "soa_unchecked" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 2,
+            "records" : [
+
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "soa" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 2,
+            "records" : [
+
+            ]
+          },
+          "soa_unchecked" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 2,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "zone" : "a.test"
+    },
+    {
+      "expected" : "unanswered",
+      "name" : "nobody answers",
+      "replies" : {
+
+      },
+      "zone" : "a.test"
+    },
+    {
+      "expected" : "signed",
+      "name" : "the second resolver is asked",
+      "replies" : {
+        "8.8.8.8" : {
+          "soa" : {
+            "authentic" : true,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "zone" : "a.test"
+    }
+  ],
+  "description" : "Whether a domain is signed and the signatures hold, as checking resolvers say. `soa_unchecked`: the reply when told not to check (the CD flag). `authentic` is the AD flag; code 2 is SERVFAIL."
+}

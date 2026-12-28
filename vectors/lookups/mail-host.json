@@ -1,0 +1,192 @@
+{
+  "cases" : [
+    {
+      "autodiscover" : null,
+      "expected" : {
+        "boxes" : {
+          "evidence" : "aspmx.l.google.com",
+          "name" : "Google Workspace",
+          "sure" : true
+        },
+        "filter" : null,
+        "senders" : [
+
+        ]
+      },
+      "name" : "Google",
+      "servers" : [
+        "aspmx.l.google.com",
+        "aspmx2.googlemail.com"
+      ],
+      "spf" : null,
+      "zone" : "a.test"
+    },
+    {
+      "autodiscover" : null,
+      "expected" : {
+        "boxes" : {
+          "evidence" : "mail.a.test",
+          "name" : "its own mail server",
+          "sure" : false
+        },
+        "filter" : null,
+        "senders" : [
+
+        ]
+      },
+      "name" : "its own server",
+      "servers" : [
+        "mail.a.test"
+      ],
+      "spf" : null,
+      "zone" : "a.test"
+    },
+    {
+      "autodiscover" : null,
+      "expected" : {
+        "boxes" : {
+          "evidence" : "mx01.other.example",
+          "name" : "other.example",
+          "sure" : true
+        },
+        "filter" : null,
+        "senders" : [
+
+        ]
+      },
+      "name" : "one the table doesn't know",
+      "servers" : [
+        "mx01.other.example"
+      ],
+      "spf" : null,
+      "zone" : "a.test"
+    },
+    {
+      "autodiscover" : null,
+      "expected" : {
+        "boxes" : null,
+        "filter" : null,
+        "senders" : [
+
+        ]
+      },
+      "name" : "none",
+      "servers" : [
+
+      ],
+      "spf" : null,
+      "zone" : "a.test"
+    },
+    {
+      "autodiscover" : null,
+      "expected" : {
+        "boxes" : null,
+        "filter" : {
+          "evidence" : "mxa-1.gslb.pphosted.com",
+          "name" : "Proofpoint",
+          "sure" : true
+        },
+        "senders" : [
+
+        ]
+      },
+      "name" : "a filter hides the boxes",
+      "servers" : [
+        "mxa-1.gslb.pphosted.com"
+      ],
+      "spf" : null,
+      "zone" : "a.test"
+    },
+    {
+      "autodiscover" : "autodiscover.outlook.com",
+      "expected" : {
+        "boxes" : {
+          "evidence" : "autodiscover.outlook.com",
+          "name" : "Microsoft 365",
+          "sure" : true
+        },
+        "filter" : {
+          "evidence" : "mxa-1.gslb.pphosted.com",
+          "name" : "Proofpoint",
+          "sure" : true
+        },
+        "senders" : [
+
+        ]
+      },
+      "name" : "autodiscover gives them away",
+      "servers" : [
+        "mxa-1.gslb.pphosted.com"
+      ],
+      "spf" : null,
+      "zone" : "a.test"
+    },
+    {
+      "autodiscover" : null,
+      "expected" : {
+        "boxes" : {
+          "evidence" : "_spf.google.com in its SPF record",
+          "name" : "Google Workspace",
+          "sure" : false
+        },
+        "filter" : {
+          "evidence" : "mxa-1.gslb.pphosted.com",
+          "name" : "Proofpoint",
+          "sure" : true
+        },
+        "senders" : [
+          "SendGrid"
+        ]
+      },
+      "name" : "SPF makes them likely",
+      "servers" : [
+        "mxa-1.gslb.pphosted.com"
+      ],
+      "spf" : "v=spf1 include:_spf.google.com include:sendgrid.net ~all",
+      "zone" : "a.test"
+    },
+    {
+      "autodiscover" : null,
+      "expected" : {
+        "boxes" : null,
+        "filter" : {
+          "evidence" : "mxa-1.gslb.pphosted.com",
+          "name" : "Proofpoint",
+          "sure" : true
+        },
+        "senders" : [
+          "Google Workspace",
+          "Microsoft 365"
+        ]
+      },
+      "name" : "two in SPF don't say which",
+      "servers" : [
+        "mxa-1.gslb.pphosted.com"
+      ],
+      "spf" : "v=spf1 include:_spf.google.com include:spf.protection.outlook.com ~all",
+      "zone" : "a.test"
+    },
+    {
+      "autodiscover" : null,
+      "expected" : {
+        "boxes" : {
+          "evidence" : "aspmx.l.google.com",
+          "name" : "Google Workspace",
+          "sure" : true
+        },
+        "filter" : null,
+        "senders" : [
+          "Mailchimp",
+          "Zendesk"
+        ]
+      },
+      "name" : "senders",
+      "servers" : [
+        "aspmx.l.google.com"
+      ],
+      "spf" : "v=spf1 include:_spf.google.com ?include:servers.mcsv.net INCLUDE:mail.zendesk.com include:unknown.test -all",
+      "zone" : "a.test"
+    }
+  ],
+  "description" : "Who answers for a domain's mail: a `filter` that checks it, who holds the `boxes`, and who else may send. `autodiscover`: where that name of the domain leads."
+}

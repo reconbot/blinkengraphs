@@ -1,0 +1,255 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "a.test" : {
+          "MX" : [
+            "20 b.a.test",
+            "10 d.a.test",
+            "10 c.a.test"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "servers",
+        "servers" : [
+          {
+            "host" : "c.a.test",
+            "preference" : 10
+          },
+          {
+            "host" : "d.a.test",
+            "preference" : 10
+          },
+          {
+            "host" : "b.a.test",
+            "preference" : 20
+          }
+        ]
+      },
+      "name" : "by preference, then name"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "MX" : [
+            "0 ."
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "refused"
+      },
+      "name" : "takes none on purpose"
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "itself"
+      },
+      "name" : "no MX"
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "unanswered"
+      },
+      "name" : "no answer",
+      "silent" : [
+        "a.test"
+      ]
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "MX" : [
+            "1 mx00.a.test",
+            "1 mx01.a.test",
+            "1 mx02.a.test",
+            "1 mx03.a.test",
+            "1 mx04.a.test",
+            "1 mx05.a.test",
+            "1 mx06.a.test",
+            "1 mx07.a.test",
+            "1 mx08.a.test",
+            "1 mx09.a.test",
+            "1 mx10.a.test",
+            "1 mx11.a.test",
+            "1 mx12.a.test",
+            "1 mx13.a.test",
+            "1 mx14.a.test",
+            "1 mx15.a.test",
+            "1 mx16.a.test",
+            "1 mx17.a.test",
+            "1 mx18.a.test",
+            "1 mx19.a.test",
+            "1 mx20.a.test",
+            "1 mx21.a.test",
+            "1 mx22.a.test",
+            "1 mx23.a.test",
+            "1 mx24.a.test",
+            "1 mx25.a.test",
+            "1 mx26.a.test",
+            "1 mx27.a.test",
+            "1 mx28.a.test",
+            "1 mx29.a.test",
+            "1 mx30.a.test",
+            "1 mx31.a.test",
+            "1 mx32.a.test",
+            "1 mx33.a.test",
+            "1 mx34.a.test",
+            "1 mx35.a.test",
+            "1 mx36.a.test",
+            "1 mx37.a.test",
+            "1 mx38.a.test",
+            "1 mx39.a.test"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "servers",
+        "servers" : [
+          {
+            "host" : "mx00.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx01.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx02.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx03.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx04.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx05.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx06.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx07.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx08.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx09.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx10.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx11.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx12.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx13.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx14.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx15.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx16.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx17.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx18.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx19.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx20.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx21.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx22.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx23.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx24.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx25.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx26.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx27.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx28.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx29.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx30.a.test",
+            "preference" : 1
+          },
+          {
+            "host" : "mx31.a.test",
+            "preference" : 1
+          }
+        ]
+      },
+      "name" : "32 at most"
+    }
+  ],
+  "description" : "Where a domain's mail goes, most preferred first."
+}

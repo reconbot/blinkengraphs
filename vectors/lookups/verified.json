@@ -1,0 +1,54 @@
+{
+  "cases" : [
+    {
+      "expected" : [
+        "Google",
+        "Microsoft",
+        "Stripe"
+      ],
+      "name" : "in the table's order",
+      "texts" : [
+        "stripe-verification=923c",
+        "v=spf1 include:_spf.google.com ~all",
+        "MS=ms81951275",
+        "stripe-verification=69ef",
+        "google-site-verification=J9Nj",
+        "one nobody knows"
+      ]
+    },
+    {
+      "expected" : [
+
+      ],
+      "name" : "none",
+      "texts" : [
+
+      ]
+    },
+    {
+      "expected" : [
+        "Zoom",
+        "Dynatrace"
+      ],
+      "name" : "spaces and capitals",
+      "texts" : [
+        "  Dynatrace-site-verification=7d88",
+        "zoom-domain-verification = e974",
+        "ZOOM_verify_iAqiiWW1TdK"
+      ]
+    },
+    {
+      "expected" : [
+
+      ],
+      "name" : "only the start counts",
+      "texts" : [
+        "my stripe-verification=1",
+        "v=spf1 include:stripe.com -all",
+        "MSN=1",
+        "domain-verification=a25c"
+      ]
+    }
+  ],
+  "description" : "The services a domain's TXT records name, once each, the most common first."
+}

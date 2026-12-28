@@ -1,0 +1,182 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "outcome" : "not-found"
+      },
+      "name" : "a guess is never blamed",
+      "tried" : [
+        {
+          "outcome" : "bad-certificate",
+          "server" : {
+            "host" : "g.test",
+            "port" : 465,
+            "security" : "tls",
+            "source" : "guess"
+          }
+        }
+      ]
+    },
+    {
+      "expected" : {
+        "outcome" : "secure",
+        "server" : {
+          "host" : "g.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "guess"
+        }
+      },
+      "name" : "a guess that works",
+      "tried" : [
+        {
+          "outcome" : "secure",
+          "server" : {
+            "host" : "g.test",
+            "port" : 465,
+            "security" : "tls",
+            "source" : "guess"
+          }
+        }
+      ]
+    },
+    {
+      "expected" : {
+        "outcome" : "silent",
+        "server" : {
+          "host" : "k.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "provider"
+        }
+      },
+      "name" : "all silent",
+      "tried" : [
+        {
+          "outcome" : "silent",
+          "server" : {
+            "host" : "k.test",
+            "port" : 465,
+            "security" : "tls",
+            "source" : "provider"
+          }
+        },
+        {
+          "outcome" : "silent",
+          "server" : {
+            "host" : "k.test",
+            "port" : 587,
+            "security" : "starttls",
+            "source" : "provider"
+          }
+        }
+      ]
+    },
+    {
+      "expected" : {
+        "outcome" : "secure",
+        "server" : {
+          "host" : "k.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "provider"
+        }
+      },
+      "name" : "the best that works",
+      "tried" : [
+        {
+          "outcome" : "silent",
+          "server" : {
+            "host" : "k.test",
+            "port" : 465,
+            "security" : "tls",
+            "source" : "provider"
+          }
+        },
+        {
+          "outcome" : "secure",
+          "server" : {
+            "host" : "k.test",
+            "port" : 587,
+            "security" : "starttls",
+            "source" : "provider"
+          }
+        }
+      ]
+    },
+    {
+      "expected" : {
+        "outcome" : "no-tls",
+        "server" : {
+          "host" : "k.test",
+          "port" : 587,
+          "security" : "starttls",
+          "source" : "provider"
+        }
+      },
+      "name" : "one that answers badly beats silence",
+      "tried" : [
+        {
+          "outcome" : "silent",
+          "server" : {
+            "host" : "k.test",
+            "port" : 465,
+            "security" : "tls",
+            "source" : "provider"
+          }
+        },
+        {
+          "outcome" : "no-tls",
+          "server" : {
+            "host" : "k.test",
+            "port" : 587,
+            "security" : "starttls",
+            "source" : "provider"
+          }
+        }
+      ]
+    },
+    {
+      "expected" : {
+        "outcome" : "bad-certificate",
+        "server" : {
+          "host" : "k.test",
+          "port" : 465,
+          "security" : "tls",
+          "source" : "provider"
+        }
+      },
+      "name" : "the first bad one",
+      "tried" : [
+        {
+          "outcome" : "bad-certificate",
+          "server" : {
+            "host" : "k.test",
+            "port" : 465,
+            "security" : "tls",
+            "source" : "provider"
+          }
+        },
+        {
+          "outcome" : "no-tls",
+          "server" : {
+            "host" : "k.test",
+            "port" : 587,
+            "security" : "starttls",
+            "source" : "provider"
+          }
+        }
+      ]
+    },
+    {
+      "expected" : {
+        "outcome" : "none"
+      },
+      "name" : "none to try",
+      "tried" : [
+
+      ]
+    }
+  ],
+  "description" : "Which of the servers tried is reported. `tried` is in the order of sending-servers.json."
+}

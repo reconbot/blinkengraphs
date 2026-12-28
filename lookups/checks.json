@@ -1,0 +1,48 @@
+{
+  "description": "What the lookups ask and how far they go (rules/lookups.md, rules/domain.md, rules/email.md, rules/services.md).",
+  "resolvers": [
+    { "name": "Cloudflare", "address": "1.1.1.1" },
+    { "name": "Google", "address": "8.8.8.8" }
+  ],
+  "timeouts_ms": {
+    "resolver": 5000,
+    "name_server": 2000,
+    "certificate": 6000,
+    "web": 15000,
+    "web_headers": 5000,
+    "revocation_list": 5000,
+    "whois": 8000,
+    "mail": 8000,
+    "port_connect": 4000,
+    "port_first_byte": 4000,
+    "port_quiet": 400,
+    "port_total": 8000
+  },
+  "limits": {
+    "servers": 32,
+    "published_sending_servers": 8,
+    "alias_chain": 32,
+    "status": 20,
+    "spf_names": 50,
+    "spf_senders_per_record": 500,
+    "spf_addresses_per_host": 16,
+    "file_bytes": 1048576,
+    "policy_bytes": 65536,
+    "whois_bytes": 65536,
+    "service_bytes": 32768,
+    "http_overhead_bytes": 65536,
+    "recog_text": 1024,
+    "ports_at_once": 10
+  },
+  "registration_ends_soon_days": 30,
+  "certificate_ends_soon": { "days": 14, "life": 0.15 },
+  "dkim_selectors": [
+    "google", "selector1", "selector2", "k1", "k2", "k3", "s1", "s2", "default", "dkim", "mail", "smtp",
+    "fm1", "fm2", "fm3", "protonmail", "protonmail2", "protonmail3", "sig1", "zoho", "mandrill", "mxvault", "pm", "key1", "key2"
+  ],
+  "sending_servers": [
+    { "mx": [".mail.protection.outlook.com", ".mx.microsoft"], "host": "smtp.office365.com", "ports": [587] },
+    { "mx": [".google.com", ".googlemail.com"], "host": "smtp.gmail.com", "ports": [465, 587] }
+  ],
+  "port_25_control": "route1.mx.cloudflare.net"
+}

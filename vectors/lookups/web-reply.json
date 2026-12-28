@@ -1,0 +1,181 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "body" : "hello",
+        "complete" : true,
+        "cookies" : [
+
+        ],
+        "cut" : false,
+        "headers" : {
+          "content-length" : "5",
+          "content-type" : "text/html"
+        },
+        "status" : 200
+      },
+      "name" : "a length",
+      "text" : "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: 5\r\n\r\nhellomore"
+    },
+    {
+      "expected" : {
+        "body" : "hello, 0\r\n\r\nyou",
+        "complete" : true,
+        "cookies" : [
+
+        ],
+        "cut" : false,
+        "headers" : {
+          "transfer-encoding" : "chunked"
+        },
+        "status" : 200
+      },
+      "name" : "chunks",
+      "text" : "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5;x=y\r\nhello\r\nA\r\n, 0\r\n\r\nyou\r\n0\r\nTrailer: 1\r\n\r\n"
+    },
+    {
+      "closed" : true,
+      "expected" : {
+        "body" : "hello",
+        "complete" : true,
+        "cookies" : [
+
+        ],
+        "cut" : false,
+        "headers" : {
+
+        },
+        "status" : 200
+      },
+      "name" : "until it closes",
+      "text" : "HTTP/1.0 200 OK\n\nhello"
+    },
+    {
+      "expected" : {
+        "body" : "hello",
+        "complete" : false,
+        "cookies" : [
+
+        ],
+        "cut" : false,
+        "headers" : {
+
+        },
+        "status" : 200
+      },
+      "name" : "still open",
+      "text" : "HTTP/1.0 200 OK\n\nhello"
+    },
+    {
+      "expected" : {
+        "body" : "",
+        "complete" : true,
+        "cookies" : [
+
+        ],
+        "cut" : false,
+        "headers" : {
+          "content-length" : "5"
+        },
+        "status" : 200
+      },
+      "head" : true,
+      "name" : "a HEAD has no body",
+      "text" : "HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\n"
+    },
+    {
+      "expected" : {
+        "body" : "",
+        "complete" : true,
+        "cookies" : [
+
+        ],
+        "cut" : false,
+        "headers" : {
+          "content-length" : "5"
+        },
+        "status" : 304
+      },
+      "name" : "nor has a 304",
+      "text" : "HTTP/1.1 304 Not Modified\r\nContent-Length: 5\r\n\r\n"
+    },
+    {
+      "expected" : {
+        "body" : "",
+        "complete" : true,
+        "cookies" : [
+
+        ],
+        "cut" : false,
+        "headers" : {
+          "server" : "b"
+        },
+        "status" : 204
+      },
+      "name" : "an interim reply is skipped",
+      "text" : "HTTP/1.1 103 Early Hints\r\nLink: a\r\n\r\nHTTP/1.1 204 No Content\r\nServer: b\r\n\r\n"
+    },
+    {
+      "expected" : {
+        "body" : "",
+        "complete" : true,
+        "cookies" : [
+          "one",
+          "two"
+        ],
+        "cut" : false,
+        "headers" : {
+          "set-cookie" : "one=1; Path=/, x, two=2",
+          "via" : "a, b"
+        },
+        "status" : 204
+      },
+      "name" : "repeated headers are joined",
+      "text" : "HTTP/1.1 204 No\r\nVia: a\r\nVia: b\r\nSet-Cookie: one=1; Path=/, x\r\nSet-Cookie: two=2\r\n\r\n"
+    },
+    {
+      "expected" : {
+        "body" : "hello",
+        "complete" : true,
+        "cookies" : [
+
+        ],
+        "cut" : true,
+        "headers" : {
+          "content-length" : "9223372036854775807"
+        },
+        "status" : 200
+      },
+      "limit" : 5,
+      "name" : "cut at the limit",
+      "text" : "HTTP/1.1 200 OK\r\nContent-Length: 9223372036854775807\r\n\r\nhello there"
+    },
+    {
+      "closed" : true,
+      "expected" : null,
+      "name" : "a body cut short",
+      "text" : "HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhi"
+    },
+    {
+      "expected" : null,
+      "name" : "not one: another protocol",
+      "text" : "SSH-2.0-x\r\n\r\n"
+    },
+    {
+      "expected" : null,
+      "name" : "not one: no status",
+      "text" : "HTTP/1.1\r\n\r\n"
+    },
+    {
+      "expected" : null,
+      "name" : "not one: a negative length",
+      "text" : "HTTP/1.1 200 OK\r\nContent-Length: -1\r\n\r\n"
+    },
+    {
+      "expected" : null,
+      "name" : "not one: a chunk too large",
+      "text" : "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n8000000000000000\r\n"
+    }
+  ],
+  "description" : "An HTTP/1.1 reply as it arrives, whole or a byte at a time. `limit`: the most of the body that is kept. `closed`: the server then closed the connection. `expected` is null for what isn't a reply."
+}

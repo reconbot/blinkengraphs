@@ -1,0 +1,1232 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "b.test" : {
+          "TXT" : [
+            "v=spf1 ip4:198.51.100.0/24 include:d.test ~all"
+          ]
+        },
+        "c.test" : {
+          "TXT" : [
+            "v=spf1 ip6:2001:db8::/32 -all"
+          ]
+        },
+        "d.test" : {
+          "TXT" : [
+            "v=spf1 ip4:203.0.113.7 ip4:192.0.2.1 -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+          "192.0.2.1",
+          "198.51.100.0/24",
+          "2001:db8::/32",
+          "203.0.113.7"
+        ],
+        "cut" : false,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "192.0.2.1"
+            ],
+            "name" : "a.test",
+            "via" : null
+          },
+          {
+            "lines" : [
+              "198.51.100.0/24"
+            ],
+            "name" : "b.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "2001:db8::/32"
+            ],
+            "name" : "c.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "203.0.113.7, 192.0.2.1"
+            ],
+            "name" : "d.test",
+            "via" : "b.test"
+          }
+        ]
+      },
+      "name" : "includes are followed to their addresses",
+      "record" : "v=spf1 ip4:192.0.2.1 include:b.test include:c.test -all"
+    },
+    {
+      "dns" : {
+        "h1.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.1 include:h2.test -all"
+          ]
+        },
+        "h2.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.2 include:h3.test -all"
+          ]
+        },
+        "h3.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.3 include:h4.test -all"
+          ]
+        },
+        "h4.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.4 include:h5.test -all"
+          ]
+        },
+        "h5.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.5 include:h6.test -all"
+          ]
+        },
+        "h6.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.6 include:h7.test -all"
+          ]
+        },
+        "h7.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.7 include:h8.test -all"
+          ]
+        },
+        "h8.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.8 include:h9.test -all"
+          ]
+        },
+        "h9.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.9 include:h10.test -all"
+          ]
+        },
+        "h10.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.10 include:h11.test -all"
+          ]
+        },
+        "h11.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.11 include:h12.test -all"
+          ]
+        },
+        "h12.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.12 -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+          "192.0.2.1",
+          "192.0.2.2",
+          "192.0.2.3",
+          "192.0.2.4",
+          "192.0.2.5",
+          "192.0.2.6",
+          "192.0.2.7",
+          "192.0.2.8",
+          "192.0.2.9",
+          "192.0.2.10",
+          "192.0.2.11",
+          "192.0.2.12"
+        ],
+        "cut" : false,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "a.test",
+            "via" : null
+          },
+          {
+            "lines" : [
+              "192.0.2.1"
+            ],
+            "name" : "h1.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.2"
+            ],
+            "name" : "h2.test",
+            "via" : "h1.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.3"
+            ],
+            "name" : "h3.test",
+            "via" : "h2.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.4"
+            ],
+            "name" : "h4.test",
+            "via" : "h3.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.5"
+            ],
+            "name" : "h5.test",
+            "via" : "h4.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.6"
+            ],
+            "name" : "h6.test",
+            "via" : "h5.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.7"
+            ],
+            "name" : "h7.test",
+            "via" : "h6.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.8"
+            ],
+            "name" : "h8.test",
+            "via" : "h7.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.9"
+            ],
+            "name" : "h9.test",
+            "via" : "h8.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.10"
+            ],
+            "name" : "h10.test",
+            "via" : "h9.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.11"
+            ],
+            "name" : "h11.test",
+            "via" : "h10.test"
+          },
+          {
+            "lines" : [
+              "192.0.2.12"
+            ],
+            "name" : "h12.test",
+            "via" : "h11.test"
+          }
+        ]
+      },
+      "name" : "past the receivers' limit",
+      "record" : "v=spf1 include:h1.test -all"
+    },
+    {
+      "dns" : {
+        "a.test" : {
+          "A" : [
+            "192.0.2.9"
+          ],
+          "AAAA" : [
+            "2001:db8::9"
+          ],
+          "MX" : [
+            "1 mx1.test",
+            "1 gone.test"
+          ]
+        },
+        "mx1.test" : {
+          "A" : [
+            "198.51.100.3"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+          "192.0.2.9/24",
+          "2001:db8::9/64",
+          "198.51.100.3"
+        ],
+        "cut" : false,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "a.test: 192.0.2.9/24, 2001:db8::9/64",
+              "mx1.test: 198.51.100.3",
+              "gone.test: no address",
+              "gone.test: no address",
+              "down.test: no answer"
+            ],
+            "name" : "a.test",
+            "via" : null
+          }
+        ]
+      },
+      "name" : "servers are followed to their addresses",
+      "record" : "v=spf1 a/24//64 mx a:gone.test a:down.test -all",
+      "silent" : [
+        "down.test"
+      ]
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+
+        ],
+        "cut" : false,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "exists:%{i}.b.test (depends on the sender)",
+              "include:%{d}.c.test (depends on the sender)",
+              "a:%{h} (depends on the sender)",
+              "ptr (depends on the sender)"
+            ],
+            "name" : "a.test",
+            "via" : null
+          }
+        ]
+      },
+      "name" : "what depends on the sender stays a rule",
+      "record" : "v=spf1 exists:%{i}.b.test include:%{d}.c.test a:%{h} ptr -all"
+    },
+    {
+      "dns" : {
+        "b.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.3 -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+          "192.0.2.2"
+        ],
+        "cut" : false,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "192.0.2.2",
+              "Not allowed: 192.0.2.1"
+            ],
+            "name" : "a.test",
+            "via" : null
+          },
+          {
+            "lines" : [
+              "Not allowed: 192.0.2.3"
+            ],
+            "name" : "b.test",
+            "via" : "a.test"
+          }
+        ]
+      },
+      "name" : "only what passes is allowed",
+      "record" : "v=spf1 -ip4:192.0.2.1 ~include:b.test ip4:192.0.2.2 ?all"
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+
+        ],
+        "cut" : false,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "a.test",
+            "via" : null
+          }
+        ]
+      },
+      "name" : "nothing after all is listed",
+      "record" : "v=spf1 -all ip4:192.0.2.1 redirect=b.test"
+    },
+    {
+      "dns" : {
+        "b.test" : {
+          "TXT" : [
+            "v=spf1 ip4:192.0.2.2 -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+          "192.0.2.1",
+          "192.0.2.2"
+        ],
+        "cut" : false,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "192.0.2.1"
+            ],
+            "name" : "a.test",
+            "via" : null
+          },
+          {
+            "lines" : [
+              "192.0.2.2"
+            ],
+            "name" : "b.test",
+            "via" : "a.test"
+          }
+        ]
+      },
+      "name" : "a redirect is read last",
+      "record" : "v=spf1 redirect=b.test ip4:192.0.2.1"
+    },
+    {
+      "dns" : {
+        "b.test" : {
+          "TXT" : [
+            "v=spf1 +all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+
+        ],
+        "cut" : false,
+        "everyone" : true,
+        "sources" : [
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "a.test",
+            "via" : null
+          },
+          {
+            "lines" : [
+              "Everyone"
+            ],
+            "name" : "b.test",
+            "via" : "a.test"
+          }
+        ]
+      },
+      "name" : "an include that lets everyone send",
+      "record" : "v=spf1 include:b.test -all"
+    },
+    {
+      "dns" : {
+        "b.test" : {
+          "TXT" : [
+            "v=spf1 +all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+
+        ],
+        "cut" : false,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "a.test",
+            "via" : null
+          },
+          {
+            "lines" : [
+              "Not allowed: Everyone"
+            ],
+            "name" : "b.test",
+            "via" : "a.test"
+          }
+        ]
+      },
+      "name" : "one that is only softly included doesn't",
+      "record" : "v=spf1 ~include:b.test -all"
+    },
+    {
+      "dns" : {
+        "two.test" : {
+          "TXT" : [
+            "v=spf1 -all",
+            "v=spf1 ~all"
+          ]
+        },
+        "typo.test" : {
+          "TXT" : [
+            "v=spf1 ipv4:192.0.2.1 -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+
+        ],
+        "cut" : false,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "a.test",
+            "via" : null
+          },
+          {
+            "lines" : [
+              "No usable SPF record"
+            ],
+            "name" : "none.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No usable SPF record"
+            ],
+            "name" : "two.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No usable SPF record"
+            ],
+            "name" : "typo.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "The lookup went unanswered"
+            ],
+            "name" : "down.test",
+            "via" : "a.test"
+          }
+        ]
+      },
+      "name" : "records that can't be read say so",
+      "record" : "v=spf1 include:none.test include:two.test include:typo.test include:down.test include:a.test -all",
+      "silent" : [
+        "down.test"
+      ]
+    },
+    {
+      "dns" : {
+        "i0.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i1.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i2.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i3.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i4.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i5.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i6.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i7.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i8.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i9.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i10.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i11.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i12.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i13.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i14.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i15.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i16.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i17.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i18.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i19.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i20.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i21.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i22.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i23.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i24.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i25.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i26.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i27.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i28.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i29.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i30.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i31.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i32.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i33.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i34.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i35.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i36.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i37.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i38.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i39.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i40.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i41.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i42.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i43.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i44.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i45.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i46.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i47.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i48.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i49.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i50.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i51.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i52.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i53.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i54.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i55.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i56.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i57.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i58.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        },
+        "i59.test" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "addresses" : [
+
+        ],
+        "cut" : true,
+        "everyone" : false,
+        "sources" : [
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "a.test",
+            "via" : null
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i0.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i1.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i2.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i3.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i4.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i5.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i6.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i7.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i8.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i9.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i10.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i11.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i12.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i13.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i14.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i15.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i16.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i17.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i18.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i19.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i20.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i21.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i22.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i23.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i24.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i25.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i26.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i27.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i28.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i29.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i30.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i31.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i32.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i33.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i34.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i35.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i36.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i37.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i38.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i39.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i40.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i41.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i42.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i43.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i44.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i45.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i46.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i47.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i48.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "No servers of its own"
+            ],
+            "name" : "i49.test",
+            "via" : "a.test"
+          },
+          {
+            "lines" : [
+              "Not looked up, nor the rest: 50 names is this app's limit"
+            ],
+            "name" : "i50.test",
+            "via" : "a.test"
+          }
+        ]
+      },
+      "name" : "a record of sixty includes is cut at fifty names",
+      "record" : "v=spf1 include:i0.test include:i1.test include:i2.test include:i3.test include:i4.test include:i5.test include:i6.test include:i7.test include:i8.test include:i9.test include:i10.test include:i11.test include:i12.test include:i13.test include:i14.test include:i15.test include:i16.test include:i17.test include:i18.test include:i19.test include:i20.test include:i21.test include:i22.test include:i23.test include:i24.test include:i25.test include:i26.test include:i27.test include:i28.test include:i29.test include:i30.test include:i31.test include:i32.test include:i33.test include:i34.test include:i35.test include:i36.test include:i37.test include:i38.test include:i39.test include:i40.test include:i41.test include:i42.test include:i43.test include:i44.test include:i45.test include:i46.test include:i47.test include:i48.test include:i49.test include:i50.test include:i51.test include:i52.test include:i53.test include:i54.test include:i55.test include:i56.test include:i57.test include:i58.test include:i59.test -all"
+    }
+  ],
+  "description" : "Every server an SPF record lets send, its includes followed past where receivers stop. `sources`: the domain's own record, then what it includes, then what those do. `addresses`: all that may send, once each."
+}

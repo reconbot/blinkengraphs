@@ -1,0 +1,125 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "google._domainkey.a.test" : {
+          "TXT" : [
+            "v=DKIM1; k=rsa; p=MIGf"
+          ]
+        },
+        "k1._domainkey.a.test" : {
+          "TXT" : [
+            "k=rsa; t=y:s; p="
+          ]
+        },
+        "s1._domainkey.a.test" : {
+          "TXT" : [
+            "hello"
+          ]
+        },
+        "s2._domainkey.a.test" : {
+          "TXT" : [
+            "v=DKIM2; p=MIGf"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : [
+        {
+          "revoked" : false,
+          "selector" : "google",
+          "testing" : false
+        },
+        {
+          "revoked" : true,
+          "selector" : "k1",
+          "testing" : true
+        }
+      ],
+      "name" : "common keys",
+      "selectors" : [
+        "google",
+        "k1",
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "dns" : {
+        "google._domainkey.a.test" : {
+          "TXT" : [
+            "v=DKIM1; p="
+          ]
+        },
+        "zz._domainkey.a.test" : {
+          "TXT" : [
+            "v=DKIM1; p="
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : [
+
+      ],
+      "name" : "a wildcard is no key",
+      "selectors" : [
+        "google"
+      ]
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : [
+
+      ],
+      "name" : "none found",
+      "selectors" : [
+        "google"
+      ]
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : null,
+      "name" : "no answer",
+      "selectors" : [
+        "google"
+      ],
+      "silent" : [
+        "google._domainkey.a.test",
+        "zz._domainkey.a.test"
+      ]
+    }
+  ],
+  "description" : "The keys found under the selectors tried. A selector nobody has, `zz` here, is asked first; what it answers isn't a key. `expected` is null when nothing answered.",
+  "selectors" : [
+    {
+      "expected" : true,
+      "text" : "mail-2026.eu"
+    },
+    {
+      "expected" : true,
+      "text" : "s_1"
+    },
+    {
+      "expected" : false,
+      "text" : ""
+    },
+    {
+      "expected" : false,
+      "text" : "a b"
+    },
+    {
+      "expected" : false,
+      "text" : "a."
+    },
+    {
+      "expected" : false,
+      "text" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

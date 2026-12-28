@@ -1,0 +1,154 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "country" : "NL",
+        "first" : "192.0.2.0",
+        "last" : "192.0.2.255",
+        "name" : "Example Networks",
+        "network" : "EXAMPLE-NET",
+        "organization" : "Example Networks"
+      },
+      "name" : "the organization, not the maintainer",
+      "rdap" : {
+        "country" : "NL",
+        "endAddress" : "192.0.2.255",
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "EXAMPLE-MNT"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "Example Networks"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "org"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-NET",
+        "objectClassName" : "ip network",
+        "startAddress" : "192.0.2.0"
+      }
+    },
+    {
+      "expected" : {
+        "country" : "NL",
+        "first" : "192.0.2.0",
+        "last" : "192.0.2.255",
+        "name" : "EXAMPLE-NET",
+        "network" : "EXAMPLE-NET",
+        "organization" : null
+      },
+      "name" : "only a person",
+      "rdap" : {
+        "country" : "NL",
+        "endAddress" : "192.0.2.255",
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "A Person"
+                ],
+                [
+                  "kind",
+                  {
+
+                  },
+                  "text",
+                  "individual"
+                ]
+              ]
+            ]
+          }
+        ],
+        "name" : "EXAMPLE-NET",
+        "objectClassName" : "ip network",
+        "startAddress" : "192.0.2.0"
+      }
+    },
+    {
+      "expected" : null,
+      "name" : "another kind of object",
+      "rdap" : {
+        "objectClassName" : "domain"
+      }
+    }
+  ],
+  "description" : "Whom an address block was handed to. `organization` is null where the registry names none: the maintainer and people don't count."
+}

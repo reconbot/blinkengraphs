@@ -1,0 +1,1161 @@
+{
+  "cases" : [
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "WordPress",
+          "sure" : true,
+          "version" : "7.1.5"
+        },
+        {
+          "evidence" : "WordPress is built on it",
+          "kind" : "server",
+          "name" : "PHP",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"WordPress 7.1.5\" />"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "Drupal",
+          "sure" : true,
+          "version" : "11"
+        },
+        {
+          "evidence" : "Drupal is built on it",
+          "kind" : "server",
+          "name" : "PHP",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"Generator\" content=\"Drupal 11 (https://www.drupal.org)\" />"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "MkDocs",
+          "sure" : true,
+          "version" : "1.6.1"
+        },
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "build",
+          "name" : "Material for MkDocs",
+          "sure" : true,
+          "version" : "9.8.3"
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=generator content=\"mkdocs-1.6.1, mkdocs-material-9.8.3\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "Webflow",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta content=\"Webflow\" name=\"generator\"/>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "Framer",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"Framer 3ee48c3\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "GitBook",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"GitBook (9cb7e14)\"/>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "VitePress",
+          "sure" : true,
+          "version" : "2.0.0-alpha.21"
+        },
+        {
+          "evidence" : "VitePress is built on it",
+          "kind" : "framework",
+          "name" : "Vue",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "VitePress is built on it",
+          "kind" : "build",
+          "name" : "Vite",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"VitePress v2.0.0-alpha.21\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "plugin",
+          "name" : "Elementor",
+          "sure" : true,
+          "version" : "4.4.2"
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"Elementor 4.4.2; features: e_font_icon_svg, additional; settings: css\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "Discourse",
+          "sure" : true,
+          "version" : "2027.1.0-latest"
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"Discourse 2027.1.0-latest - https://github.com/discourse/discourse version 0251c\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "Joomla",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Joomla is built on it",
+          "kind" : "server",
+          "name" : "PHP",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"Joomla! - Open Source Content Management\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "Somebody's Own CMS",
+          "sure" : true,
+          "version" : "3"
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"Somebody's Own CMS 3\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "Madara",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"Powered by Madara\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads files from /_next/static/",
+          "kind" : "framework",
+          "name" : "Next.js",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Next.js is built on it",
+          "kind" : "framework",
+          "name" : "React",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "It loads files from /chunks/turbopack-",
+          "kind" : "build",
+          "name" : "Turbopack",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"/_next/static/chunks/turbopack-00669_q1z8o3u.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads files from /_next/static/",
+          "kind" : "framework",
+          "name" : "Next.js",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Next.js is built on it",
+          "kind" : "framework",
+          "name" : "React",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "It loads files from /_next/static/chunks/webpack-",
+          "kind" : "build",
+          "name" : "webpack",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"/_next/static/chunks/webpack-95fc1f1713249e81.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads files from /_app/immutable/",
+          "kind" : "framework",
+          "name" : "SvelteKit",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "SvelteKit is built on it",
+          "kind" : "framework",
+          "name" : "Svelte",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "SvelteKit is built on it",
+          "kind" : "build",
+          "name" : "Vite",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<link href=\"./_app/immutable/entry/start.CCL7xHps.js\" rel=\"modulepreload\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "ng-version in its HTML",
+          "kind" : "framework",
+          "name" : "Angular",
+          "sure" : true,
+          "version" : "22.3.4"
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<app-root ng-version=\"22.3.4\"></app-root>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its x-powered-by header",
+          "kind" : "site",
+          "name" : "Statamic",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Statamic is built on it",
+          "kind" : "framework",
+          "name" : "Laravel",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Laravel is built on it",
+          "kind" : "server",
+          "name" : "PHP",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+        "x-powered-by" : "Statamic"
+      },
+      "host" : "www.a.test",
+      "html" : ""
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads _framework/blazor.",
+          "kind" : "framework",
+          "name" : "Blazor",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Its x-powered-by header",
+          "kind" : "server",
+          "name" : "ASP.NET",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Blazor is built on it",
+          "kind" : "server",
+          "name" : "ASP.NET Core",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+        "x-powered-by" : "ASP.NET"
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"_framework/blazor.webassembly.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its powered-by header",
+          "kind" : "site",
+          "name" : "Shopify",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "window.__reactRouterContext in a script",
+          "kind" : "framework",
+          "name" : "React Router",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Its powered-by header",
+          "kind" : "framework",
+          "name" : "Hydrogen",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "React Router is built on it",
+          "kind" : "framework",
+          "name" : "React",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+        "powered-by" : "Shopify, Oxygen, Hydrogen"
+      },
+      "host" : "www.a.test",
+      "html" : "<script>window.__reactRouterContext = {}</script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads files from /_nuxt/",
+          "kind" : "framework",
+          "name" : "Nuxt",
+          "sure" : false,
+          "version" : null
+        },
+        {
+          "evidence" : "Nuxt is built on it",
+          "kind" : "framework",
+          "name" : "Vue",
+          "sure" : false,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"https://cdn.b.test/_nuxt/x.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads files from /_nuxt/",
+          "kind" : "framework",
+          "name" : "Nuxt",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Nuxt is built on it",
+          "kind" : "framework",
+          "name" : "Vue",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"//cdn.a.test/_nuxt/x.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "An element named __nuxt",
+          "kind" : "framework",
+          "name" : "Nuxt",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Nuxt is built on it",
+          "kind" : "framework",
+          "name" : "Vue",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"https://cdn.b.test/_nuxt/x.js\"></script><div id=\"__nuxt\"></div>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads jquery",
+          "kind" : "library",
+          "name" : "jQuery",
+          "sure" : true,
+          "version" : "3.7.1"
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"/js/jquery-3.7.1.min.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads jquery",
+          "kind" : "library",
+          "name" : "jQuery",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"/js/jquery.min.js?ver=3\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads docsify",
+          "kind" : "site",
+          "name" : "Docsify",
+          "sure" : true,
+          "version" : "5"
+        },
+        {
+          "evidence" : "It loads cdn.jsdelivr.net",
+          "kind" : "service",
+          "name" : "jsDelivr",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads files from /cdn/shop/",
+          "kind" : "site",
+          "name" : "Shopify",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<link rel=\"stylesheet\" href=\"//www.a.test/cdn/shop/t/4159/assets/theme.css\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "A note in its CSS",
+          "kind" : "library",
+          "name" : "Tailwind CSS",
+          "sure" : true,
+          "version" : "4.1.18"
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<style>/*! tailwindcss v4.1.18 | MIT License */</style>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Class names such as dark:h",
+          "kind" : "library",
+          "name" : "Tailwind CSS",
+          "sure" : false,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<p class=\"sm:a md:b lg:c xl:d sm:e md:f hover:g dark:h\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<p class=\"sm:a md:b lg:c xl:d sm:e md:f lg:g lg:h lg:i\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its files are named the way Vite names them",
+          "kind" : "build",
+          "name" : "Vite",
+          "sure" : false,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script type=\"module\" crossorigin src=\"/assets/index-DsVsDXnX.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script type=\"module\" src=\"/assets/my-carousel.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"/assets/index-DsVsDXnX.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its x-powered-by header",
+          "kind" : "server",
+          "name" : "PHP",
+          "sure" : true,
+          "version" : "8.4.2"
+        }
+      ],
+      "headers" : {
+        "x-powered-by" : "PHP/8.4.2"
+      },
+      "host" : "www.a.test",
+      "html" : ""
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its x-aspnet-version header",
+          "kind" : "server",
+          "name" : "ASP.NET",
+          "sure" : true,
+          "version" : "4.0.30319"
+        }
+      ],
+      "headers" : {
+        "x-aspnet-version" : "4.0.30319"
+      },
+      "host" : "www.a.test",
+      "html" : ""
+    },
+    {
+      "cookies" : [
+        "JSESSIONID"
+      ],
+      "expected" : [
+        {
+          "evidence" : "A cookie named JSESSIONID",
+          "kind" : "server",
+          "name" : "Java",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : ""
+    },
+    {
+      "cookies" : [
+        "csrftoken"
+      ],
+      "expected" : [
+        {
+          "evidence" : "A cookie named csrftoken",
+          "kind" : "framework",
+          "name" : "Django",
+          "sure" : false,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : ""
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "A form field named __VIEWSTATE",
+          "kind" : "server",
+          "name" : "ASP.NET Web Forms",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "ASP.NET Web Forms is built on it",
+          "kind" : "server",
+          "name" : "ASP.NET",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<input type=\"hidden\" name=\"__VIEWSTATE\" value=\"x\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Named in an inline script or style",
+          "kind" : "leftover",
+          "name" : "Source map",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<style>a{}\n/*# sourceMappingURL=a.css.map */</style>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads static.hotjar.com",
+          "kind" : "service",
+          "name" : "Hotjar",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script>(function(h){h.src='https://static.hotjar.com/c/hotjar-'+h.id})(window)</script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads js.stripe.com",
+          "kind" : "service",
+          "name" : "Stripe",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script>var a = {\"u\":\"https:\\/\\/js.stripe.com\\/v3\"} // js.driftt.com</script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads player.vimeo.com",
+          "kind" : "service",
+          "name" : "Vimeo",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<iframe src=\"https://player.vimeo.com/video/1\"></iframe>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads googletagmanager.com/gtag/js?id=G-",
+          "kind" : "service",
+          "name" : "Google Analytics",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script async data-src=\"https://www.googletagmanager.com/gtag/js?id=G-ABC\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"https://a.toolkit.com/x.js\"></script><script src=\"//b.test/chat.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads kit.com",
+          "kind" : "service",
+          "name" : "Kit",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"https://f.kit.com/x.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads s3.*.amazonaws.com",
+          "kind" : "service",
+          "name" : "Amazon S3",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<img src=\"https://b.s3.eu-west-1.amazonaws.com/a.png\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<img src=\"https://b.s3.gra.io.cloud.ovh.net/x.amazonaws.com\">"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads chart",
+          "kind" : "library",
+          "name" : "Chart.js",
+          "sure" : false,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script src=\"/js/chart.js\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<p>Set &lt;meta name=\"generator\" content=\"WordPress 7\"&gt; and load /wp-content/ or /_next/static/ with data-v-app.</p>\n<!-- see /_nuxt/ --><a href=\"https://b.test/wp-content/x.js\">x</a><img alt=\"ng-version\" src=\"/wp-content/a.png\">\n<script type=\"application/json\">window.__remixContext</script><title>__VIEWSTATE</title>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "site",
+          "name" : "WordPress",
+          "sure" : true,
+          "version" : "7.1"
+        },
+        {
+          "evidence" : "Its generator tag",
+          "kind" : "plugin",
+          "name" : "Elementor",
+          "sure" : true,
+          "version" : "4.4.2"
+        },
+        {
+          "evidence" : "A comment in its HTML",
+          "kind" : "plugin",
+          "name" : "Yoast SEO Premium",
+          "sure" : true,
+          "version" : "27.3"
+        },
+        {
+          "evidence" : "It loads files from /wp-content/plugins/weglot",
+          "kind" : "plugin",
+          "name" : "Weglot",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "WordPress is built on it",
+          "kind" : "server",
+          "name" : "PHP",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<meta name=\"generator\" content=\"WordPress 7.1\"><meta name=\"generator\" content=\"Elementor 4.4.2\">\n<script src=\"https://www.a.test/wp-content/plugins/elementor/a.js\"></script><script src=\"/wp-content/plugins/weglot/b.js\"></script>\n<script src=\"/wp-content/plugins/weglot/c.js\"></script><script src=\"/wp-content/plugins/<b>/c.js\"></script>\n<!-- This site is optimized with the Yoast SEO Premium plugin v27.3 (Yoast SEO v27.3) - https://yoast.com/ -->"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "It loads /@vite/client",
+          "kind" : "leftover",
+          "name" : "Vite's development server",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<script type=\"module\" src=\"/@vite/client\"></script>"
+    },
+    {
+      "cookies" : [
+
+      ],
+      "expected" : [
+        {
+          "evidence" : "An element named ___gatsby",
+          "kind" : "framework",
+          "name" : "Gatsby",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Gatsby is built on it",
+          "kind" : "framework",
+          "name" : "React",
+          "sure" : true,
+          "version" : null
+        },
+        {
+          "evidence" : "Gatsby is built on it",
+          "kind" : "build",
+          "name" : "webpack",
+          "sure" : true,
+          "version" : null
+        }
+      ],
+      "headers" : {
+
+      },
+      "host" : "www.a.test",
+      "html" : "<div id=\"___gatsby\"></div>"
+    }
+  ],
+  "description" : "What a site was made with, from its front page as `www.a.test` sent it, with the headers and the names of the cookies that came with it. `sure` is false where it is only likely."
+}

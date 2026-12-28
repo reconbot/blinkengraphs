@@ -1,0 +1,1222 @@
+{
+  "cases" : [
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : null,
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "a logo with its certificate"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "reading" : "none"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "no record"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=spf1 -all"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "reading" : "none"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "a TXT record of another kind"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=; a=;"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "per_sender" : false,
+        "reading" : "declined"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "takes no part"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=; a=; lps=wallet"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "per_sender" : true,
+        "reading" : "declined"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "only for some senders"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem",
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "at" : "example.com",
+        "reading" : "several"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "two records"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "reading" : "bad-record"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "not valid: no logo named"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=http://example.com/a.svg"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "reading" : "bad-record"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "not valid: plain HTTP"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=a.svg"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "reading" : "bad-record"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "not valid: not an address"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "reading" : "bad-record"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "not valid: a certificate without a logo"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=x"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "reading" : "bad-record"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "not valid: a certificate that isn't an address"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "mail.example.com",
+      "expected" : {
+        "blocker" : null,
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "a subdomain uses the record above"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=none"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "It needs DMARC to refuse failing mail or send it to spam",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : "no-action",
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "DMARC without a policy to act"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "It needs a DMARC record that refuses failing mail",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : "missing",
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "no DMARC"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=quarantine; pct=50"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "DMARC covers only part of the mail (pct)",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : "partial",
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "DMARC for half the mail"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=quarantine; pct=100"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : null,
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "DMARC for all of it"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject; sp=none"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "DMARC takes no action for subdomains (sp=none)",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : "subdomains",
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "DMARC that spares subdomains"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1;l=https://logo.example.com/a.svg"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : null,
+        "certificate" : null,
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "no certificate is no fault"
+    },
+    {
+      "certificate" : {
+        "file" : "common.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : null,
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "common",
+          "mark" : "Prior Use Mark",
+          "names" : [
+            "default._bimi.example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "a Common Mark Certificate"
+    },
+    {
+      "certificate" : {
+        "file" : "expired.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "The certificate has expired",
+        "certificate" : {
+          "expires" : "2026-01-01",
+          "faults" : [
+            "expired"
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "expired"
+    },
+    {
+      "certificate" : {
+        "file" : "elsewhere.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "The certificate isn't for example.com",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+            "wrong-domain"
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.net"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "for another domain"
+    },
+    {
+      "certificate" : {
+        "file" : "web.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "The certificate isn't one for logos",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+            "not-for-marks",
+            "no-logo",
+            "unlogged"
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : null,
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "a web server's certificate"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : null,
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svgz"
+      },
+      "name" : "the logo gzipped"
+    },
+    {
+      "certificate" : {
+        "status" : 404
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "The certificate couldn't be fetched: the server answered 404",
+        "certificate" : {
+          "failed" : "status 404"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "the certificate can't be fetched"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "The logo couldn't be fetched",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "failed" : "unreachable"
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "failed" : "unreachable"
+      },
+      "name" : "the logo can't be fetched"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "The certificate is for a different logo",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+            "other-logo"
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "clear"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+            {
+              "kind" : "not-svg"
+            }
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "text" : "<html></html>"
+      },
+      "name" : "the logo isn't one"
+    },
+    {
+      "certificate" : {
+        "file" : "revoked.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "The certificate has been revoked",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+            "revoked"
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "revoked"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "revoked"
+    },
+    {
+      "certificate" : {
+        "file" : "revoked.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "The certificate has been revoked",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+            "revoked"
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "revoked"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "lists" : [
+        "issuer.crl"
+      ],
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "revoked, with the issuer's own standing unknown"
+    },
+    {
+      "certificate" : {
+        "file" : "good.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : null,
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "unknown"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "lists" : [
+        "issuer.crl"
+      ],
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "the root's list is missing"
+    },
+    {
+      "certificate" : {
+        "file" : "revoked.pem"
+      },
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : null,
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "unknown"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "lists_signed" : false,
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "a list nobody signed says nothing"
+    },
+    {
+      "certificate" : {
+        "file" : "revoked.pem"
+      },
+      "chain_holds" : false,
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        },
+        "default._bimi.example.com" : {
+          "TXT" : [
+            "v=BIMI1; l=https://logo.example.com/a.svg; a=https://logo.example.com/a.pem"
+          ]
+        }
+      },
+      "domain" : "example.com",
+      "expected" : {
+        "blocker" : "The certificate isn't signed by a known issuer of logo certificates",
+        "certificate" : {
+          "expires" : "2027-01-01",
+          "faults" : [
+            "untrusted"
+          ],
+          "issuer" : "Example Trust",
+          "kind" : "verified",
+          "mark" : "Registered Mark",
+          "names" : [
+            "example.com"
+          ],
+          "organization" : "Example, Inc.",
+          "revocation" : "unknown"
+        },
+        "from" : "example.com",
+        "gap" : null,
+        "logo" : {
+          "problems" : [
+
+          ]
+        },
+        "reading" : "found"
+      },
+      "logo" : {
+        "file" : "logo.svg"
+      },
+      "name" : "untrusted, so nothing more is fetched"
+    }
+  ],
+  "description" : "Whether inboxes would show a domain's logo, on 1 June 2026. `logo` and `certificate` are what fetching the record's addresses gives: a file in bimi/, or why there is none. `chain_holds`: the certificate's chain leads to a root in lookups/mark-roots.pem; `lists`: the revocation lists that could be fetched, `lists_signed` whether their issuer signed them. `blocker`: why inboxes that go by the standard won't show it."
+}

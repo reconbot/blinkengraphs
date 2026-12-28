@@ -1,0 +1,130 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : {
+        "reading" : "zone",
+        "zone" : "example.com"
+      },
+      "host" : "example.com",
+      "name" : "the domain itself"
+    },
+    {
+      "dns" : {
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : {
+        "reading" : "zone",
+        "zone" : "example.com"
+      },
+      "host" : "WWW.a.example.com.",
+      "name" : "a name in it"
+    },
+    {
+      "dns" : {
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        },
+        "www.example.com" : {
+          "SOA" : [
+            {
+              "name" : "cdn.example.net",
+              "value" : "ns.cdn.example.net 1"
+            }
+          ]
+        }
+      },
+      "expected" : {
+        "reading" : "zone",
+        "zone" : "example.com"
+      },
+      "host" : "www.example.com",
+      "name" : "an alias answers with the SOA of where it leads"
+    },
+    {
+      "dns" : {
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        },
+        "shop.example.com" : {
+          "SOA" : [
+            {
+              "name" : "shop.example.com",
+              "value" : "ns.shop.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : {
+        "reading" : "zone",
+        "zone" : "shop.example.com"
+      },
+      "host" : "www.shop.example.com",
+      "name" : "a subdomain that is a zone of its own"
+    },
+    {
+      "dns" : {
+        "test" : {
+          "SOA" : [
+            {
+              "name" : "test",
+              "value" : "ns.test 1"
+            }
+          ]
+        }
+      },
+      "expected" : {
+        "reading" : "missing"
+      },
+      "host" : "nothing.test",
+      "name" : "a top-level domain isn't one"
+    },
+    {
+      "dns" : {
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : {
+        "reading" : "unanswered"
+      },
+      "host" : "www.example.com",
+      "name" : "silence isn't absence",
+      "silent" : [
+        "www.example.com"
+      ]
+    }
+  ],
+  "description" : "Which domain a name belongs to, from SOA answers. In every file here `dns` holds the records a resolver would give by name and type, a name that isn't there has none, and `silent` names go unanswered."
+}

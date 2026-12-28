@@ -1,0 +1,165 @@
+{
+  "cases" : [
+    {
+      "ask" : [
+        "Example.com",
+        "a.io",
+        "a.kg",
+        "com",
+        "b.co.uk"
+      ],
+      "expected" : [
+        "https://r.test/com/v1/domain/example.com",
+        null,
+        null,
+        null,
+        "https://co.test/domain/b.co.uk"
+      ],
+      "kind" : "domain",
+      "list" : {
+        "services" : [
+          [
+            [
+              "com"
+            ],
+            [
+              "https://r.test/com/v1/"
+            ]
+          ],
+          [
+            [
+              "kg"
+            ],
+            [
+              "http://k.test/"
+            ]
+          ],
+          [
+            [
+              "uk"
+            ],
+            [
+              "https://uk.test/"
+            ]
+          ],
+          [
+            [
+              "co.uk"
+            ],
+            [
+              "https://co.test/"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "ask" : [
+        "192.0.3.9",
+        "192.0.4.9",
+        "10.0.0.1",
+        "2001:db8::1",
+        "a.test"
+      ],
+      "expected" : [
+        "https://b.test/rdap/ip/192.0.3.9",
+        "https://a.test/ip/192.0.4.9",
+        null,
+        null,
+        null
+      ],
+      "kind" : "ip",
+      "list" : {
+        "services" : [
+          [
+            [
+              "192.0.0.0/8"
+            ],
+            [
+              "https://a.test/",
+              "http://a.test/"
+            ]
+          ],
+          [
+            [
+              "192.0.2.0/23"
+            ],
+            [
+              "https://b.test/rdap"
+            ]
+          ],
+          [
+            [
+              "10.0.0.0/8"
+            ],
+            [
+              "http://plain.test/"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "ask" : [
+        "2001:db8::1",
+        "2001:db9::1"
+      ],
+      "expected" : [
+        "https://a.test/ip/2001:db8::1",
+        null
+      ],
+      "kind" : "ip",
+      "list" : {
+        "services" : [
+          [
+            [
+              "2001:db8::/32"
+            ],
+            [
+              "https://a.test/"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "ask" : [
+        "701",
+        "AS2043",
+        "64500",
+        "2044",
+        "x"
+      ],
+      "expected" : [
+        "https://a.test/registry/autnum/701",
+        "https://a.test/registry/autnum/2043",
+        "https://b.test/autnum/64500",
+        null,
+        null
+      ],
+      "kind" : "asn",
+      "list" : {
+        "services" : [
+          [
+            [
+              "1-1876",
+              "2043"
+            ],
+            [
+              "https://a.test/registry/"
+            ]
+          ],
+          [
+            [
+              "64496-64511"
+            ],
+            [
+              "https://b.test/"
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "description" : "Where IANA's list sends a question, by the longest match. Only https servers count."
+}

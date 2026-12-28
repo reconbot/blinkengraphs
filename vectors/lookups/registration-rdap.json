@@ -1,0 +1,137 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "expires" : "2033-02-17",
+        "name_servers" : [
+          "ns3.example.com",
+          "ns4.example.com"
+        ],
+        "registered" : "2009-02-17",
+        "registrar" : "Example Registrar, Inc.",
+        "status" : [
+          "client transfer prohibited"
+        ]
+      },
+      "name" : "a domain",
+      "rdap" : {
+        "entities" : [
+          {
+            "roles" : [
+              "registrant"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "A Person"
+                ]
+              ]
+            ]
+          },
+          {
+            "roles" : [
+              "registrar"
+            ],
+            "vcardArray" : [
+              "vcard",
+              [
+                [
+                  "version",
+                  {
+
+                  },
+                  "text",
+                  "4.0"
+                ],
+                [
+                  "adr",
+                  {
+
+                  },
+                  "text",
+                  [
+                    "",
+                    ""
+                  ]
+                ],
+                [
+                  "fn",
+                  {
+
+                  },
+                  "text",
+                  "Example Registrar, Inc."
+                ]
+              ]
+            ]
+          }
+        ],
+        "events" : [
+          {
+            "eventAction" : "registration",
+            "eventDate" : "2009-02-17T22:07:54Z"
+          },
+          {
+            "eventAction" : "expiration",
+            "eventDate" : "2033-02-17T22:07:54Z"
+          },
+          {
+            "eventAction" : "last changed",
+            "eventDate" : "2026-01-01T00:00:00Z"
+          }
+        ],
+        "nameservers" : [
+          {
+            "ldhName" : "NS4.EXAMPLE.COM."
+          },
+          {
+            "ldhName" : "ns3.example.com"
+          }
+        ],
+        "objectClassName" : "domain",
+        "status" : [
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "expected" : {
+        "expires" : null,
+        "name_servers" : [
+
+        ],
+        "registered" : null,
+        "registrar" : null,
+        "status" : [
+
+        ]
+      },
+      "name" : "little in it",
+      "rdap" : {
+        "objectClassName" : "domain"
+      }
+    },
+    {
+      "expected" : null,
+      "name" : "an error",
+      "rdap" : {
+        "objectClassName" : "error"
+      }
+    }
+  ],
+  "description" : "An RDAP domain object. `expected` is null for another kind of object. Dates are days, in UTC."
+}

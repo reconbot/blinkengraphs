@@ -1,0 +1,60 @@
+{
+  "cases" : [
+    {
+      "control" : false,
+      "expected" : {
+        "reach" : "all"
+      },
+      "name" : "all",
+      "readings" : [
+        "greeted",
+        "turned-away"
+      ]
+    },
+    {
+      "control" : false,
+      "expected" : {
+        "down" : 1,
+        "reach" : "some"
+      },
+      "name" : "one is down",
+      "readings" : [
+        "greeted",
+        "silent"
+      ]
+    },
+    {
+      "control" : false,
+      "expected" : {
+        "reach" : "network-blocks"
+      },
+      "name" : "the network blocks the port",
+      "readings" : [
+        "silent",
+        "silent"
+      ]
+    },
+    {
+      "control" : true,
+      "expected" : {
+        "reach" : "none"
+      },
+      "name" : "it is the domain's fault",
+      "readings" : [
+        "silent",
+        "refused"
+      ]
+    },
+    {
+      "control" : false,
+      "expected" : {
+        "reach" : "none"
+      },
+      "name" : "a missing address is, whatever the network does",
+      "readings" : [
+        "no-address"
+      ]
+    }
+  ],
+  "description" : "What came of trying every mail server on port 25. `control`: whether a mail server known to be up answered."
+}

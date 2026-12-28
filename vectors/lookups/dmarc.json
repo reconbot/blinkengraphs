@@ -1,0 +1,218 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=Reject; t=y; rua=https://reports.example.com"
+          ]
+        }
+      },
+      "domain" : "Example.com",
+      "expected" : {
+        "from" : "example.com",
+        "policy" : "reject",
+        "reading" : "found",
+        "reports" : true,
+        "testing" : true
+      },
+      "name" : "its own record"
+    },
+    {
+      "dns" : {
+        "_dmarc.a.test" : {
+          "TXT" : [
+            "v=DMARC1; rua=https://reports.a.test"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "from" : "a.test",
+        "policy" : "none",
+        "reading" : "found",
+        "reports" : true,
+        "testing" : false
+      },
+      "name" : "without a policy it counts as none"
+    },
+    {
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject; sp=quarantine"
+          ]
+        }
+      },
+      "domain" : "mail.example.com",
+      "expected" : {
+        "from" : "example.com",
+        "policy" : "quarantine",
+        "reading" : "found",
+        "reports" : false,
+        "testing" : false
+      },
+      "name" : "a subdomain takes sp"
+    },
+    {
+      "dns" : {
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        }
+      },
+      "domain" : "mail.example.com",
+      "expected" : {
+        "from" : "example.com",
+        "policy" : "reject",
+        "reading" : "found",
+        "reports" : false,
+        "testing" : false
+      },
+      "name" : "without sp it takes p"
+    },
+    {
+      "dns" : {
+        "_dmarc.bank" : {
+          "TXT" : [
+            "v=DMARC1; p=reject; psd=y"
+          ]
+        },
+        "_dmarc.my.bank" : {
+          "TXT" : [
+            "v=DMARC1; p=none"
+          ]
+        }
+      },
+      "domain" : "www.my.bank",
+      "expected" : {
+        "from" : "my.bank",
+        "policy" : "none",
+        "reading" : "found",
+        "reports" : false,
+        "testing" : false
+      },
+      "name" : "the domain's record goes before its public suffix's"
+    },
+    {
+      "dns" : {
+        "_dmarc.bank" : {
+          "TXT" : [
+            "v=DMARC1; p=reject; psd=y"
+          ]
+        }
+      },
+      "domain" : "my.bank",
+      "expected" : {
+        "from" : "bank",
+        "policy" : "reject",
+        "reading" : "found",
+        "reports" : false,
+        "testing" : false
+      },
+      "name" : "a public suffix's record stands for those without one"
+    },
+    {
+      "dns" : {
+        "_dmarc.b.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=quarantine; psd=n"
+          ]
+        },
+        "_dmarc.example.com" : {
+          "TXT" : [
+            "v=DMARC1; p=reject"
+          ]
+        }
+      },
+      "domain" : "a.b.example.com",
+      "expected" : {
+        "from" : "b.example.com",
+        "policy" : "quarantine",
+        "reading" : "found",
+        "reports" : false,
+        "testing" : false
+      },
+      "name" : "psd=n ends the walk"
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "missing"
+      },
+      "name" : "none"
+    },
+    {
+      "dns" : {
+        "_dmarc.a.test" : {
+          "TXT" : [
+            "v=DMARC1; p=none",
+            "v=DMARC1; p=reject"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "at" : "a.test",
+        "reading" : "several"
+      },
+      "name" : "two records at one name count as none"
+    },
+    {
+      "dns" : {
+        "_dmarc.a.test" : {
+          "TXT" : [
+            "hello",
+            "p=none; v=DMARC1"
+          ]
+        }
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "missing"
+      },
+      "name" : "another TXT record isn't one"
+    },
+    {
+      "dns" : {
+
+      },
+      "domain" : "a.test",
+      "expected" : {
+        "reading" : "unanswered"
+      },
+      "name" : "no answer",
+      "silent" : [
+        "_dmarc.a.test"
+      ]
+    }
+  ],
+  "description" : "What a domain asks receivers to do with mail that fails, by RFC 9989's walk up the tree.",
+  "walks" : [
+    {
+      "domain" : "mail.example.com",
+      "expected" : [
+        "mail.example.com",
+        "example.com",
+        "com"
+      ]
+    },
+    {
+      "domain" : "a.b.c.d.e.f.g.h.i.j.mail.example.com",
+      "expected" : [
+        "a.b.c.d.e.f.g.h.i.j.mail.example.com",
+        "g.h.i.j.mail.example.com",
+        "h.i.j.mail.example.com",
+        "i.j.mail.example.com",
+        "j.mail.example.com",
+        "mail.example.com",
+        "example.com",
+        "com"
+      ]
+    }
+  ]
+}
