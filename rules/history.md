@@ -61,9 +61,13 @@ An Archive holds one Row per key and step, for steps that had at least one resul
 | 1h | 3600 s | Raw | 15 s |
 | 24h | 86 400 s | A1 | 300 s |
 | 7d | 604 800 s | A2 | 3600 s |
-| All | from the oldest A3 Row to now | A3 | 86 400 s × `k` |
+| All, over 7 d of data | from the oldest data to now | A3 | 86 400 s × `k` |
 
-A graph draws exactly one source. Its points are buckets `[b, b + w)` with `b` a multiple of the point width `w`, for every bucket with `b + w > now − span` and `b ≤ now`. For All, `k = ⌈rows / 240⌉`, where *rows* is the number of steps from the oldest A3 Row to now, so All draws at most 240 points.
+A graph draws exactly one source. Its points are buckets `[b, b + w)` with `b` a multiple of the point width `w`, for every bucket with `b + w > now − span` and `b ≤ now`.
+
+**All** starts at the key's oldest data. While that is no older than 7 d, All draws as the shortest range above whose span reaches it, from the bucket that holds it: daily points would leave a network joined today with one point or none. Past 7 d it draws from A3, with `k = ⌈rows / 240⌉`, where *rows* is the number of steps from the oldest A3 Row to now, so All draws at most 240 points.
+
+The oldest data is placed by the finest of Raw and the Archives that still holds it, since a daily Row starts at midnight however late its first result came. `vectors/history/all-young.json` covers All up to 7 d, `graph-all.json` past it.
 
 - **From Raw:** a bucket holds the key's results with `b ≤ at < b + w`, ranked as raw values ([`graph-aggregate.md`](graph-aggregate.md), "Raw values").
 - **From an Archive:** a bucket is the merge of the key's Rows in it.
