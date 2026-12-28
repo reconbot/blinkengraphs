@@ -1,5 +1,12 @@
 # Changelog
 
+## [15.3.0](https://github.com/reconbot/blinkengraphs/compare/v15.2.0...v15.3.0) (2026-12-28)
+
+
+### Features
+
+* CRT is a Theme of its own, and Hacker is flat again ([#120](https://github.com/reconbot/blinkengraphs/issues/120)) ([65f4820](https://github.com/reconbot/blinkengraphs/commit/65f4820efc47232ed8d3cb4d9d4566b547e003d2))
+
 ## [15.2.0](https://github.com/reconbot/blinkengraphs/compare/v15.1.0...v15.2.0) (2026-12-28)
 
 
