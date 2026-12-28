@@ -1,0 +1,252 @@
+{
+  "description": "What a search of the index files in this folder finds (rules/certificate-names.md). `blocks` is the most to open in one file. `created` and `expires` are days since 1970-01-01 UTC. A long answer is given by its length, first and last name.",
+  "cases": [
+    {
+      "name": "a domain and everything under it, each name's newest certificate",
+      "domain": "example.com",
+      "blocks": 16,
+      "expected": {
+        "names": [
+          {
+            "name": "example.com",
+            "organization": "Google Trust Services",
+            "issuer": "WE1",
+            "created": 20580,
+            "expires": 20669
+          },
+          {
+            "name": "*.example.com",
+            "organization": "Google Trust Services",
+            "issuer": "WE1",
+            "created": 20500,
+            "expires": 20589
+          },
+          {
+            "name": "_dmarc.example.com",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20591,
+            "expires": 20680
+          },
+          {
+            "name": "a.b.c.example.com",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20595,
+            "expires": 20600
+          },
+          {
+            "name": "mail.example.com",
+            "organization": "",
+            "issuer": "No Organization CA",
+            "created": 19600,
+            "expires": 19997
+          },
+          {
+            "name": "new.example.com",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20580,
+            "expires": 20586
+          },
+          {
+            "name": "today.example.com",
+            "organization": "Google Trust Services",
+            "issuer": "WE1",
+            "created": 20620,
+            "expires": 20709
+          },
+          {
+            "name": "www.example.com",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20620,
+            "expires": 20709
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "name": "capitals and the root dot make no difference",
+      "domain": "WWW.Example.COM.",
+      "blocks": 16,
+      "expected": {
+        "names": [
+          {
+            "name": "www.example.com",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20620,
+            "expires": 20709
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "name": "one name",
+      "domain": "www.example.com",
+      "blocks": 16,
+      "expected": {
+        "names": [
+          {
+            "name": "www.example.com",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20620,
+            "expires": 20709
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "name": "a name with only longer names under it",
+      "domain": "b.c.example.com",
+      "blocks": 16,
+      "expected": {
+        "names": [
+          {
+            "name": "a.b.c.example.com",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20595,
+            "expires": 20600
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "name": "none",
+      "domain": "nothing.example.com",
+      "blocks": 16,
+      "expected": {
+        "names": [],
+        "more": false
+      }
+    },
+    {
+      "name": "a name that starts the same is another domain",
+      "domain": "example.org",
+      "blocks": 16,
+      "expected": {
+        "names": [
+          {
+            "name": "x.example.org",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20600,
+            "expires": 20600
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "name": "a domain with no certificate, before the first name",
+      "domain": "aaa.aaa",
+      "blocks": 16,
+      "expected": {
+        "names": [],
+        "more": false
+      }
+    },
+    {
+      "name": "a domain with no certificate, after the last name",
+      "domain": "zzz.zzz",
+      "blocks": 16,
+      "expected": {
+        "names": [],
+        "more": false
+      }
+    },
+    {
+      "name": "three blocks of one index",
+      "domain": "wide.test",
+      "blocks": 16,
+      "expected": {
+        "count": 2100,
+        "first": {
+          "name": "r0000.wide.test",
+          "organization": "Google Trust Services",
+          "issuer": "WE1",
+          "created": 20600,
+          "expires": 20689
+        },
+        "last": {
+          "name": "r2099.wide.test",
+          "organization": "Let's Encrypt",
+          "issuer": "R13",
+          "created": 20594,
+          "expires": 20683
+        },
+        "more": false
+      }
+    },
+    {
+      "name": "a name on the second page",
+      "domain": "h1048600.big.example",
+      "blocks": 16,
+      "expected": {
+        "names": [
+          {
+            "name": "h1048600.big.example",
+            "organization": "Let's Encrypt",
+            "issuer": "R13",
+            "created": 20600,
+            "expires": 20689
+          }
+        ],
+        "more": false
+      }
+    },
+    {
+      "name": "more than is read: names past the first cut are left out",
+      "domain": "big.example",
+      "blocks": 2,
+      "expected": {
+        "count": 2041,
+        "first": {
+          "name": "h0000000.big.example",
+          "organization": "Let's Encrypt",
+          "issuer": "R13",
+          "created": 20600,
+          "expires": 20689
+        },
+        "last": {
+          "name": "h0002040.big.example",
+          "organization": "Let's Encrypt",
+          "issuer": "R13",
+          "created": 20600,
+          "expires": 20689
+        },
+        "more": true
+      }
+    },
+    {
+      "name": "a cut in one index holds for all of them",
+      "domain": "wide.test",
+      "blocks": 1,
+      "expected": {
+        "count": 1020,
+        "first": {
+          "name": "r0000.wide.test",
+          "organization": "Google Trust Services",
+          "issuer": "WE1",
+          "created": 20600,
+          "expires": 20689
+        },
+        "last": {
+          "name": "r1019.wide.test",
+          "organization": "Let's Encrypt",
+          "issuer": "R13",
+          "created": 20596,
+          "expires": 20685
+        },
+        "more": true
+      }
+    }
+  ]
+}
