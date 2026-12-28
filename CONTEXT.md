@@ -141,7 +141,7 @@ One rule's stretch in the Verdict, from the first time it showed to the last, wi
 _Avoid_: event, incident, outage, alert
 
 **Fault Domain**:
-Where the trouble is: Local Load, LAN, Captive Portal (a sign-in page holding back the internet), ISP, DNS, Remote, ICMP Filtering, Self-Saturation (your own traffic filling the link), VPN (the tunnel or its exit), Offline (no network path at all), Paused (measurements resuming after a Pause, never a fault), or Checking (nothing to judge yet, never a fault).
+Where the trouble is: Local Load, LAN, Captive Portal (a sign-in page holding back the internet), ISP, Internet (somewhere on the way there, when the Gateway answers no ping and so the LAN and the ISP can't be told apart), DNS, Remote, ICMP Filtering, Self-Saturation (your own traffic filling the link), VPN (the tunnel or its exit), Offline (no network path at all), Paused (measurements resuming after a Pause, never a fault), or Checking (nothing to judge yet, never a fault).
 _Avoid_: root cause, failure type
 
 **Process Snapshot**:

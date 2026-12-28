@@ -1,0 +1,35 @@
+{
+  "description": "Without a Gateway to compare with, the provider isn't blamed",
+  "expected": [
+    {
+      "domain": "Internet",
+      "headline": "Losing 30% of packets on the way to the internet",
+      "severity": "Crit"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "role": "icmp-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.3,
+          "rtt_ms": 14.0
+        },
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "role": "https-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.3,
+          "rtt_ms": 14.0
+        },
+        "url": "https://1.1.1.1/"
+      }
+    ]
+  },
+  "name": "loss-gateway-unmeasured"
+}

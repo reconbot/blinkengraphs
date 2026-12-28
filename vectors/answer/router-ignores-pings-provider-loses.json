@@ -1,9 +1,9 @@
 {
-  "description": "What is lost is lost past it",
+  "description": "With the router unseen, neither side of it is blamed",
   "expected": {
     "also": null,
-    "headline": "Your internet provider is losing data",
-    "reason": "Data sent past your router gets lost.",
+    "headline": "Data is getting lost on the way to the internet",
+    "reason": "Your router doesn't answer this TV, so the app can't tell whether the loss is at home or at your provider.",
     "severity": "Crit"
   },
   "input": {
