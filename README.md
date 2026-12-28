@@ -112,9 +112,10 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`rules/domain.md`](rules/domain.md) | Registration, name servers, certificate, who runs a site and what it was built with |
 | [`rules/email.md`](rules/email.md) | Mail servers, SPF, DMARC, DKIM, MTA-STS and BIMI |
 | [`rules/services.md`](rules/services.md) | Which ports to try, and naming what answers |
+| [`rules/cli.md`](rules/cli.md) | Command lines: asking about one target in a mode, such as `ping`, `domain` or `email` |
 | [`rules/records.md`](rules/records.md) | Records: results, the Verdict and exported Rows as JSON Lines and CSV, for command lines and exports |
 | [`defaults.json`](defaults.json) | Shared defaults: Diagnostics, Probe Groups, intervals, timeouts and history lengths. Platforms override it per [`rules/defaults.md`](rules/defaults.md) |
-| [`check-up.json`](check-up.json) | What the phone and TV apps share beyond `defaults.json`: presets, options, graph span and speed test |
+| [`check-up.json`](check-up.json) | What the phone and TV apps, and the command lines' modes, share beyond `defaults.json`: presets, options, graph span and speed test |
 | [`lookups/`](lookups/) | What the lookups know: companies by their marks, internet providers, ports, web products, [Recog](lookups/recog/LICENSE)'s patterns, and limits |
 | [`vectors/verdict/`](vectors/verdict/) | Test vectors: inputs and the Findings each platform must produce |
 | [`vectors/verdict-settling/`](vectors/verdict-settling/) | Test vectors: the rules' Findings over time and the Verdict Settling shows |
@@ -133,6 +134,7 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`vectors/reference-hosts/`](vectors/reference-hosts/) | Diagnostics members → the hosts that stand for each, and which one the Verdict reads |
 | [`vectors/answer/`](vectors/answer/) | Diagnostics, checks and speed → the Answer |
 | [`vectors/address-line/`](vectors/address-line/) | Public Address readings → the line shown |
+| [`vectors/cli/`](vectors/cli/) | Command line words → mode, target and options, and the records modes print |
 | [`vectors/speed-test/`](vectors/speed-test/) | Bytes over time → rate, and rate → grade |
 | [`vectors/lookups/`](vectors/lookups/) | Records, replies and pages → what the lookups say of them |
 | [`vectors/defaults/`](vectors/defaults/) | Defaults and overrides → merged defaults |

@@ -1,6 +1,6 @@
 # The Chosen Target
 
-A Check-up App measures one Chosen Target: what the person typed, pasted or picked. Its Target Checks run beside Diagnostics ([`probe-group.md`](probe-group.md)), which goes on judging the network. The Verdict on the network and the Chosen Target's own fault are then put together, the network first. [`check-up.json`](../check-up.json) holds the presets, options and limits.
+A Check-up App measures one Chosen Target: what the person typed, pasted or picked. So does a computer's command line, by the same rules ([`cli.md`](cli.md)). Its Target Checks run beside Diagnostics ([`probe-group.md`](probe-group.md)), which goes on judging the network. The Verdict on the network and the Chosen Target's own fault are then put together, the network first. [`check-up.json`](../check-up.json) holds the presets, options and limits.
 
 ## Reading what was typed
 

@@ -1,0 +1,464 @@
+{
+  "cases": [
+    {
+      "args": [
+        "check",
+        "example.com"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {},
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "check"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {},
+        "target": "Cloudflare"
+      }
+    },
+    {
+      "args": [
+        "ping"
+      ],
+      "expected": {
+        "mode": "ping",
+        "options": {},
+        "target": "Cloudflare"
+      }
+    },
+    {
+      "args": [
+        "trace"
+      ],
+      "expected": {
+        "mode": "trace",
+        "options": {},
+        "target": "Cloudflare"
+      }
+    },
+    {
+      "args": [
+        "speed"
+      ],
+      "expected": {
+        "mode": "speed",
+        "options": {}
+      }
+    },
+    {
+      "args": [
+        "speed",
+        "--json"
+      ],
+      "expected": {
+        "mode": "speed",
+        "options": {
+          "json": true
+        }
+      }
+    },
+    {
+      "args": [
+        "example.com"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {},
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "https://shop.example.com/cart?id=4",
+        "--json"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {
+          "json": true
+        },
+        "target": "shop.example.com"
+      }
+    },
+    {
+      "args": [
+        "2001:db8::10"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {},
+        "target": "2001:db8::10"
+      }
+    },
+    {
+      "args": [
+        "nas:8443"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {},
+        "target": "nas:8443"
+      }
+    },
+    {
+      "args": [
+        "check",
+        "nas"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {},
+        "target": "nas"
+      }
+    },
+    {
+      "args": [
+        "check",
+        "google"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {},
+        "target": "Google"
+      }
+    },
+    {
+      "args": [
+        "check",
+        "gateway"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {},
+        "target": "My router"
+      }
+    },
+    {
+      "args": [
+        "ping",
+        "example.com:443",
+        "-6",
+        "--count",
+        "5"
+      ],
+      "expected": {
+        "mode": "ping",
+        "options": {
+          "count": 5,
+          "ip_version": "ip6"
+        },
+        "target": "example.com:443"
+      }
+    },
+    {
+      "args": [
+        "ping",
+        "-4",
+        "example.com",
+        "--plain"
+      ],
+      "expected": {
+        "mode": "ping",
+        "options": {
+          "ip_version": "ip4",
+          "plain": true
+        },
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "trace",
+        "example.com",
+        "--via",
+        "Ethernet"
+      ],
+      "expected": {
+        "mode": "trace",
+        "options": {
+          "via": "Ethernet"
+        },
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "trace",
+        "example.com",
+        "--via=Wi-Fi"
+      ],
+      "expected": {
+        "mode": "trace",
+        "options": {
+          "via": "Wi-Fi"
+        },
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "check",
+        "example.com",
+        "--every",
+        "5",
+        "--fail-on",
+        "warn"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {
+          "every_s": 5,
+          "fail_on": "warn"
+        },
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "domain",
+        "WWW.Example.com."
+      ],
+      "expected": {
+        "mode": "domain",
+        "options": {},
+        "target": "www.example.com"
+      }
+    },
+    {
+      "args": [
+        "domain",
+        "192.0.2.10"
+      ],
+      "expected": {
+        "mode": "domain",
+        "options": {},
+        "target": "192.0.2.10"
+      }
+    },
+    {
+      "args": [
+        "email",
+        "example.com",
+        "--selector",
+        "k1",
+        "--json"
+      ],
+      "expected": {
+        "mode": "email",
+        "options": {
+          "json": true,
+          "selector": "k1"
+        },
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "email",
+        "--fail-on=bad",
+        "example.com"
+      ],
+      "expected": {
+        "mode": "email",
+        "options": {
+          "fail_on": "bad"
+        },
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "services",
+        "gateway"
+      ],
+      "expected": {
+        "mode": "services",
+        "options": {},
+        "target": "My router"
+      }
+    },
+    {
+      "args": [
+        "services",
+        "nas.local"
+      ],
+      "expected": {
+        "mode": "services",
+        "options": {},
+        "target": "nas.local"
+      }
+    },
+    {
+      "args": [
+        "domain"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "email"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "services"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "domain",
+        "gateway"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "email",
+        "My router"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "emial",
+        "example.com"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "nas"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "gateway"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "check",
+        "system"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "check",
+        "example.com",
+        "example.org"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "speed",
+        "example.com"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "ping",
+        "-4",
+        "-6"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "check",
+        "example.com",
+        "--via"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "ping",
+        "--count",
+        "0"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "check",
+        "--every",
+        "0"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "domain",
+        "example.com",
+        "--via",
+        "Ethernet"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "email",
+        "example.com",
+        "-4"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "check",
+        "example.com",
+        "--count",
+        "3"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "ping",
+        "example.com",
+        "--fail-on",
+        "warn"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "email",
+        "example.com",
+        "--fail-on",
+        "unknown"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "domain",
+        "example.com",
+        "--selector",
+        "k1"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "check",
+        "example.com",
+        "--colour"
+      ],
+      "expected": null
+    }
+  ],
+  "description": "The words after `blinkengraphs` and what they ask for (rules/cli.md, Arguments). `target` is the target's `text` (vectors/target/read.json); `options` holds only those given; `expected` null is a usage error. A platform's own commands aren't here."
+}

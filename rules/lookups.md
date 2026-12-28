@@ -1,6 +1,6 @@
 # Lookups
 
-What a Check-up App on a phone or tablet looks up about the Chosen Target's name or address, beside measuring it: who runs it ([`domain.md`](domain.md)), whether its email works ([`email.md`](email.md)) and what else it serves ([`services.md`](services.md)). A TV looks up only the provider's name, and a Monitor App nothing.
+What a Check-up App on a phone or tablet, and a computer's command line ([`cli.md`](cli.md)), look up about the Chosen Target's name or address, beside measuring it: who runs it ([`domain.md`](domain.md)), whether its email works ([`email.md`](email.md)) and what else it serves ([`services.md`](services.md)). A TV looks up only the provider's name, and a Monitor App's own screen nothing.
 
 The tables are in [`lookups/`](../lookups/); how long and how far each question goes is in [`lookups/checks.json`](../lookups/checks.json). The vectors are in [`vectors/lookups/`](../vectors/lookups/), named in the sections they test.
 

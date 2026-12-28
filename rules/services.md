@@ -6,7 +6,7 @@ Which services the Chosen Target runs, and what software is behind them ([`looku
 
 The 40 in [`lookups/ports.json`](../lookups/ports.json) and the one the person typed, `limits.ports_at_once` at a time, one TCP connection each.
 
-- **Only on a button**, which says to check only a host you may test: connecting to forty ports can look like an attack to whoever runs it.
+- **Only on a button**, or by typing the command ([`cli.md`](cli.md)). The button says to check only a host you may test: connecting to forty ports can look like an attack to whoever runs it.
 - **It never signs in with a name or password.** Each opening is the protocol's own first message. A printer and MongoDB are sent nothing: one prints what it gets, and the other says nothing first.
 - A port with `tls` is first tried without it, so one that is open and fails at TLS isn't taken for closed. A web port that sends nothing, or wants TLS (`wants_tls`), is asked again over it. Certificates aren't checked here.
 - **Closed** is a refused connection, and **no answer** is silence. Local Network access that is off is `denied`, and never silence.
