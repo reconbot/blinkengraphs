@@ -1,5 +1,12 @@
 # Changelog
 
+## [15.1.0](https://github.com/reconbot/blinkengraphs/compare/v15.0.1...v15.1.0) (2026-12-28)
+
+
+### Features
+
+* a Theme can glow its text, and Hacker does ([#116](https://github.com/reconbot/blinkengraphs/issues/116)) ([6946079](https://github.com/reconbot/blinkengraphs/commit/69460791955a83a21ea4e10e14fa8a06e5a9b62c))
+
 ## [15.0.1](https://github.com/reconbot/blinkengraphs/compare/v15.0.0...v15.0.1) (2026-12-26)
 
 
