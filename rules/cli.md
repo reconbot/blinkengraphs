@@ -1,11 +1,11 @@
 # The command line
 
-A computer's `blinkengraphs` command asks about one Chosen Target the way a phone does: a **mode**, then a target. `blinkengraphs email example.com` finds what the phone's Email view finds. It is the same on Windows, macOS and Linux.
+A computer's `blinken` command asks about one Chosen Target the way a phone does: a **mode**, then a target. `blinken email example.com` finds what the phone's Email view finds. It is the same on Windows, macOS and Linux. The program has this one name ([ADR 0023](../docs/adr/0023-the-command-is-blinken.md)); the product, its packages and its downloads are blinkengraphs.
 
 It is a utility that stands alone ([ADR 0019](../docs/adr/0019-the-command-line-stands-alone.md)). It never talks to an app, and reads or writes no app's settings or History; it has no settings file of its own either, so what a command does is all in its words. It is one file with the spec's defaults inside, downloaded by itself or put on the PATH by a desktop app's installer, and runs beside any version of the app. It doesn't update itself: whatever installed it does.
 
 ```
-blinkengraphs <mode> [target] [options]
+blinken <mode> [target] [options]
 ```
 
 | Mode | Answers | Without a target |
@@ -29,10 +29,10 @@ A platform may add a command for finding its own faults, listed last. A word tha
 
 ## Arguments
 
-[`args.json`](../vectors/cli/args.json) and [`commands.json`](../vectors/cli/commands.json) in `vectors/cli/` are the authority: the words after `blinkengraphs` give the mode, target and options, or a usage error where `expected` is `null`.
+[`args.json`](../vectors/cli/args.json) and [`commands.json`](../vectors/cli/commands.json) in `vectors/cli/` are the authority: the words after `blinken` give the mode, target and options, or a usage error where `expected` is `null`.
 
 - **The target** is read as [`target.md`](target.md) reads what a person types, so a pasted link works, and so does a preset's name in one word (`cloudflare`, `google`). `gateway` is My router. One target at a time.
-- **No mode:** a first word that is no command and holds a `.` or a `:` is a target to `check`: `blinkengraphs example.com`. Any other unknown word is an error, so a mistyped command never turns into a lookup.
+- **No mode:** a first word that is no command and holds a `.` or a `:` is a target to `check`: `blinken example.com`. Any other unknown word is an error, so a mistyped command never turns into a lookup.
 - **Words and options come in any order** after the mode, and an option's value is the next word or follows `=`. An option that a command doesn't take, or a value it can't read, is an error, never ignored.
 - **`domain` and `email` refuse `gateway`:** they need a name or an address.
 
