@@ -23,7 +23,7 @@ A Theme sets the colors and how graphs are drawn. The user picks two: a Light Th
       "author": "Pavel Pertsev", "source": "https://github.com/morhetz/gruvbox", "license": "MIT"
     }
   },
-  "style": { "line-width": …, "fill-opacity": …, "glow": …, "text-glow": …, "corner-radius": …, "border-width": …, "font": …, "stroke": … },
+  "style": { "line-width": …, "fill-opacity": …, "glow": …, "text-glow": …, "crt": …, "corner-radius": …, "border-width": …, "font": …, "stroke": … },
   "dark":  { "color": { "loss": …, "section": …, "severity": …, "surface": … } },
   "light": { "color": { … } }
 }
@@ -48,6 +48,7 @@ A Theme sets the colors and how graphs are drawn. The user picks two: a Light Th
 | `fill-opacity` | 0–1 | The area under a graph line, in the line's color; 0 for none |
 | `glow` | 0–12 | Blur radius of a halo in the line's own color around each graph line, the Verdict dot and the Path's stops; 0 for none |
 | `text-glow` | 0–12 | Blur radius of a halo around the app's text, in the text's own color; 0 for none. Text on `surface.accent` may go without |
+| `crt` | 0–1 | How strongly the app draws as a picture tube: a bowed picture with round corners and dimmer edges, scanlines, slight color fringing and a wider glow. 1 is the platform's full effect, 0 a flat screen. Where people touch or click the picture, it bows only as far as a tap still lands. Drawn on iPhone, iPad and Apple TV; an app without the effect draws the Theme flat |
 | `corner-radius` | 0–16 | Cards, the Verdict line and the Panel |
 | `border-width` | 0–3 | Card borders, in `surface.card-edge`; 0 for none |
 | `font` | `system-ui`, `monospace` | The Panel's text |
@@ -71,7 +72,7 @@ Each Theme takes its colors from its published palette and gives its signature c
 | Gruvbox | dark, light | Warm, orange, square, heavy fill | [morhetz](https://github.com/morhetz/gruvbox); ~15.9k stars |
 | Everforest | dark, light (medium) | Green, very round, thick soft lines | [sainnhe](https://github.com/sainnhe/everforest); 136k installs |
 | Solarized | dark, light | Yellow, square, no fill | [Ethan Schoonover](https://ethanschoonover.com/solarized/); ~16.0k stars |
-| Hacker | dark | Green phosphor on black, monospace, text and lines glow | blinkengraphs |
+| Hacker | dark | Green phosphor on black, monospace, text and lines glow, on a CRT | blinkengraphs |
 | Catppuccin Latte | light | Lilac grey, mauve, round | [Catppuccin palette](https://github.com/catppuccin/palette); 1.5M installs (all flavors) |
 | Windows 95 | light | Button-face grey, navy selection, square, 2-point borders, VGA hues | Windows 95 system colours, as Wine's `DefSysColors95` table records them ([Wine `syscolor.c`](https://goma.googlesource.com/wine/+/refs/tags/wine-20010510/windows/syscolor.c)) |
 
