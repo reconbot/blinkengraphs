@@ -1,5 +1,20 @@
 # Changelog
 
+## [16.0.0](https://github.com/reconbot/blinkengraphs/compare/v15.3.0...v16.0.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* rule 2 doesn't fire, and the Path shows no Gateway loss, while the Gateway only ignores ping.
+* the network rules' headlines, and those of Paused and Checking, are reworded. Each Internet member of Diagnostics also runs against the second host in `diagnostics.reference_hosts`.
+
+### Features
+
+* a Gateway that ignores ping is not a fault ([#126](https://github.com/reconbot/blinkengraphs/issues/126)) ([0f47ab8](https://github.com/reconbot/blinkengraphs/commit/0f47ab817bbf72381869b81162229c8f9c36fc61))
+* one Verdict in plain words on every platform, judged by two hosts ([#124](https://github.com/reconbot/blinkengraphs/issues/124)) ([f96fbfd](https://github.com/reconbot/blinkengraphs/commit/f96fbfd57ee946cda619d243b23940ae6d93e38c))
+* rules for the phone and TV apps, and a silent hop is not the ISP ([#122](https://github.com/reconbot/blinkengraphs/issues/122)) ([bd9ffe5](https://github.com/reconbot/blinkengraphs/commit/bd9ffe5edf69321d0eb999a821012ca9be22c634))
+* share the domain, email and services lookups ([#125](https://github.com/reconbot/blinkengraphs/issues/125)) ([088ca01](https://github.com/reconbot/blinkengraphs/commit/088ca0198337252993e8881787732ad23f40f00c))
+
 ## [15.3.0](https://github.com/reconbot/blinkengraphs/compare/v15.2.0...v15.3.0) (2026-12-28)
 
 
