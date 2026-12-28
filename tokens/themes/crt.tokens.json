@@ -1,0 +1,158 @@
+{
+  "$description": "CRT: a blinkengraphs Theme (tokens/README.md). Hacker's green phosphor, on a picture tube.",
+  "$extensions": {
+    "app.blinkengraphs.theme": {
+      "format": 2,
+      "id": "crt",
+      "name": "CRT",
+      "author": "blinkengraphs",
+      "source": "https://github.com/reconbot/blinkengraphs",
+      "license": "MIT"
+    }
+  },
+  "style": {
+    "line-width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Graph line width, in points."
+    },
+    "fill-opacity": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Opacity of the area under a graph line, 0 to 1."
+    },
+    "glow": {
+      "$type": "number",
+      "$value": 6,
+      "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
+    },
+    "text-glow": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Blur radius of a glow around text in its own color, in points; 0 for none."
+    },
+    "crt": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "How strongly the app draws as a picture tube, 0 to 1; 0 for a flat screen."
+    },
+    "corner-radius": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Corner radius of cards, the Verdict line and the Panel, in points."
+    },
+    "border-width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Card border width, in points; 0 for none."
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "monospace"
+    },
+    "stroke": {
+      "cpu": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "disk": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "latency": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "memory": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "network": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "upload": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "loss": {
+        "$type": "color",
+        "$value": "#ff3333"
+      },
+      "section": {
+        "cpu": {
+          "$type": "color",
+          "$value": "#33ff66"
+        },
+        "disk": {
+          "$type": "color",
+          "$value": "#33ff66"
+        },
+        "latency": {
+          "$type": "color",
+          "$value": "#33ff66"
+        },
+        "memory": {
+          "$type": "color",
+          "$value": "#33ff66"
+        },
+        "network": {
+          "$type": "color",
+          "$value": "#33ff66"
+        },
+        "upload": {
+          "$type": "color",
+          "$value": "#a8ffbd"
+        }
+      },
+      "severity": {
+        "crit": {
+          "$type": "color",
+          "$value": "#ff3333"
+        },
+        "ok": {
+          "$type": "color",
+          "$value": "#33ff66"
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#e5ff33"
+        }
+      },
+      "surface": {
+        "accent": {
+          "$type": "color",
+          "$value": "#33ff66"
+        },
+        "accent-text": {
+          "$type": "color",
+          "$value": "#000000"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "#000000"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#030a03"
+        },
+        "card-edge": {
+          "$type": "color",
+          "$value": "#0f3d14"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#33ff66"
+        },
+        "text-weak": {
+          "$type": "color",
+          "$value": "#1fb84a"
+        }
+      }
+    }
+  }
+}
