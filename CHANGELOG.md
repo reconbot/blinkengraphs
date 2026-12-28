@@ -1,5 +1,12 @@
 # Changelog
 
+## [15.2.0](https://github.com/reconbot/blinkengraphs/compare/v15.1.0...v15.2.0) (2026-12-28)
+
+
+### Features
+
+* a Theme can draw as a CRT, and Hacker does ([#118](https://github.com/reconbot/blinkengraphs/issues/118)) ([107d9c3](https://github.com/reconbot/blinkengraphs/commit/107d9c38c96119da7baf8db352a407810bfefead))
+
 ## [15.1.0](https://github.com/reconbot/blinkengraphs/compare/v15.0.1...v15.1.0) (2026-12-28)
 
 
