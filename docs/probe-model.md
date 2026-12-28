@@ -89,7 +89,7 @@ Rule order, thresholds and headlines stay as they are, except where the open que
 
 ## CLI
 
-`blinkengraphs probe URL...` takes any Probe URL, local ones included. `ping` is removed, with no alias. A Hop Trace is a `trace://` Probe with its own result each Round. That replaces the CLI's trace-alongside-a-ping. The tray records every Probe in History. The CLI records nothing unless given `--log`, which writes the same result records.
+`blinken probe URL...` takes any Probe URL, local ones included. `ping` is removed, with no alias. A Hop Trace is a `trace://` Probe with its own result each Round. That replaces the CLI's trace-alongside-a-ping. The tray records every Probe in History. The CLI records nothing unless given `--log`, which writes the same result records.
 
 ## Migration
 

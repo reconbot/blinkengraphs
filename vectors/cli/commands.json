@@ -284,5 +284,5 @@
       "expected": null
     }
   ],
-  "description": "More words after `blinkengraphs` (rules/cli.md, Arguments): `probe`, `help`, `version`, pace and logs, and the commands that are gone. `probes` are normalized URLs, empty for the defaults."
+  "description": "More words after `blinken` (rules/cli.md, Arguments): `probe`, `help`, `version`, pace and logs, and the commands that are gone. `probes` are normalized URLs, empty for the defaults."
 }
