@@ -1,0 +1,85 @@
+{
+  "description": "The loss named is the worst of that version",
+  "hold_s": 15,
+  "name": "one-ip-version-by-web",
+  "options": {},
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 0.03,
+          "rtt_ms": 20
+        },
+        "HTTPS IPv4": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS IPv6": {
+          "loss": 0.1,
+          "rtt_ms": 20
+        },
+        "Ping IPv4": {
+          "loss": 0.03,
+          "rtt_ms": 20
+        },
+        "Ping IPv6": {
+          "loss": 0.07,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 0.03,
+          "rtt_ms": 20
+        },
+        "HTTPS IPv4": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS IPv6": {
+          "loss": 0.1,
+          "rtt_ms": 20
+        },
+        "Ping IPv4": {
+          "loss": 0.03,
+          "rtt_ms": 20
+        },
+        "Ping IPv6": {
+          "loss": 0.07,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "IPv6 to Cloudflare is losing 10%; IPv4 is fine",
+          "severity": "Warn"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "Cloudflare"
+}

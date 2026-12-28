@@ -1,0 +1,216 @@
+{
+  "description": "It waits sustain_s, then holds for hold_s",
+  "hold_s": 15,
+  "name": "settles",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 1,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "shop.example.com stopped answering",
+          "severity": "Crit"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 7,
+      "checks": {
+        "DNS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "shop.example.com stopped answering",
+          "severity": "Crit"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 20,
+      "checks": {
+        "DNS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "shop.example.com stopped answering",
+          "severity": "Crit"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 21,
+      "checks": {
+        "DNS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

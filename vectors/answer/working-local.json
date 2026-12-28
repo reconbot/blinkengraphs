@@ -1,0 +1,55 @@
+{
+  "description": "A target on the local network says nothing of the internet",
+  "expected": {
+    "also": null,
+    "headline": "nas.local is working",
+    "reason": "nas.local answers in 20 ms.",
+    "severity": "Ok"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "nas.local"
+  },
+  "name": "working-local"
+}

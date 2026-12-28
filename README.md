@@ -104,9 +104,13 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`rules/public-address.md`](rules/public-address.md) | The Public Address per IP version, from a DNS and an HTTPS lookup |
 | [`rules/episodes.md`](rules/episodes.md) | Episodes: each rule's stretch in the Verdict, kept as recent events |
 | [`rules/path.md`](rules/path.md) | The Path: this device, the Gateway, the ISP and the target in one line, colored by loss |
-| [`rules/network-view.md`](rules/network-view.md) | The Network View: its sections, their order, and the report it copies |
+| [`rules/target.md`](rules/target.md) | Phone and TV apps: the one target, its checks, the hosts that judge the internet, and who is at fault |
+| [`rules/plain-words.md`](rules/plain-words.md) | Phone and TV apps: the Verdict in plain words, and the TV's Answer |
+| [`rules/speed-test.md`](rules/speed-test.md) | Phone and TV apps: the speed test, on a button |
+| [`rules/network-view.md`](rules/network-view.md) | Phone and TV apps: what the screen shows, in what order, and the report |
 | [`rules/records.md`](rules/records.md) | Records: results, the Verdict and exported Rows as JSON Lines and CSV, for command lines and exports |
 | [`defaults.json`](defaults.json) | Shared defaults: Diagnostics, Probe Groups, intervals, timeouts and history lengths. Platforms override it per [`rules/defaults.md`](rules/defaults.md) |
+| [`check-up.json`](check-up.json) | What the phone and TV apps share beyond `defaults.json`: presets, options, graph span and speed test |
 | [`vectors/verdict/`](vectors/verdict/) | Test vectors: inputs and the Findings each platform must produce |
 | [`vectors/verdict-settling/`](vectors/verdict-settling/) | Test vectors: the rules' Findings over time and the Verdict Settling shows |
 | [`vectors/verdict-state/`](vectors/verdict-state/) | Test vectors: the Verdict's state and what it shows, over time |
@@ -118,6 +122,13 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`vectors/hop-latency/`](vectors/hop-latency/) | Hop Trace sweeps → each Hop's latency graph, lined up by sweep |
 | [`vectors/path/`](vectors/path/) | Gateway, target and hop table → the Path's stops |
 | [`vectors/path-inputs/`](vectors/path-inputs/) | Probes with their roles and stats, and hop tables → the Path's target and stops |
+| [`vectors/target/`](vectors/target/) | Typed text → the Chosen Target |
+| [`vectors/target-checks/`](vectors/target-checks/) | Target and options → its Probes and the Reference Hosts |
+| [`vectors/target-verdict/`](vectors/target-verdict/) | Checks and network Findings over time → the network, the target's fault, or neither |
+| [`vectors/plain-words/`](vectors/plain-words/) | Findings → plain headlines |
+| [`vectors/answer/`](vectors/answer/) | Diagnostics, checks and speed → the Answer |
+| [`vectors/address-line/`](vectors/address-line/) | Public Address readings → the line shown |
+| [`vectors/speed-test/`](vectors/speed-test/) | Bytes over time → rate, and rate → grade |
 | [`vectors/defaults/`](vectors/defaults/) | Defaults and overrides → merged defaults |
 | [`vectors/sketch/`](vectors/sketch/) | Histogram index, encoding and merged aggregates |
 | [`vectors/records/`](vectors/records/) | Records → JSON and exact CSV lines |

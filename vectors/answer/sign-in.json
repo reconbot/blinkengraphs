@@ -1,0 +1,56 @@
+{
+  "description": "A sign-in page",
+  "expected": {
+    "also": null,
+    "headline": "This network wants you to sign in",
+    "reason": "A sign-in page is holding back the internet.",
+    "severity": "Warn"
+  },
+  "input": {
+    "captive_portal": true,
+    "checks": {
+      "DNS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "HTTPS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "Ping": {
+        "loss": 1,
+        "rtt_ms": null
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "https-ip6": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "icmp-ip4": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "icmp-ip6": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "shop.example.com"
+  },
+  "name": "sign-in"
+}

@@ -1,0 +1,55 @@
+{
+  "description": "The default target speaks for the internet",
+  "expected": {
+    "also": null,
+    "headline": "Your internet is working",
+    "reason": "The internet answers in 20 ms.",
+    "severity": "Ok"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "1.1.1.1"
+  },
+  "name": "working-cloudflare"
+}

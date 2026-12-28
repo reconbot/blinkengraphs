@@ -11,6 +11,8 @@ The Verdict is an ordered list of Findings, most severe first, and is never empt
 - **`via_vpn`**, optional, default `false`: whether the traffic goes through a VPN tunnel, such as a VPN app or a Tailscale exit node.
 - **`captive_portal`**, optional, default `false`: the OS reports a captive network.
 
+A Check-up App judges each Internet role by the best of its Reference Hosts, and gives that one here ([`target.md`](target.md)).
+
 The network members all run on Diagnostics' Link. Other active Links show their state in the Panel, not in the Verdict.
 
 ## Captive portal signal

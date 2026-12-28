@@ -1,0 +1,59 @@
+{
+  "description": "An upload that gave no result is left out",
+  "expected": {
+    "also": null,
+    "headline": "Your internet is working",
+    "reason": "shop.example.com answers in 20 ms.\nIt downloads at 95 Mbps.",
+    "severity": "Ok"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "speed": {
+      "down_mbps": 94.6,
+      "up_mbps": null
+    },
+    "target": "shop.example.com"
+  },
+  "name": "fast-no-upload"
+}

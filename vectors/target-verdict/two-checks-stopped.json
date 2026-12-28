@@ -1,0 +1,71 @@
+{
+  "description": "Each is named, in the order of the checks",
+  "hold_s": 15,
+  "name": "two-checks-stopped",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 0.5,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 0.5,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "shop.example.com stopped answering Ping, DNS",
+          "severity": "Warn"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

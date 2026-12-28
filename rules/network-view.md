@@ -1,20 +1,50 @@
 # Network View
 
-What the Network View shows, and in what order: the iOS app's one screen, which explains the network only. Windows and macOS don't draw it; their Panel's Network tab covers the network beside CPU, memory and disk.
+The one screen of a Check-up App: what it shows about the Chosen Target ([`target.md`](target.md)) and the network, and in what order. A Monitor App doesn't draw it; its Panel's Network tab covers the network beside CPU, memory and disk.
 
-Each section shows the default-route Link unless the user picks another in Networks. A section with nothing to show is left out, not drawn empty.
+It measures one Link at a time, the default route's or the one the options name. Results stay in memory: the app is never open long enough for a baseline, so it writes no History, and [`history.md`](history.md)'s Archives and graph ranges don't apply. Rounds, Pauses, the Settle Time and Link settle do. The graphs show `graph_window_s` and scroll back through `graph_history_s` ([`check-up.json`](../check-up.json)).
 
-## Sections, top to bottom
+A section with nothing to show is left out. The router and the provider keep their rows on the Path while nothing is measured, so what is below doesn't jump when they arrive.
 
-1. **Verdict:** the settled Findings ([`verdict.md`](verdict.md)) whose Fault Domain is not Local Load, worst first, each with its headline; with none, the all-clear headline. Names the Link it judges ("Wi-Fi"). A Captive Portal Finding shows **Sign in** with it.
-2. **Connection:** facts about the default route: its interfaces, IPv4 and IPv6, the Gateway, a VPN, and whether the OS calls the Link metered.
-3. **Path:** this device, the Gateway, the ISP and the target in one line ([`path.md`](path.md)).
-4. **Networks:** each Link with results in the chosen range, the default route first. Each Link measured now shows its own worst severity and headline; another shows when it was last measured. Picking one shows it in Latency; picking the default route shows it again. A platform that measures one Link at a time still lists the others it measured before.
-5. **Latency:** a graph of every graphed `latency` series of the shown Link, over the ranges in [`history.md`](history.md) ("Graph ranges"), with its route-change markers. **Compare networks** draws one Probe's line per Link instead.
-6. **Probes:** one card per scheduled network Probe, in Probe Group order: its name, current RTT, loss and jitter ([`probe-stats.md`](probe-stats.md)), and a sparkline over the chosen range. A Probe that sent nothing shows why ([`probe.md`](probe.md), "Results"), such as `denied` or `unresolved`.
-7. **Public Address:** each scheduled `public://` reading ([`public-address.md`](public-address.md)).
-8. **Hop Traces:** one table per `trace://` Probe, each Hop with its latency graph ([`hop-trace.md`](hop-trace.md)).
+## On a phone or tablet
+
+The target box is at the top: a tap opens the presets and the recent targets, with Cancel beside them. The app then shows these, top to bottom:
+
+1. **Options**, folded away ([`target.md`](target.md)).
+2. **Verdict:** the plain headline ([`plain-words.md`](plain-words.md)) of the network's Verdict, or of the target's own fault. It opens into the steps below. A Captive Portal Finding shows **Sign in** with it.
+3. **Path** ([`path.md`](path.md)), ending at the target's lead check.
+4. **Latency:** a line for each check that has answered.
+5. **Checks:** each check's latency, loss and state.
+6. **Addresses:** the target's, with the reverse name of each and which ones are measured.
+7. **Public Address:** the connection, the provider, and a line per IP version.
+8. **Speed test** ([`speed-test.md`](speed-test.md)).
+9. **Hop Traces** to the target ([`hop-trace.md`](hop-trace.md)).
+
+## On a TV
+
+One page, read from the sofa and moved with a remote:
+
+- **First screen:** the Answer ([`plain-words.md`](plain-words.md)), the Path, a graph of two lines, router and target, with a legend, and the speed test, whose card is the button that runs it. A rise in both lines is the Wi-Fi's; in the target's alone, it is past the router. The target is changed in Settings.
+- **Below it:** the Verdict's steps, the checks, the provider and Public Address, and the Hop Traces.
+
+## The Verdict's steps
+
+Every step the Verdict took, as a list, so a person sees what was checked and not only what failed. Steps that read the same numbers share a row:
+
+| Row | Rules | Detail |
+|---|---|---|
+| Connected | `offline` | The connection |
+| Taking measurements | `resuming`, `checking` | Only while one of them shows |
+| Router answers | `gateway-unreachable`, `lan-unstable` | The Gateway's loss |
+| No sign-in page | `captive-portal` | What the test page returned |
+| Internet works | `internet-unreachable`, `isp-loss` | The least loss, and the Reference Hosts by name, "not your target; one answering is enough" |
+| IPv4 and IPv6 both work | `ipv6-broken`, `ipv4-broken` | The least loss of each |
+| Ping isn't blocked | `icmp-filtered` | The least loss of ping and of HTTPS |
+| Your DNS server answers | `dns` | Its loss and latency |
+| {name} answers | the target's own fault | Each measured check's loss |
+
+A row is **passed**; a **fault**, with its Finding's severity; **pending**, failing for less than `sustain_s`; **waiting**, with nothing to judge yet; or **skipped**, because a step above decided it or its members have no stats. The target's row is skipped while the network comes first.
 
 ## Report
 
-The view copies a plain-text report: the app and spec versions, the OS, the Verdict, the Connection facts, each Probe's stats or reason, and the Hop Traces. A redacted copy can be pasted in public: a public IPv4 address keeps its first three octets (`203.0.113.x`), a public IPv6 address its first two groups (`2001:db8::x`), and hop names are dropped. Targets and private addresses identify nobody, so they stay.
+One plain-text report, shared from Settings: the app and spec versions, the OS, the Verdict, the connection, each Probe's stats or reason, the Hop Traces, and the platform's crash reports where it has them. The person can hide addresses and names in it: a public IPv4 address then keeps its first three octets (`203.0.113.x`), a public IPv6 address its first two groups (`2001:db8::x`), and hop names are dropped.

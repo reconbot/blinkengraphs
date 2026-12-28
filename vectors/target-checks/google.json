@@ -1,0 +1,49 @@
+{
+  "description": "The other way round",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping IPv4",
+        "url": "icmp://8.8.8.8"
+      },
+      {
+        "label": "Ping IPv6",
+        "url": "icmp://[2001:4860:4860::8888]"
+      },
+      {
+        "label": "HTTPS IPv4",
+        "url": "https://8.8.8.8/"
+      },
+      {
+        "label": "HTTPS IPv6",
+        "url": "https://[2001:4860:4860::8888]/"
+      },
+      {
+        "label": "DNS",
+        "url": "dns://8.8.8.8"
+      }
+    ],
+    "diagnostics_via": "auto",
+    "reference_hosts": {
+      "https-ip4": [
+        "https://1.1.1.1/"
+      ],
+      "https-ip6": [
+        "https://[2606:4700:4700::1111]/"
+      ],
+      "icmp-ip4": [
+        "icmp://1.1.1.1"
+      ],
+      "icmp-ip6": [
+        "icmp://[2606:4700:4700::1111]"
+      ]
+    },
+    "traces": [
+      "trace://8.8.8.8",
+      "trace://[2001:4860:4860::8888]"
+    ]
+  },
+  "name": "google",
+  "options": {},
+  "target": "Google"
+}

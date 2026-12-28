@@ -1,8 +1,18 @@
 # blinkengraphs
 
-System monitors for Windows, macOS and iOS that answer at a glance: "why is my computer slow?" and "why isn't my network responding?" This glossary is shared by every platform.
+System monitors for computers, and network check-ups for phones and TVs, that answer at a glance: "why is my computer slow?" and "why isn't my network responding?" This glossary is shared by every platform.
 
 ## Language
+
+### The apps
+
+**Monitor App**:
+An app that runs all day beside other work, measures the machine and its network, and keeps History: Windows and macOS.
+_Avoid_: desktop app
+
+**Check-up App**:
+An app opened when something is wrong and closed soon after, that measures the network only, while it is open, and answers about one Chosen Target: phone, tablet and TV.
+_Avoid_: mobile app, companion app
 
 ### Measuring the machine
 
@@ -27,6 +37,18 @@ _Avoid_: interface (overloaded), NIC
 **Target**:
 The host a network Probe measures: an IP address, a name, the Gateway, or, for DNS only, the system resolver. A name is resolved again every 60 seconds and whenever its Link changes, for every kind of Probe alike. A Probe's IP version is its `family`: `auto` takes the first address the resolver returns, and an IP address fixes its own version. A Probe is skipped while its Target doesn't resolve.
 _Avoid_: host, endpoint, server
+
+**Chosen Target**:
+The one Target a Check-up App is asked about: what the person typed, pasted or picked. The app's own words call it the target.
+_Avoid_: destination, site, ping target
+
+**Target Check**:
+One way of reaching the Chosen Target: Ping, Web, DNS or Port. Each is one Probe, or one per IP version. It counts for nothing until it has answered once.
+_Avoid_: service, test
+
+**Reference Host**:
+A host known to answer that shows whether the internet works, in place of the Chosen Target, whose own silence can't. One answering is enough.
+_Avoid_: canary, control, fallback
 
 **Gateway**:
 The first-hop router on a Link's default route. Behind a VPN tunnel, which has none, the Gateway is that of the Link carrying the tunnel. A cellular Link has none: its first hop is the carrier's router, not part of the user's network.
@@ -57,7 +79,7 @@ One thing blinkengraphs measures every Round, written as a URL that is also its 
 _Avoid_: ping (only ICMP is a ping), check, test, sensor
 
 **Probe Group**:
-A named list of Probes that the user can switch on and off as one, with a default interval each Probe can override. Every config has Diagnostics and starts with one more group, "Default".
+A named list of Probes that the user can switch on and off as one, with a default interval each Probe can override. Every config has Diagnostics. A Monitor App's starts with one more, "Default"; a Check-up App's has the Chosen Target's checks.
 _Avoid_: schedule, batch
 
 **Diagnostics**:
@@ -89,6 +111,10 @@ _Avoid_: alert, issue, problem
 **Verdict**:
 The current Findings after Settling, most severe first, drawn from the Diagnostics Probes by their roles; the top one is the headline, such as "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem".
 _Avoid_: diagnosis, alert, insight
+
+**Answer**:
+The Verdict and the Chosen Target's own fault in words for someone who isn't technical: what is at fault, how the app can tell, and what to try. It leads with the nearest fault that explains the trouble, where the Verdict leads with the most severe.
+_Avoid_: diagnosis, summary
 
 **Verdict State**:
 The one state the Verdict is in: Off, Paused, Offline, Checking (the path is up and nothing can be judged yet) or Judged. Only Judged can say "All clear".
@@ -125,7 +151,7 @@ The detail view that opens from a Meter, a hotkey or the app itself. It shows th
 _Avoid_: popup, dashboard, flyout
 
 **Network View**:
-The network-only view laid out by `rules/network-view.md`: the Verdict on the network, the Path, Networks, Latency, Probes, Public Address and Hop Traces. It is the whole iOS app. Windows and macOS have the Panel's Network tab instead.
+A Check-up App's one screen, laid out by `rules/network-view.md`: what is at fault, the Path, and the measurements of the Chosen Target and its network. A Monitor App has the Panel's Network tab instead.
 _Avoid_: dashboard, network tab
 
 **Device Tests**:
@@ -157,7 +183,7 @@ The seconds after a desktop wakes from sleep, or starts blinkengraphs at sign-in
 _Avoid_: startup delay, grace, cooldown
 
 **History**:
-Every Probe result and Hop statistic kept for later viewing: Raw for the recent past, Archives beyond it.
+Every Probe result and Hop statistic a Monitor App keeps for later viewing: Raw for the recent past, Archives beyond it.
 _Avoid_: log, timeline
 
 **Raw**:

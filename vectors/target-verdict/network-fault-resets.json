@@ -1,0 +1,158 @@
+{
+  "description": "A network fault takes over at once, and the wait starts again after it",
+  "hold_s": 15,
+  "name": "network-fault-resets",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "shop.example.com stopped answering",
+          "severity": "Crit"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "network"
+      },
+      "network": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 30%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 7,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "shop.example.com stopped answering",
+          "severity": "Crit"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

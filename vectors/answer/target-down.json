@@ -1,0 +1,55 @@
+{
+  "description": "The network is fine and the target is not",
+  "expected": {
+    "also": null,
+    "headline": "shop.example.com stopped answering",
+    "reason": "Your internet is fine, so the problem is at shop.example.com.",
+    "severity": "Crit"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "HTTPS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "Ping": {
+        "loss": 1,
+        "rtt_ms": null
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "shop.example.com"
+  },
+  "name": "target-down"
+}

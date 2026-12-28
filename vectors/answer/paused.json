@@ -1,0 +1,31 @@
+{
+  "description": "In a Pause",
+  "expected": {
+    "also": null,
+    "headline": "Checking your connection…",
+    "reason": "This takes a few seconds.",
+    "severity": null
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {},
+    "state": "Paused",
+    "target": "shop.example.com"
+  },
+  "name": "paused"
+}

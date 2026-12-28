@@ -1,0 +1,71 @@
+{
+  "description": "One check at 50% or more while another answers",
+  "hold_s": 15,
+  "name": "one-check-stopped",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "shop.example.com stopped answering DNS",
+          "severity": "Warn"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

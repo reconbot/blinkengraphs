@@ -1,0 +1,55 @@
+{
+  "description": "Nothing past the router answers",
+  "expected": {
+    "also": null,
+    "headline": "Your internet is down",
+    "reason": "Nothing past your router answers.",
+    "severity": "Crit"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "HTTPS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "Ping": {
+        "loss": 1,
+        "rtt_ms": null
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0.06,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "https-ip6": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "icmp-ip4": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "icmp-ip6": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "shop.example.com"
+  },
+  "name": "down-past-an-unsteady-router"
+}

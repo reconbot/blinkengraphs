@@ -1,0 +1,141 @@
+{
+  "cases": [
+    {
+      "description": "The first 2 s are left out",
+      "expected": 80,
+      "samples": [
+        [
+          0.5,
+          62500
+        ],
+        [
+          1,
+          125000
+        ],
+        [
+          1.5,
+          187500
+        ],
+        [
+          2,
+          250000
+        ],
+        [
+          2.5,
+          5250000
+        ],
+        [
+          3,
+          10250000
+        ],
+        [
+          3.5,
+          15250000
+        ],
+        [
+          4,
+          20250000
+        ],
+        [
+          4.5,
+          25250000
+        ],
+        [
+          5,
+          30250000
+        ],
+        [
+          5.5,
+          35250000
+        ],
+        [
+          6,
+          40250000
+        ],
+        [
+          6.5,
+          45250000
+        ],
+        [
+          7,
+          50250000
+        ],
+        [
+          7.5,
+          55250000
+        ],
+        [
+          8,
+          60250000
+        ]
+      ]
+    },
+    {
+      "description": "A test that ends at its byte limit leaves out its first third",
+      "expected": 800,
+      "samples": [
+        [
+          0.5,
+          50000000
+        ],
+        [
+          1,
+          100000000
+        ]
+      ]
+    },
+    {
+      "description": "A third that falls between samples starts at the sample before it",
+      "expected": 88,
+      "samples": [
+        [
+          0.25,
+          1000000
+        ],
+        [
+          0.5,
+          3000000
+        ],
+        [
+          0.75,
+          6000000
+        ],
+        [
+          1,
+          9000000
+        ],
+        [
+          1.25,
+          12000000
+        ]
+      ]
+    },
+    {
+      "description": "One sample is measured from the start",
+      "expected": 8,
+      "samples": [
+        [
+          1,
+          1000000
+        ]
+      ]
+    },
+    {
+      "description": "Nothing arrived",
+      "expected": null,
+      "samples": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "description": "No samples",
+      "expected": null,
+      "samples": []
+    }
+  ],
+  "description": "Samples of [seconds since the start, bytes so far] and the rate in Mbps, null when there is none",
+  "name": "rate"
+}

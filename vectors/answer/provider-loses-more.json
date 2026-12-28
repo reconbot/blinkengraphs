@@ -1,0 +1,55 @@
+{
+  "description": "Most is lost past the router, so the provider leads",
+  "expected": {
+    "also": null,
+    "headline": "Your internet provider is losing data",
+    "reason": "Data sent past your router gets lost.",
+    "severity": "Crit"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0.4,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0.4,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0.4,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0.06,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 0.4,
+        "rtt_ms": 20
+      },
+      "https-ip6": {
+        "loss": 0.4,
+        "rtt_ms": 20
+      },
+      "icmp-ip4": {
+        "loss": 0.4,
+        "rtt_ms": 20
+      },
+      "icmp-ip6": {
+        "loss": 0.4,
+        "rtt_ms": 20
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "shop.example.com"
+  },
+  "name": "provider-loses-more"
+}

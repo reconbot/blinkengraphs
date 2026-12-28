@@ -1,0 +1,85 @@
+{
+  "description": "DNS runs over one IP version, so its loss compares none",
+  "hold_s": 15,
+  "name": "dns-loss-compares-nothing",
+  "options": {},
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 0.1,
+          "rtt_ms": 20
+        },
+        "HTTPS IPv4": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS IPv6": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping IPv4": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping IPv6": {
+          "loss": 0,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 0.1,
+          "rtt_ms": 20
+        },
+        "HTTPS IPv4": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS IPv6": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping IPv4": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping IPv6": {
+          "loss": 0,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "Cloudflare is losing 10% of DNS",
+          "severity": "Warn"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "Cloudflare"
+}

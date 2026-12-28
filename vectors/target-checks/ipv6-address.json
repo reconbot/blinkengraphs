@@ -1,0 +1,44 @@
+{
+  "description": "An IPv6 address is judged beside both references",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping",
+        "url": "icmp://[2001:db8::1]"
+      },
+      {
+        "label": "HTTPS",
+        "url": "https://[2001:db8::1]/"
+      },
+      {
+        "label": "DNS",
+        "url": "dns://[2001:db8::1]"
+      }
+    ],
+    "diagnostics_via": "auto",
+    "reference_hosts": {
+      "https-ip4": [
+        "https://1.1.1.1/",
+        "https://8.8.8.8/"
+      ],
+      "https-ip6": [
+        "https://[2606:4700:4700::1111]/",
+        "https://[2001:4860:4860::8888]/"
+      ],
+      "icmp-ip4": [
+        "icmp://1.1.1.1",
+        "icmp://8.8.8.8"
+      ],
+      "icmp-ip6": [
+        "icmp://[2606:4700:4700::1111]",
+        "icmp://[2001:4860:4860::8888]"
+      ]
+    },
+    "traces": [
+      "trace://[2001:db8::1]"
+    ]
+  },
+  "name": "ipv6-address",
+  "options": {},
+  "target": "2001:db8::1"
+}

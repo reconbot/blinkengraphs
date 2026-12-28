@@ -1,0 +1,71 @@
+{
+  "description": "Every check at 50% or more, but not all of it",
+  "hold_s": 15,
+  "name": "losing-most",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 0.5,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0.55,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0.6,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 0.5,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0.55,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0.6,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "shop.example.com is losing 60%",
+          "severity": "Crit"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

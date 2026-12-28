@@ -1,0 +1,33 @@
+{
+  "description": "Everything that answers still does; a check that never has counts for nothing",
+  "hold_s": 15,
+  "name": "fine",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": "waiting",
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": "waiting"
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

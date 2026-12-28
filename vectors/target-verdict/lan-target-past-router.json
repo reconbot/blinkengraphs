@@ -1,0 +1,73 @@
+{
+  "description": "It does not explain a target on the local network",
+  "hold_s": 15,
+  "name": "lan-target-past-router",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 30%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "nas.local stopped answering",
+          "severity": "Crit"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Isp",
+          "headline": "Gateway OK, icmp://1.1.1.1 losing 30%: ISP problem",
+          "rule": "isp-loss",
+          "severity": "Crit"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "nas.local"
+}
