@@ -69,7 +69,7 @@ Every second, blinkengraphs sends small **Probes** to your router and to two wel
 - **History:** scroll back from the last minute to a year.
 - **Public Address:** your IPv4 and IPv6 as the internet sees them.
 - **Small footprint:** the Windows app takes about 1% of one CPU core and 21 MB of memory, [measured in CI](https://github.com/reconbot/blinkengraphs-win/actions/workflows/ci.yml).
-- **Command line:** `blinkengraphs status` gives the same answer in a terminal, on [Windows](https://github.com/reconbot/blinkengraphs-win#command-line), [Mac](https://github.com/reconbot/blinkengraphs-mac#command-line) and [Linux](https://github.com/reconbot/blinkengraphs-linux#commands).
+- **Command line:** the same answer in a terminal, on [Windows](https://github.com/reconbot/blinkengraphs-win#command-line), [Mac](https://github.com/reconbot/blinkengraphs-mac#command-line) and [Linux](https://github.com/reconbot/blinkengraphs-linux#commands).
 
 Inspired by [iStat Menus](https://bjango.com/mac/istatmenus/), [MenuMeters](https://github.com/yujitach/MenuMeters), [gping](https://github.com/orf/gping) and [mtr](https://www.bitwizard.nl/mtr/).
 

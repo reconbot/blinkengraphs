@@ -4,9 +4,9 @@
 |---|---|
 | reconbot/blinkengraphs | The spec and the landing page. Source of truth for terms, rules, vectors, fixtures, tokens, defaults and brand; all authored here |
 | reconbot/blinkengraphs-win, reconbot/blinkengraphs-mac, reconbot/blinkengraphs-ios | Implement the spec natively, pinned to a spec release |
-| reconbot/blinkengraphs-linux | The Linux command line. Pins blinkengraphs-rs, and the spec through it |
+| reconbot/blinkengraphs-linux | The command line for Windows, macOS and Linux ([ADR 0019](adr/0019-the-command-line-stands-alone.md)). Pins blinkengraphs-rs, and the spec through it |
 | reconbot/blinkengraphs-kit | The Swift package the iOS and macOS apps share, pinned to a spec release. Each Apple app pins a kit tag and the same spec tag |
-| reconbot/blinkengraphs-rs | The Rust crates the Windows and Linux programs share, pinned to a spec release. Each program pins a blinkengraphs-rs tag; Windows also pins the same spec tag, for the icon |
+| reconbot/blinkengraphs-rs | The Rust crates the Windows app and the command line share, pinned to a spec release. Each program pins a blinkengraphs-rs tag; Windows also pins the same spec tag, for the icon |
 
 ## When a change touches several repos
 
