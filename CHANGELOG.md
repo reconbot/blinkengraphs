@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.4.0](https://github.com/reconbot/blinkengraphs/compare/v16.3.0...v16.4.0) (2026-12-28)
+
+
+### Features
+
+* a domain's public contacts are shown ([#141](https://github.com/reconbot/blinkengraphs/issues/141)) ([abab3ce](https://github.com/reconbot/blinkengraphs/commit/abab3ce95f1e4246ff678dd779f22709f4f1d52d))
+
 ## [16.3.0](https://github.com/reconbot/blinkengraphs/compare/v16.2.0...v16.3.0) (2026-12-28)
 
 
