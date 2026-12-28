@@ -4,6 +4,7 @@
 |---|---|
 | reconbot/blinkengraphs | The spec and the landing page. Source of truth for terms, rules, vectors, fixtures, tokens, defaults and brand; all authored here |
 | reconbot/blinkengraphs-win, reconbot/blinkengraphs-mac, reconbot/blinkengraphs-ios | Implement the spec natively, pinned to a spec release |
+| reconbot/blinkengraphs-android | Implements the spec natively in Kotlin, pinned to a spec release. It shares no code with the others, so a change for the phone apps needs a PR there as well as in the kit and iOS |
 | reconbot/blinkengraphs-linux | The command line for Windows, macOS and Linux ([ADR 0019](adr/0019-the-command-line-stands-alone.md)). Pins blinkengraphs-rs, and the spec through it |
 | reconbot/blinkengraphs-kit | The Swift package the iOS and macOS apps share, pinned to a spec release. Each Apple app pins a kit tag and the same spec tag |
 | reconbot/blinkengraphs-rs | The Rust crates the Windows app and the command line share, pinned to a spec release. Each program pins a blinkengraphs-rs tag; Windows also pins the same spec tag, for the icon |
@@ -22,7 +23,7 @@
 | A platform departs from a rule for its normal use ([ADR 0002](adr/0002-platforms-may-depart-for-their-normal-use.md)) | An ADR in that platform's repo naming the rule it replaces; its tests skip any vector that no longer applies, by name. A spec PR follows if every platform would benefit. |
 | An app's install steps, oldest supported OS or way to download | That repo's README and the Download table in the spec README, which people new to blinkengraphs read first. |
 | A repo is added or renamed | Update the Repositories table in every README, the Download table in the spec README, and the roles table above. |
-| Shared conventions (`CLAUDE.md` rules, `.claude/settings.json`) | Apply the same edit to all seven repos. The seven `.claude/settings.json` files are identical. |
+| Shared conventions (`CLAUDE.md` rules, `.claude/settings.json`) | Apply the same edit to all eight repos. The eight `.claude/settings.json` files are identical. |
 
 ## Done means
 
