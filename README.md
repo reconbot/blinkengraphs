@@ -9,9 +9,9 @@
 When a page won't load or a call breaks up, blinkengraphs tells you where the trouble is in one plain sentence, and shows the graphs behind it. On a computer it sits in the taskbar or menu bar and watches CPU, memory, disk, network and latency. On a phone or TV it checks the network that device is on.
 
 <p align="center">
-  <img align="top" src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/panel-isp-loss-overview.png" height="420" alt="Windows: the verdict reads Gateway OK, 1.1.1.1 losing 23%: ISP problem, above latency graphs">
+  <img align="top" src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/main/docs/screenshots/panel-isp-loss-overview.png" height="420" alt="Windows: the verdict reads Gateway OK, 1.1.1.1 losing 23%: ISP problem, above latency graphs">
   &nbsp;
-  <img align="top" src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/isp-loss-dark-top.png" height="420" alt="iPhone: the same internet provider fault, with the path from phone to internet colored by loss">
+  <img align="top" src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/main/docs/screenshots/isp-loss-dark-top.png" height="420" alt="iPhone: the same internet provider fault, with the path from phone to internet colored by loss">
 </p>
 
 <p align="center"><sub>The same fault on Windows and iPhone: the router is fine, the internet provider is dropping packets.</sub></p>
@@ -50,21 +50,21 @@ It also recognizes broken IPv4 or IPv6, blocked ping, a VPN fault, a fault at on
 | Windows | Mac |
 |---|---|
 | Live graphs in the taskbar or tray. Click one for the Verdict, history and the busiest processes. | The same in the menu bar. |
-| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/panel-cpu-pinned-overview.png" width="340" alt="Windows: CPU pinned at 96%, with the busiest processes"> | <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-mac/ci-screenshots/main/panel-cpu-pinned-overview.png" width="340" alt="Mac: CPU pinned at 96%, with the busiest processes"> |
+| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/main/docs/screenshots/panel-cpu-pinned-overview.png" width="340" alt="Windows: CPU pinned at 96%, with the busiest processes"> | <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-mac/main/docs/screenshots/panel-cpu-pinned-overview.png" width="340" alt="Mac: CPU pinned at 96%, with the busiest processes"> |
 
 | iPhone and iPad | Apple TV |
 |---|---|
 | Network checks while the app is open, on Wi-Fi and cellular. iOS doesn't let apps see system CPU or memory. | The same checks for the network the TV is on, readable from the sofa. |
-| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/cellular-light-top.png" width="220" alt="iPhone on 5G: All clear, with a latency chart"> | <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/ci-screenshots/main/tv-wifi-dark-top.png" width="520" alt="Apple TV on Wi-Fi: All clear, with networks and public address"> |
+| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/main/docs/screenshots/cellular-light-top.png" width="220" alt="iPhone on 5G: All clear, with a latency chart"> | <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-ios/main/docs/screenshots/tv-wifi-dark.png" width="520" alt="Apple TV on Wi-Fi: Your internet is working, with a latency chart and the path to Cloudflare"> |
 
 | Android phones and tablets |
 |---|
 | The iPhone app's checks and lookups: Connection, Domain, Email and Services. |
-| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-android/ci-screenshots/main/phone.png" width="220" alt="Android on Wi-Fi: All clear, with the path from the device to Cloudflare"> &nbsp; <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-android/ci-screenshots/main/domain-top.png" width="220" alt="Android: who runs a domain and what its website was built with"> &nbsp; <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-android/ci-screenshots/main/services.png" width="220" alt="Android: the services found on a host"> |
+| <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-android/main/docs/screenshots/phone.png" width="220" alt="Android on Wi-Fi: All clear, with the path from the device to Cloudflare"> &nbsp; <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-android/main/docs/screenshots/domain-top.png" width="220" alt="Android: who runs a domain and what its website was built with"> &nbsp; <img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-android/main/docs/screenshots/services.png" width="220" alt="Android: the services found on a host"> |
 
 The graphs are always in view. This is the Windows taskbar, on a dark and a light theme, while an upload fills the connection:
 
-<p align="center"><img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/ci-screenshots/main/strip-upload-saturation.png" width="462" alt="Five taskbar graphs: CPU, memory, network, disk and ping, with ping in red"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/reconbot/blinkengraphs-win/main/docs/screenshots/strip-upload-saturation.png" width="462" alt="Five taskbar graphs: CPU, memory, network, disk and ping, with ping in red"></p>
 
 Screenshots are rendered from demo data by each app's CI on every change, so they show the current version.
 
