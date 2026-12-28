@@ -1,10 +1,10 @@
 {
-  "description": "The Gateway loses 30% but pings through it arrive: it is slow to answer its own, so not Crit",
+  "description": "The Gateway loses 30% but pings through it arrive: it is slow to answer its own",
   "expected": [
     {
-      "domain": "Lan",
-      "headline": "Losing 30% of packets on the way to your router",
-      "severity": "Warn"
+      "domain": "Clear",
+      "headline": "All clear",
+      "severity": "Ok"
     }
   ],
   "input": {

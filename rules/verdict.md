@@ -36,26 +36,35 @@ Headlines are for someone who doesn't know what a Gateway or an ISP is, so none 
 | # | Condition | Finding |
 |---|---|---|
 | 1 | Gateway loss ≥ 50% and every Internet member's loss ≥ 50% | Crit `Lan` "Your router isn't answering". Stop evaluating network rules and the DNS rule. |
-| 2 | Gateway loss ≥ 5% | `Lan` "Losing {loss} of packets on the way to your router". Crit when the Gateway explains most of a loss that would be Crit (below), otherwise Warn. |
+| 2 | Gateway loss ≥ 5%, and the Gateway isn't just ignoring ping (below) | `Lan` "Losing {loss} of packets on the way to your router". Crit when the Gateway explains most of a loss that would be Crit (below), otherwise Warn. |
 | 3 | Best Internet loss past the Gateway ≥ 50% | Crit `Isp` "No internet from your provider" |
 | 4 | Every ICMP Internet member's loss ≥ 50% and some HTTPS Internet member's loss < 5% | Warn `IcmpFiltering` "This network blocks ping; the web works" |
 | 5 | Every Internet member has loss past the Gateway ≥ 5% | `Isp` "Your provider is losing {loss} of packets", the worst's. Crit when its loss past the Gateway ≥ 20%, otherwise Warn. |
 | 6 | The worst Internet member has loss past the Gateway ≥ 5%, and a member with another host has loss < 5% | Warn `Remote` "{bad} is losing {loss}; {good} is fine", naming their hosts |
 | 7 | Otherwise: some Internet RTT > 3 × its baseline and more than 30 ms above it, while the `net` member's `up` > 1 MB/s and ≥ 80% of `upload_peak_bps` | Warn `SelfSaturation` "Upload saturated ({upload}/s): {rtt} ms vs {baseline} ms normal" |
 
+## A Gateway that ignores ping
+
+Many routers answer pings to themselves late or never, and carry everyone else's. So rule 2 compares pings to the Gateway with pings through it, and doesn't fire when either holds:
+
+- Gateway loss is 100% and some Internet member's loss < 50%.
+- *far* < 5% and *far* < half the Gateway loss, where *far* is the least loss of the ICMP Internet members, or of the HTTPS ones when there are none or rule 4's condition holds. HTTPS resends what is lost, so it speaks only where ping can't.
+
+A platform that lists the rules says under this one that the Gateway ignores ping and that traffic through it arrives ([ADR 0017](../docs/adr/0017-a-gateway-may-ignore-ping.md)).
+
 ## Loss past the Gateway
 
 What the local network loses, everything past the Gateway loses too, so rules 3, 5 and 6 judge an Internet member by its **loss past the Gateway**:
 
-- While rule 2 fires with a Gateway loss under 100%: `1 − (1 − loss) / (1 − gateway loss)`, and 0 where that is negative.
-- Otherwise its `loss`. A Gateway that answers no ping while Internet members get through is ignoring ping, so its loss says nothing about the way through it.
+- While rule 2 fires, with a Gateway loss under 100%: `1 − (1 − loss) / (1 − gateway loss)`, and 0 where that is negative.
+- Otherwise its `loss`.
 
 It decides whether a rule fires, and rule 5's severity. Headlines show `loss` itself, the number beside each member on screen.
 
 Rule 2 is Crit when all of these hold, so bad Wi-Fi leads the Verdict as the same loss at the ISP would:
 
 - Gateway loss ≥ 20% and under 100%.
-- Every Internet member's loss ≥ 5% and the worst's ≥ 20%. Otherwise pings through the Gateway arrive, and it is only slow to answer its own.
+- Every Internet member's loss ≥ 5% and the worst's ≥ 20%.
 - The best Internet member's loss past the Gateway ≤ the Gateway loss. Otherwise more is lost past it, and rule 3 or 5 leads.
 
 Why: [ADR 0013](../docs/adr/0013-local-loss-is-not-the-isp-s.md).

@@ -1,0 +1,45 @@
+{
+  "description": "Pings through the Gateway lose 4%, more than half its own 6%: it isn't let off",
+  "expected": [
+    {
+      "domain": "Lan",
+      "headline": "Losing 6% of packets on the way to your router",
+      "severity": "Warn"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "role": "gateway",
+        "stat": {
+          "baseline_ms": 3.0,
+          "jitter_ms": null,
+          "loss": 0.06,
+          "rtt_ms": 3.0
+        },
+        "url": "icmp://gateway"
+      },
+      {
+        "role": "icmp-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.04,
+          "rtt_ms": 14.0
+        },
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "role": "https-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 14.0
+        },
+        "url": "https://1.1.1.1/"
+      }
+    ]
+  },
+  "name": "gateway-loss-near-far"
+}

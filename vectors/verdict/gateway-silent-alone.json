@@ -1,0 +1,25 @@
+{
+  "description": "The Gateway answers no ping and nothing past it is measured: no Internet member gets through, so rule 1 fires",
+  "expected": [
+    {
+      "domain": "Lan",
+      "headline": "Your router isn't answering",
+      "severity": "Crit"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "role": "gateway",
+        "stat": {
+          "baseline_ms": 3.0,
+          "jitter_ms": null,
+          "loss": 1.0,
+          "rtt_ms": null
+        },
+        "url": "icmp://gateway"
+      }
+    ]
+  },
+  "name": "gateway-silent-alone"
+}

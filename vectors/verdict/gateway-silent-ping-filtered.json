@@ -1,0 +1,45 @@
+{
+  "description": "No ping is answered anywhere and the web works: a filter, not the router",
+  "expected": [
+    {
+      "domain": "IcmpFiltering",
+      "headline": "This network blocks ping; the web works",
+      "severity": "Warn"
+    }
+  ],
+  "input": {
+    "diagnostics": [
+      {
+        "role": "gateway",
+        "stat": {
+          "baseline_ms": 3.0,
+          "jitter_ms": null,
+          "loss": 1.0,
+          "rtt_ms": null
+        },
+        "url": "icmp://gateway"
+      },
+      {
+        "role": "icmp-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 1.0,
+          "rtt_ms": null
+        },
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "role": "https-ip4",
+        "stat": {
+          "baseline_ms": 14.0,
+          "jitter_ms": null,
+          "loss": 0.0,
+          "rtt_ms": 14.0
+        },
+        "url": "https://1.1.1.1/"
+      }
+    ]
+  },
+  "name": "gateway-silent-ping-filtered"
+}

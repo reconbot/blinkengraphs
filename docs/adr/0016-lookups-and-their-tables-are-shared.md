@@ -6,7 +6,7 @@ So the rules are `rules/lookups.md`, `domain.md`, `email.md` and `services.md`; 
 
 - **Tables here, not in an app.** A provider is added once, by a pull request here, and each app takes it with its next spec version. That is slower than an edit in one app, and it is what keeps two apps from naming the same host differently.
 - **A table holds what a mark means; the rule says how to match it.** No table holds a regular expression except Recog's, whose cost each app has to bound.
-- **Recog is copied here with its license**, made by `lookups/recog/update.py` from commit `f1191e2`. This repo holds no email addresses, so the script leaves out the three patterns and six examples that contain one: an OpenSSH of 2001, and two devices' sign-in pages.
+- **Recog is copied here with its license**, made by `lookups/recog/update.py` from commit `f1191e2`, and so is the RFC 7208 test suite, with its own. Both hold email addresses that their authors published, so the check that keeps addresses out of this repo passes over those two directories.
 - **Where a table may come from.** Our own rules, written from a product's documentation or from what a site made with it sends. Nothing is copied from Nmap, Wappalyzer, WhatWeb or what is made from them: their licenses would reach every app.
 - **Certificates and sockets stay each platform's.** Vectors say whether a chain holds, and don't test the platform's own reading of one.
 
