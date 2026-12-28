@@ -86,7 +86,7 @@
           },
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -112,7 +112,7 @@
           },
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]

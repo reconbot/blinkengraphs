@@ -28,7 +28,7 @@
       "network": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }
@@ -56,7 +56,7 @@
       "network": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }

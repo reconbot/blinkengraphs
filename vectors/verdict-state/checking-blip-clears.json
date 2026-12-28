@@ -10,7 +10,7 @@
         "verdict": [
           {
             "domain": "Paused",
-            "headline": "Resuming measurements",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -25,7 +25,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -33,7 +33,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "headline": "Your provider is losing 12% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }
@@ -47,7 +47,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -55,7 +55,7 @@
       "firing": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem",
+          "headline": "Your provider is losing 12% of packets",
           "rule": "isp-loss",
           "severity": "Warn"
         }

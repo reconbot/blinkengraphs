@@ -10,7 +10,7 @@
         "verdict": [
           {
             "domain": "Paused",
-            "headline": "Resuming measurements",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -24,7 +24,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -38,7 +38,7 @@
         "verdict": [
           {
             "domain": "CaptivePortal",
-            "headline": "Sign-in page is blocking the internet",
+            "headline": "This network wants you to sign in",
             "severity": "Warn"
           }
         ]
@@ -46,7 +46,7 @@
       "firing": [
         {
           "domain": "CaptivePortal",
-          "headline": "Sign-in page is blocking the internet",
+          "headline": "This network wants you to sign in",
           "rule": "captive-portal",
           "severity": "Warn"
         }

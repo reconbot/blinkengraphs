@@ -1,5 +1,5 @@
 {
-  "description": "Resuming measurements ends when the Pause does: it is never held beside results.",
+  "description": "The Paused state's Finding ends when the Pause does: it is never held beside results.",
   "hold_s": 15,
   "name": "resume-ends-with-the-pause",
   "steps": [
@@ -24,7 +24,7 @@
         "verdict": [
           {
             "domain": "Paused",
-            "headline": "Resuming measurements",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -38,7 +38,7 @@
         "verdict": [
           {
             "domain": "Paused",
-            "headline": "Resuming measurements",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]

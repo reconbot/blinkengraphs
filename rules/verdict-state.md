@@ -7,9 +7,9 @@ The Verdict is one state machine. It is in exactly one state, and only `Judged` 
 | State | Meaning | Verdict on the network |
 |---|---|---|
 | `Off` | Diagnostics is off | none, and none on the machine either |
-| `Paused` | In a Pause, its Settle Time or Wake Delay included ([`history.md`](history.md), "Pauses") | Ok `Paused` "Resuming measurements" |
+| `Paused` | In a Pause, its Settle Time or Wake Delay included ([`history.md`](history.md), "Pauses") | Ok `Paused` "Taking measurements" |
 | `Offline` | The OS reports no usable network path, or the adapter Diagnostics' `via` names is absent | Crit `Offline` "No network connection", or "{adapter} not connected" |
-| `Checking` | The path is up and nothing can be judged yet | Ok `Checking` "Checking the network" |
+| `Checking` | The path is up and nothing can be judged yet | Ok `Checking` "Taking measurements" |
 | `Judged` | The rules decide | the settled Findings ([`verdict.md`](verdict.md)), or "All clear" |
 
 `Paused` and `Checking` are not verdicts on anything: a platform draws them in `surface.text-weak`, never in `severity.ok` or with its mark.
@@ -45,7 +45,7 @@ Otherwise, from each state:
 
 One run can pass through `Checking` to `Judged`.
 
-A rule that fires in `Checking` waits `sustain_s` as it does in `Judged`, and `Checking` goes on until it shows or stops. Total loss right after a resume then reads "Checking the network" and then the fault, never "All clear" in between. Once `Judged`, a rule that starts to fire waits behind "All clear": it may be a blip in a network known to work.
+A rule that fires in `Checking` waits `sustain_s` as it does in `Judged`, and `Checking` goes on until it shows or stops. Total loss right after a resume then reads "Taking measurements" and then the fault, never "All clear" in between. Once `Judged`, a rule that starts to fire waits behind "All clear": it may be a blip in a network known to work.
 
 ## What shows
 

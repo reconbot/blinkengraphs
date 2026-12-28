@@ -3,7 +3,7 @@
   "expected": [
     {
       "domain": "CaptivePortal",
-      "headline": "Sign-in page is blocking the internet",
+      "headline": "This network wants you to sign in",
       "severity": "Warn"
     }
   ],

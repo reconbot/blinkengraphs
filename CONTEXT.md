@@ -47,7 +47,7 @@ One way of reaching the Chosen Target: Ping, Web, DNS or Port. Each is one Probe
 _Avoid_: service, test
 
 **Reference Host**:
-A host known to answer that shows whether the internet works, in place of the Chosen Target, whose own silence can't. One answering is enough.
+A host known to answer that shows whether the internet works. Two stand for each Internet member of Diagnostics, and one answering is enough. A Chosen Target is never one: its own silence can't say whose fault it is.
 _Avoid_: canary, control, fallback
 
 **Gateway**:
@@ -109,7 +109,7 @@ One rule-based conclusion: a Fault Domain, a severity, and a one-line headline.
 _Avoid_: alert, issue, problem
 
 **Verdict**:
-The current Findings after Settling, most severe first, drawn from the Diagnostics Probes by their roles; the top one is the headline, such as "Gateway OK, icmp://1.1.1.1 losing 12%: ISP problem".
+The current Findings after Settling, most severe first, drawn from the Diagnostics Probes by their roles; the top one is the headline, such as "Your provider is losing 12% of packets".
 _Avoid_: diagnosis, alert, insight
 
 **Answer**:

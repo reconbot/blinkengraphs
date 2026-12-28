@@ -3,12 +3,12 @@
   "expected": [
     {
       "domain": "Isp",
-      "headline": "icmp://1.1.1.1 losing 28%: ISP problem",
+      "headline": "Your provider is losing 28% of packets",
       "severity": "Crit"
     },
     {
       "domain": "Lan",
-      "headline": "Local network unstable: gateway losing 100%",
+      "headline": "Losing 100% of packets on the way to your router",
       "severity": "Warn"
     }
   ],

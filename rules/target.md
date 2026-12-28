@@ -44,9 +44,7 @@ The app starts on the first preset, then on the last target used. It remembers t
 
 ## Reference Hosts
 
-The internet is judged by hosts known to answer, never by the Chosen Target. For each Internet member that is on, the Reference Hosts are the presets marked `reference_host`, at the role's IP version and with its scheme, leaving out the Chosen Target at any of its addresses.
-
-They run in place of the member's own URL, on Diagnostics' `via` and at the member's interval. The Verdict reads one per role: the one with the least `loss`, the first of equals. The internet then works while any of them answers, and the rules in [`verdict.md`](verdict.md) are unchanged.
+The internet is judged by hosts known to answer, never by the Chosen Target ([`probe-group.md`](probe-group.md), "Reference Hosts"). With a Reference Host as the target, the other decides alone.
 
 ## How a check stands
 

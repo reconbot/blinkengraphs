@@ -2,7 +2,7 @@
   "expected": [
     {
       "domain": "Vpn",
-      "headline": "IPv6 broken; IPv4 works: VPN has no IPv6 route",
+      "headline": "Your VPN doesn't carry IPv6; IPv4 works",
       "severity": "Warn"
     }
   ],

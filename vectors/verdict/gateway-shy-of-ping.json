@@ -3,7 +3,7 @@
   "expected": [
     {
       "domain": "Lan",
-      "headline": "Local network unstable: gateway losing 30%",
+      "headline": "Losing 30% of packets on the way to your router",
       "severity": "Warn"
     }
   ],

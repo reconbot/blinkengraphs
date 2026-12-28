@@ -11,7 +11,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -19,7 +19,7 @@
       "firing": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }
@@ -34,7 +34,7 @@
         "verdict": [
           {
             "domain": "Lan",
-            "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+            "headline": "Your router isn't answering",
             "severity": "Crit"
           }
         ]
@@ -42,7 +42,7 @@
       "firing": [
         {
           "domain": "Lan",
-          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "headline": "Your router isn't answering",
           "rule": "gateway-unreachable",
           "severity": "Crit"
         }
@@ -55,7 +55,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]
@@ -69,7 +69,7 @@
         "verdict": [
           {
             "domain": "Checking",
-            "headline": "Checking the network",
+            "headline": "Taking measurements",
             "severity": "Ok"
           }
         ]

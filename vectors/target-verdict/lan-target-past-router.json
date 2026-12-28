@@ -28,7 +28,7 @@
       "network": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 30%: ISP problem",
+          "headline": "Your provider is losing 30% of packets",
           "rule": "isp-loss",
           "severity": "Crit"
         }
@@ -61,7 +61,7 @@
       "network": [
         {
           "domain": "Isp",
-          "headline": "Gateway OK, icmp://1.1.1.1 losing 30%: ISP problem",
+          "headline": "Your provider is losing 30% of packets",
           "rule": "isp-loss",
           "severity": "Crit"
         }
