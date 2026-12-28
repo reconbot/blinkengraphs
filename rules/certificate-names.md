@@ -6,6 +6,7 @@ It is part of what an app looks up about a domain ([`domain.md`](domain.md)), an
 
 - **A name here isn't proof that it is in use**, or that it has an address. A certificate can outlast its server.
 - **An absent name isn't proof that there is none.** The list isn't complete, and a wildcard hides the names it covers.
+- **A name can be known only by the day it was seen**, without its certificate. Its `created` is 0, its organization and issuer are empty, and `expires` is that day. It is shown as seen that day, never as expired. [`certificate-names-seen/`](../vectors/certificate-names-seen/search.json) searches some.
 - **More** names than were read is said, and never shown as the whole number.
 - A search that failed says so, and doesn't read as none.
 - The names and issuers are a stranger's text ([`lookups.md`](lookups.md), "A stranger writes the replies").

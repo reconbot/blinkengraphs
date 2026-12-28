@@ -1,0 +1,20 @@
+{
+  "description": "The list of indexes in this folder; search.json holds the search (rules/certificate-names.md).",
+  "indexes": [
+    {
+      "path": "indexes/day.ctn",
+      "names": 2,
+      "bytes": 84
+    },
+    {
+      "path": "indexes/recent.ctn",
+      "names": 2,
+      "bytes": 84
+    },
+    {
+      "path": "indexes/main.ctn",
+      "names": 1,
+      "bytes": 90
+    }
+  ]
+}
