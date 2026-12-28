@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.2.0](https://github.com/reconbot/blinkengraphs/compare/v16.1.0...v16.2.0) (2026-12-28)
+
+
+### Features
+
+* the hostnames that public certificates name under a domain ([#135](https://github.com/reconbot/blinkengraphs/issues/135)) ([a2416c5](https://github.com/reconbot/blinkengraphs/commit/a2416c5d2b10faf3a3614606141ff3f0ef247752))
+
 ## [16.1.0](https://github.com/reconbot/blinkengraphs/compare/v16.0.0...v16.1.0) (2026-12-28)
 
 
