@@ -43,7 +43,7 @@ The one Target a Check-up App, or a command line's Mode, is asked about: what th
 _Avoid_: destination, site, ping target
 
 **Mode**:
-The kind of question a computer's command line asks about the Chosen Target, named by its first word: check, ping, trace, domain, email, services or speed. It is the command line's counterpart of a view on the phone. Its other commands, such as status, are not Modes.
+The kind of question a computer's command line asks about the Chosen Target, named by its first word: check, ping, trace, domain, email, services or speed. It is the command line's counterpart of a view on the phone. Its other commands, such as probe, are not Modes.
 _Avoid_: subcommand, tool, view
 
 **Target Check**:

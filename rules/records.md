@@ -55,7 +55,7 @@ CSV columns: `record`, `at`, `probe`, `status`, `rtt_ms`, `reason`, `details`. T
 
 ## Verdict
 
-The Verdict shown ([`verdict.md`](verdict.md), after Settling), as one object: what a status command prints with `--json`, one line per refresh when it repeats.
+The Verdict shown ([`verdict.md`](verdict.md), after Settling), as one object. A command line's `check` record has the same `findings` ([`cli.md`](cli.md)).
 
 | Key | Value |
 |---|---|
@@ -63,7 +63,7 @@ The Verdict shown ([`verdict.md`](verdict.md), after Settling), as one object: w
 | `at` | When it was judged |
 | `findings` | The Findings in order, each with `rule` (its id; left out for All clear), `domain`, `severity` (`Ok`, `Warn` or `Crit`) and `headline`, as in the vectors |
 
-With Diagnostics off there is no Verdict: `findings` is empty. A status command may print more beside the Verdict; this record is the part every platform shares.
+With Diagnostics off there is no Verdict: `findings` is empty.
 
 ## Export Row
 

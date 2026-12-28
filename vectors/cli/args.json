@@ -460,5 +460,5 @@
       "expected": null
     }
   ],
-  "description": "The words after `blinkengraphs` and what they ask for (rules/cli.md, Arguments). `target` is the target's `text` (vectors/target/read.json); `options` holds only those given; `expected` null is a usage error. A platform's own commands aren't here."
+  "description": "The words after `blinkengraphs` and what they ask for (rules/cli.md, Arguments). `target` is the target's `text` (vectors/target/read.json); `options` holds only those given; `expected` null is a usage error. commands.json has the other commands."
 }

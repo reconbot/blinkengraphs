@@ -1,0 +1,288 @@
+{
+  "cases": [
+    {
+      "args": [
+        "ping",
+        "example.com",
+        "--every",
+        "0.5"
+      ],
+      "expected": {
+        "mode": "ping",
+        "options": {
+          "every_s": 0.5
+        },
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "trace",
+        "--every=5",
+        "example.com",
+        "--log",
+        "hops.csv"
+      ],
+      "expected": {
+        "mode": "trace",
+        "options": {
+          "every_s": 5,
+          "log": "hops.csv"
+        },
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "check",
+        "example.com",
+        "--every=5"
+      ],
+      "expected": {
+        "mode": "check",
+        "options": {
+          "every_s": 5
+        },
+        "target": "example.com"
+      }
+    },
+    {
+      "args": [
+        "probe"
+      ],
+      "expected": {
+        "mode": "probe",
+        "options": {},
+        "probes": []
+      }
+    },
+    {
+      "args": [
+        "probe",
+        "example.com",
+        "gateway"
+      ],
+      "expected": {
+        "mode": "probe",
+        "options": {},
+        "probes": [
+          "icmp://example.com",
+          "icmp://gateway"
+        ]
+      }
+    },
+    {
+      "args": [
+        "probe",
+        "tcp://Example.com:22",
+        "trace://1.1.1.1",
+        "--view",
+        "hops",
+        "--count",
+        "3"
+      ],
+      "expected": {
+        "mode": "probe",
+        "options": {
+          "count": 3,
+          "view": "hops"
+        },
+        "probes": [
+          "tcp://example.com:22",
+          "trace://1.1.1.1"
+        ]
+      }
+    },
+    {
+      "args": [
+        "probe",
+        "https://example.com/",
+        "--json",
+        "--every",
+        "2"
+      ],
+      "expected": {
+        "mode": "probe",
+        "options": {
+          "every_s": 2,
+          "json": true
+        },
+        "probes": [
+          "https://example.com/"
+        ]
+      }
+    },
+    {
+      "args": [
+        "help"
+      ],
+      "expected": {
+        "mode": "help",
+        "options": {}
+      }
+    },
+    {
+      "args": [
+        "--help"
+      ],
+      "expected": {
+        "mode": "help",
+        "options": {}
+      }
+    },
+    {
+      "args": [],
+      "expected": {
+        "mode": "help",
+        "options": {}
+      }
+    },
+    {
+      "args": [
+        "help",
+        "email"
+      ],
+      "expected": {
+        "mode": "help",
+        "options": {
+          "command": "email"
+        }
+      }
+    },
+    {
+      "args": [
+        "email",
+        "--help"
+      ],
+      "expected": {
+        "mode": "help",
+        "options": {
+          "command": "email"
+        }
+      }
+    },
+    {
+      "args": [
+        "version"
+      ],
+      "expected": {
+        "mode": "version",
+        "options": {}
+      }
+    },
+    {
+      "args": [
+        "--version"
+      ],
+      "expected": {
+        "mode": "version",
+        "options": {}
+      }
+    },
+    {
+      "args": [
+        "ping",
+        "example.com",
+        "--every",
+        "0.1"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "ping",
+        "example.com",
+        "--every",
+        "soon"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "probe",
+        "cpu://"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "probe",
+        "public://ip4"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "probe",
+        "example.com",
+        "-4"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "probe",
+        "--view",
+        "pie"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "ping",
+        "example.com",
+        "--view",
+        "hops"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "ping",
+        "example.com",
+        "--log"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "help",
+        "emial"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "status"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "watch"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "start"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "set",
+        "--theme.dark=dracula"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "export",
+        "-"
+      ],
+      "expected": null
+    }
+  ],
+  "description": "More words after `blinkengraphs` (rules/cli.md, Arguments): `probe`, `help`, `version`, pace and logs, and the commands that are gone. `probes` are normalized URLs, empty for the defaults."
+}
