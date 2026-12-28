@@ -1,0 +1,44 @@
+{
+  "description": "A link's scheme and port are the web check's, and add no TCP check",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping",
+        "url": "icmp://10.0.0.5"
+      },
+      {
+        "label": "HTTP",
+        "url": "http://10.0.0.5:8080/"
+      },
+      {
+        "label": "DNS",
+        "url": "dns://10.0.0.5"
+      }
+    ],
+    "diagnostics_via": "auto",
+    "reference_hosts": {
+      "https-ip4": [
+        "https://1.1.1.1/",
+        "https://8.8.8.8/"
+      ],
+      "https-ip6": [
+        "https://[2606:4700:4700::1111]/",
+        "https://[2001:4860:4860::8888]/"
+      ],
+      "icmp-ip4": [
+        "icmp://1.1.1.1",
+        "icmp://8.8.8.8"
+      ],
+      "icmp-ip6": [
+        "icmp://[2606:4700:4700::1111]",
+        "icmp://[2001:4860:4860::8888]"
+      ]
+    },
+    "traces": [
+      "trace://10.0.0.5"
+    ]
+  },
+  "name": "web-link",
+  "options": {},
+  "target": "http://10.0.0.5:8080/admin"
+}

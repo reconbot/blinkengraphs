@@ -1,0 +1,31 @@
+{
+  "description": "No network path",
+  "expected": {
+    "also": null,
+    "headline": "This TV isn't connected",
+    "reason": "It has no Wi-Fi or Ethernet connection.",
+    "severity": "Crit"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {},
+    "state": "Offline",
+    "target": "shop.example.com"
+  },
+  "name": "offline"
+}

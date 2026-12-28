@@ -1,0 +1,55 @@
+{
+  "description": "The router answers and nothing past it does",
+  "expected": {
+    "also": null,
+    "headline": "Your internet is down",
+    "reason": "Your Wi-Fi is fine: your router answers in 20 ms.\nNothing past it answers.",
+    "severity": "Crit"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "HTTPS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "Ping": {
+        "loss": 1,
+        "rtt_ms": null
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "https-ip6": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "icmp-ip4": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "icmp-ip6": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "shop.example.com"
+  },
+  "name": "internet-down"
+}

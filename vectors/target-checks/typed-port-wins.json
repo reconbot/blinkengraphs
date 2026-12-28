@@ -1,0 +1,59 @@
+{
+  "description": "The port typed with the target wins over the one in the options",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping IPv4",
+        "url": "icmp://nas?family=ip4"
+      },
+      {
+        "label": "Ping IPv6",
+        "url": "icmp://nas?family=ip6"
+      },
+      {
+        "label": "HTTPS IPv4",
+        "url": "https://nas/?family=ip4"
+      },
+      {
+        "label": "HTTPS IPv6",
+        "url": "https://nas/?family=ip6"
+      },
+      {
+        "label": "DNS",
+        "url": "dns://nas?family=ip4"
+      },
+      {
+        "label": "TCP 22",
+        "url": "tcp://nas:22?family=ip4"
+      }
+    ],
+    "diagnostics_via": "auto",
+    "reference_hosts": {
+      "https-ip4": [
+        "https://1.1.1.1/",
+        "https://8.8.8.8/"
+      ],
+      "https-ip6": [
+        "https://[2606:4700:4700::1111]/",
+        "https://[2001:4860:4860::8888]/"
+      ],
+      "icmp-ip4": [
+        "icmp://1.1.1.1",
+        "icmp://8.8.8.8"
+      ],
+      "icmp-ip6": [
+        "icmp://[2606:4700:4700::1111]",
+        "icmp://[2001:4860:4860::8888]"
+      ]
+    },
+    "traces": [
+      "trace://nas?family=ip4",
+      "trace://nas?family=ip6"
+    ]
+  },
+  "name": "typed-port-wins",
+  "options": {
+    "port": 80
+  },
+  "target": "nas:22"
+}

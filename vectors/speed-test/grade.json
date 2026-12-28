@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "down_mbps": 0.42,
+      "expected": {
+        "grade": "Too slow for HD video",
+        "slow": true,
+        "text": "0.4 Mbps"
+      }
+    },
+    {
+      "down_mbps": 3.14,
+      "expected": {
+        "grade": "Too slow for HD video",
+        "slow": true,
+        "text": "3.1 Mbps"
+      }
+    },
+    {
+      "down_mbps": 7.9,
+      "expected": {
+        "grade": "Too slow for HD video",
+        "slow": true,
+        "text": "7.9 Mbps"
+      }
+    },
+    {
+      "down_mbps": 8,
+      "expected": {
+        "grade": "Enough for HD video, not for 4K",
+        "slow": false,
+        "text": "8.0 Mbps"
+      }
+    },
+    {
+      "down_mbps": 9.96,
+      "expected": {
+        "grade": "Enough for HD video, not for 4K",
+        "slow": false,
+        "text": "10.0 Mbps"
+      }
+    },
+    {
+      "down_mbps": 14.9,
+      "expected": {
+        "grade": "Enough for HD video, not for 4K",
+        "slow": false,
+        "text": "15 Mbps"
+      }
+    },
+    {
+      "down_mbps": 15,
+      "expected": {
+        "grade": "Enough for 4K video",
+        "slow": false,
+        "text": "15 Mbps"
+      }
+    },
+    {
+      "down_mbps": 94.6,
+      "expected": {
+        "grade": "Enough for 4K video",
+        "slow": false,
+        "text": "95 Mbps"
+      }
+    }
+  ],
+  "description": "A download rate as it is graded and written",
+  "name": "grade"
+}

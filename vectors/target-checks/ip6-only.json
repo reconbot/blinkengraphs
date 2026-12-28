@@ -1,0 +1,38 @@
+{
+  "description": "Only IPv6 members and references run",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping",
+        "url": "icmp://example.com?family=ip6"
+      },
+      {
+        "label": "HTTPS",
+        "url": "https://example.com/?family=ip6"
+      },
+      {
+        "label": "DNS",
+        "url": "dns://example.com?family=ip6"
+      }
+    ],
+    "diagnostics_via": "auto",
+    "reference_hosts": {
+      "https-ip6": [
+        "https://[2606:4700:4700::1111]/",
+        "https://[2001:4860:4860::8888]/"
+      ],
+      "icmp-ip6": [
+        "icmp://[2606:4700:4700::1111]",
+        "icmp://[2001:4860:4860::8888]"
+      ]
+    },
+    "traces": [
+      "trace://example.com?family=ip6"
+    ]
+  },
+  "name": "ip6-only",
+  "options": {
+    "ip_version": "ip6"
+  },
+  "target": "example.com"
+}

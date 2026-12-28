@@ -1,0 +1,48 @@
+{
+  "description": "Nothing at the target has answered yet, so it is neither fine nor at fault",
+  "hold_s": 15,
+  "name": "waiting",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": "waiting",
+        "HTTPS": "waiting",
+        "Ping": "waiting"
+      },
+      "expected": {
+        "shows": "waiting"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 60,
+      "checks": {
+        "DNS": "waiting",
+        "HTTPS": "waiting",
+        "Ping": "waiting"
+      },
+      "expected": {
+        "shows": "waiting"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

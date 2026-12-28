@@ -1,0 +1,48 @@
+{
+  "description": "An address has one IP version, so no label names it",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping",
+        "url": "icmp://192.168.1.10"
+      },
+      {
+        "label": "HTTPS",
+        "url": "https://192.168.1.10/"
+      },
+      {
+        "label": "DNS",
+        "url": "dns://192.168.1.10"
+      },
+      {
+        "label": "TCP 22",
+        "url": "tcp://192.168.1.10:22"
+      }
+    ],
+    "diagnostics_via": "auto",
+    "reference_hosts": {
+      "https-ip4": [
+        "https://1.1.1.1/",
+        "https://8.8.8.8/"
+      ],
+      "https-ip6": [
+        "https://[2606:4700:4700::1111]/",
+        "https://[2001:4860:4860::8888]/"
+      ],
+      "icmp-ip4": [
+        "icmp://1.1.1.1",
+        "icmp://8.8.8.8"
+      ],
+      "icmp-ip6": [
+        "icmp://[2606:4700:4700::1111]",
+        "icmp://[2001:4860:4860::8888]"
+      ]
+    },
+    "traces": [
+      "trace://192.168.1.10"
+    ]
+  },
+  "name": "address",
+  "options": {},
+  "target": "192.168.1.10:22"
+}

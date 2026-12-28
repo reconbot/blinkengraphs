@@ -1,0 +1,55 @@
+{
+  "description": "A cable is not called Wi-Fi",
+  "expected": {
+    "also": null,
+    "headline": "Your Ethernet connection is dropping data",
+    "reason": "10% of what this TV sends to your router gets lost.\nEverything past the router suffers from it.",
+    "severity": "Warn"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0.1,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0.1,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0.1,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "ethernet",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0.1,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 0.1,
+        "rtt_ms": 20
+      },
+      "https-ip6": {
+        "loss": 0.1,
+        "rtt_ms": 20
+      },
+      "icmp-ip4": {
+        "loss": 0.1,
+        "rtt_ms": 20
+      },
+      "icmp-ip6": {
+        "loss": 0.1,
+        "rtt_ms": 20
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "shop.example.com"
+  },
+  "name": "ethernet-dropping"
+}

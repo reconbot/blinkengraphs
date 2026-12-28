@@ -1,0 +1,51 @@
+{
+  "description": "A check that sends nothing counts for nothing",
+  "hold_s": 15,
+  "name": "not-sent",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": "unresolved",
+        "HTTPS": "unresolved",
+        "Ping": "unresolved"
+      },
+      "expected": {
+        "shows": "waiting"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": "unreachable",
+        "HTTPS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping": "denied"
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

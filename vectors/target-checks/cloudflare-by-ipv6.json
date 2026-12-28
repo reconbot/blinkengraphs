@@ -1,0 +1,40 @@
+{
+  "description": "Its IPv6 address is the same host",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping",
+        "url": "icmp://[2606:4700:4700::1111]"
+      },
+      {
+        "label": "HTTPS",
+        "url": "https://[2606:4700:4700::1111]/"
+      },
+      {
+        "label": "DNS",
+        "url": "dns://[2606:4700:4700::1111]"
+      }
+    ],
+    "diagnostics_via": "auto",
+    "reference_hosts": {
+      "https-ip4": [
+        "https://8.8.8.8/"
+      ],
+      "https-ip6": [
+        "https://[2001:4860:4860::8888]/"
+      ],
+      "icmp-ip4": [
+        "icmp://8.8.8.8"
+      ],
+      "icmp-ip6": [
+        "icmp://[2001:4860:4860::8888]"
+      ]
+    },
+    "traces": [
+      "trace://[2606:4700:4700::1111]"
+    ]
+  },
+  "name": "cloudflare-by-ipv6",
+  "options": {},
+  "target": "2606:4700:4700::1111"
+}

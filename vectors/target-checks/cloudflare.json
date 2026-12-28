@@ -1,0 +1,49 @@
+{
+  "description": "A Reference Host as the target leaves the other to decide alone",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping IPv4",
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "label": "Ping IPv6",
+        "url": "icmp://[2606:4700:4700::1111]"
+      },
+      {
+        "label": "HTTPS IPv4",
+        "url": "https://1.1.1.1/"
+      },
+      {
+        "label": "HTTPS IPv6",
+        "url": "https://[2606:4700:4700::1111]/"
+      },
+      {
+        "label": "DNS",
+        "url": "dns://1.1.1.1"
+      }
+    ],
+    "diagnostics_via": "auto",
+    "reference_hosts": {
+      "https-ip4": [
+        "https://8.8.8.8/"
+      ],
+      "https-ip6": [
+        "https://[2001:4860:4860::8888]/"
+      ],
+      "icmp-ip4": [
+        "icmp://8.8.8.8"
+      ],
+      "icmp-ip6": [
+        "icmp://[2001:4860:4860::8888]"
+      ]
+    },
+    "traces": [
+      "trace://1.1.1.1",
+      "trace://[2606:4700:4700::1111]"
+    ]
+  },
+  "name": "cloudflare",
+  "options": {},
+  "target": "Cloudflare"
+}

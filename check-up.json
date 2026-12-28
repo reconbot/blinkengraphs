@@ -1,0 +1,29 @@
+{
+  "description": "What the check-up apps (phone, tablet, TV) share beyond defaults.json: rules/target.md, rules/speed-test.md and rules/network-view.md.",
+  "presets": [
+    { "name": "Cloudflare", "ip4": "1.1.1.1", "ip6": "2606:4700:4700::1111", "reference_host": true },
+    { "name": "Google", "ip4": "8.8.8.8", "ip6": "2001:4860:4860::8888", "reference_host": true },
+    { "name": "My router", "host": "gateway" }
+  ],
+  "options": {
+    "via": "auto",
+    "interval_ms": 1000,
+    "intervals_ms": [500, 1000, 5000, 30000],
+    "ip_version": "both"
+  },
+  "recent_targets": 8,
+  "graph_window_s": 60,
+  "graph_history_s": 900,
+  "speed_test": {
+    "down_url": "https://speed.cloudflare.com/__down?bytes=25000000",
+    "up_url": "https://speed.cloudflare.com/__up",
+    "seconds": 8,
+    "down_bytes": 200000000,
+    "up_bytes": 100000000,
+    "ramp_s": 2,
+    "hd_mbps": 8,
+    "uhd_mbps": 15,
+    "answers_for_s": 900,
+    "answer_held_s": 45
+  }
+}

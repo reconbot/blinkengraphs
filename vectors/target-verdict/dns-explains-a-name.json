@@ -1,0 +1,68 @@
+{
+  "description": "A target by name needs DNS, on the local network too",
+  "hold_s": 15,
+  "name": "dns-explains-a-name",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "network"
+      },
+      "network": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 100%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "network"
+      },
+      "network": [
+        {
+          "domain": "Dns",
+          "headline": "Your DNS server is losing 100%",
+          "rule": "dns",
+          "severity": "Warn"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "nas.local"
+}

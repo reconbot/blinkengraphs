@@ -1,0 +1,120 @@
+{
+  "description": "Any state but Judged resets the wait",
+  "hold_s": 15,
+  "name": "pause-resets",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "network"
+      },
+      "network": [],
+      "state": "Paused"
+    },
+    {
+      "at": 6,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "shop.example.com stopped answering",
+          "severity": "Crit"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

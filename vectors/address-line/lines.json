@@ -1,0 +1,131 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "note": null,
+        "text": "203.0.113.7"
+      },
+      "reading": {
+        "address": "203.0.113.7",
+        "asn": "64500",
+        "state": "agree"
+      },
+      "supported": true
+    },
+    {
+      "expected": {
+        "note": null,
+        "text": "Looking it up…"
+      },
+      "reading": null,
+      "supported": true
+    },
+    {
+      "expected": {
+        "note": null,
+        "text": "Couldn't get it"
+      },
+      "reading": {
+        "state": "none"
+      },
+      "supported": true
+    },
+    {
+      "expected": {
+        "note": null,
+        "text": "Not supported by this network"
+      },
+      "reading": {
+        "state": "none"
+      },
+      "supported": false
+    },
+    {
+      "expected": {
+        "note": null,
+        "text": "Not supported by this network"
+      },
+      "reading": null,
+      "supported": false
+    },
+    {
+      "expected": {
+        "note": null,
+        "text": "203.0.113.7"
+      },
+      "reading": {
+        "address": "203.0.113.7",
+        "source": "https",
+        "state": "single"
+      },
+      "supported": true
+    },
+    {
+      "expected": {
+        "note": "DNS lookups leave from 198.51.100.23.",
+        "text": "203.0.113.7"
+      },
+      "reading": {
+        "dns": "198.51.100.23",
+        "https": "203.0.113.7",
+        "state": "differ"
+      },
+      "supported": true
+    },
+    {
+      "expected": {
+        "note": "IPv4 sites see 192.0.2.44, shared by your provider.",
+        "text": "Not supported by this network"
+      },
+      "reading": {
+        "address": "192.0.2.44",
+        "state": "nat64"
+      },
+      "supported": false
+    },
+    {
+      "expected": {
+        "note": null,
+        "text": "Couldn't get it"
+      },
+      "reading": {
+        "address": "192.0.2.44",
+        "state": "nat64"
+      },
+      "supported": true
+    },
+    {
+      "blocked": "offline",
+      "expected": {
+        "note": null,
+        "text": "Offline"
+      },
+      "reading": null,
+      "supported": false
+    },
+    {
+      "blocked": "sign-in",
+      "expected": {
+        "note": null,
+        "text": "Known after you sign in"
+      },
+      "reading": null,
+      "supported": true
+    },
+    {
+      "blocked": "pinned",
+      "expected": {
+        "note": "Only while Connection in Advanced is Automatic.",
+        "text": "Not looked up"
+      },
+      "reading": {
+        "address": "203.0.113.7",
+        "asn": "64500",
+        "state": "agree"
+      },
+      "supported": true
+    }
+  ],
+  "description": "A Public Address reading, whether the OS says the network carries that IP version, and what holds the lookup back, as the line a person reads",
+  "name": "lines"
+}

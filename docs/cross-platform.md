@@ -53,9 +53,8 @@ Precedent for test vectors shared across languages: the JSON Schema Test Suite, 
   - `NSStatusItem` Meters.
   - Distributed outside the App Store, because the sandbox blocks the libproc Process Snapshot.
 - **iOS:**
-  - A foreground network diagnoser: latency, DNS, `NWPathMonitor` path, Hop Trace, and the network half of the Verdict.
+  - A Check-up App ([ADR 0014](adr/0014-check-up-apps-share-rules.md)): one Chosen Target, measured while the app is open, and the network half of the Verdict.
   - No system CPU or memory.
-  - Widgets refresh about every 5 minutes at most, so they show the last Verdict, not live graphs.
 
 ## Spec changes needed before a second platform
 

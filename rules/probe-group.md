@@ -35,6 +35,8 @@ Where a fixed-family member's host is a name, its URL carries that `family`; an 
 
 **Off.** Turning Diagnostics off stops every member, and there is no Verdict. The Verdict line reads "Diagnostics off", and anything colored by the Verdict draws uncolored.
 
+**In a Check-up App** the person edits no groups. The Chosen Target's checks are the one user group, and Reference Hosts stand in for the Internet members' URLs ([`target.md`](target.md)).
+
 ## Shared Probes
 
 One URL with one `via` is one measurement and one History series, whichever groups list it. Each group shows it with its own options. It runs at the shortest interval among the groups that list it and are on, with that interval's timeout.

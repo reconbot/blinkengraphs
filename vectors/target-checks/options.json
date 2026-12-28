@@ -1,0 +1,44 @@
+{
+  "description": "A connection, one IP version, a check off and a port; the interval changes no URL",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping",
+        "url": "icmp://example.com?family=ip4&via=Cellular"
+      },
+      {
+        "label": "HTTPS",
+        "url": "https://example.com/?family=ip4&via=Cellular"
+      },
+      {
+        "label": "TCP 22",
+        "url": "tcp://example.com:22?family=ip4&via=Cellular"
+      }
+    ],
+    "diagnostics_via": "Cellular",
+    "reference_hosts": {
+      "https-ip4": [
+        "https://1.1.1.1/",
+        "https://8.8.8.8/"
+      ],
+      "icmp-ip4": [
+        "icmp://1.1.1.1",
+        "icmp://8.8.8.8"
+      ]
+    },
+    "traces": [
+      "trace://example.com?family=ip4&via=Cellular"
+    ]
+  },
+  "name": "options",
+  "options": {
+    "interval_ms": 5000,
+    "ip_version": "ip4",
+    "off": [
+      "dns"
+    ],
+    "port": 22,
+    "via": "Cellular"
+  },
+  "target": "example.com"
+}

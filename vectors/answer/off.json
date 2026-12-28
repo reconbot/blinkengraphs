@@ -1,0 +1,31 @@
+{
+  "description": "Diagnostics is off",
+  "expected": {
+    "also": null,
+    "headline": "Diagnostics is off",
+    "reason": "Without it the app can't tell where a fault is.",
+    "severity": null
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {},
+    "state": "Off",
+    "target": "shop.example.com"
+  },
+  "name": "off"
+}

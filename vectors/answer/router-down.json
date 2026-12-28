@@ -1,0 +1,55 @@
+{
+  "description": "Nothing answers, the router included",
+  "expected": {
+    "also": null,
+    "headline": "Your Wi-Fi isn't working",
+    "reason": "This TV can't reach your router, so it can't reach anything else.",
+    "severity": "Crit"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "HTTPS": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "Ping": {
+        "loss": 1,
+        "rtt_ms": null
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "https-ip4": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "https-ip6": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "icmp-ip4": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "icmp-ip6": {
+        "loss": 1,
+        "rtt_ms": null
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "shop.example.com"
+  },
+  "name": "router-down"
+}

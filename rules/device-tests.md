@@ -1,17 +1,17 @@
 # Device Tests
 
-A mode on every platform that records what the app meets in real use, so a developer can find bugs and check assumptions no simulator or CI shows: settle times, lifecycle order, what the OS allows. The person running it does as little as possible: one tap to start, one to copy the report.
+A mode on every Monitor App that records what the app meets in real use, so a developer can find bugs and check assumptions no simulator or CI shows: settle times, lifecycle order, what the OS allows. The person running it does as little as possible: one tap to start, one to copy the report.
 
 ## Start and stop
 
 - **Start:** one control in Settings, labeled "Device tests". It shows the platform's instructions, then starts recording with one more tap. The instructions are numbered steps in plain words, each something the person does in ordinary use ("Lock the phone once"), ending with how to copy the report.
-- **While recording:** the Network View or Panel shows that Device Tests are on, with Copy report and Stop beside it. Recording survives a relaunch until stopped.
+- **While recording:** the Panel shows that Device Tests are on, with Copy report and Stop beside it. Recording survives a relaunch until stopped.
 - **Stop:** one tap. The log stays until the next start, so a report can still be copied.
 - A platform may change behavior while recording to measure it, such as a Settle Time of 0 to see the network wake. The instructions say so, and the report header names each change.
 
 ## Report
 
-Copied as plain text with one tap, from the Device Tests control and from the Network View's report menu ([`network-view.md`](network-view.md), "Report").
+Copied as plain text with one tap. A Check-up App has no Device Tests: its one report ([`network-view.md`](network-view.md), "Report") carries what a developer needs, because people couldn't tell which of several to send.
 
 ```
 blinkengraphs device test report

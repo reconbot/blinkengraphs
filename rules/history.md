@@ -4,6 +4,8 @@ How results are timed, kept, summarised and drawn, so the same measurements give
 
 A *key* is one series of one Probe on one Link, named `<url>#<series>`: `cpu://#busy`, `icmp://1.1.1.1#latency`. A network Probe has the one key `<url>#latency`, whose Rows count its losses too, so its `loss` series is drawn from the same key ([`graph-aggregate.md`](graph-aggregate.md)). `disk://all` has a key per disk and Metric, `disk://all#<id>/busy`. Times are Unix seconds. `g = ⌈timeout_ms / 1000⌉ + 1` seconds, with the Probe's `timeout_ms`, is how long after its `at` a result can still arrive.
 
+A Check-up App keeps results in memory only and shows them over its own span ([`network-view.md`](network-view.md)); Rounds, Pauses and Link settle below hold for it, Raw's disk writes, Archives and Graph ranges don't.
+
 ## Rounds
 
 Each Probe runs in Rounds at its own fixed rate: Round *k* starts at `start + k × interval`, however long earlier Rounds took. A Round that comes due while the previous one is still running starts when that one ends. Rounds it missed are skipped, not queued.

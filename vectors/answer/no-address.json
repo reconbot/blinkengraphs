@@ -1,0 +1,46 @@
+{
+  "description": "The name does not resolve",
+  "expected": {
+    "also": null,
+    "headline": "No address found for shop.example.com",
+    "reason": "Your internet is fine. Check the name.",
+    "severity": null
+  },
+  "input": {
+    "checks": {
+      "DNS": "unresolved",
+      "HTTPS": "unresolved",
+      "Ping": "unresolved"
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip4": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "icmp-ip6": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "shop.example.com"
+  },
+  "name": "no-address"
+}

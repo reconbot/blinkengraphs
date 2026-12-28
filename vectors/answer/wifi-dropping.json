@@ -1,0 +1,55 @@
+{
+  "description": "The Verdict's worst Finding may name the ISP, but the loss on the way to the router explains it",
+  "expected": {
+    "also": null,
+    "headline": "Your Wi-Fi is dropping data",
+    "reason": "28% of what this TV sends to your router gets lost.\nEverything past the router suffers from it.",
+    "severity": "Crit"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0.28,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "https-ip6": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "icmp-ip4": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "icmp-ip6": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "target": "shop.example.com"
+  },
+  "name": "wifi-dropping"
+}

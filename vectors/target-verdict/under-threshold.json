@@ -1,0 +1,66 @@
+{
+  "description": "Under 5% is fine",
+  "hold_s": 15,
+  "name": "under-threshold",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0.04,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0.04,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "HTTPS": {
+          "loss": 0.04,
+          "rtt_ms": 20
+        },
+        "Ping": {
+          "loss": 0.04,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "shop.example.com"
+}

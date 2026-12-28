@@ -1,0 +1,67 @@
+{
+  "description": "Nothing over IPv4 has answered, so it cannot be called fine",
+  "hold_s": 15,
+  "name": "other-version-silent",
+  "options": {},
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": "waiting",
+        "HTTPS IPv4": "waiting",
+        "HTTPS IPv6": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping IPv4": "waiting",
+        "Ping IPv6": {
+          "loss": 0.07,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "shows": "fine"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": "waiting",
+        "HTTPS IPv4": "waiting",
+        "HTTPS IPv6": {
+          "loss": 0,
+          "rtt_ms": 20
+        },
+        "Ping IPv4": "waiting",
+        "Ping IPv6": {
+          "loss": 0.07,
+          "rtt_ms": 20
+        }
+      },
+      "expected": {
+        "finding": {
+          "domain": "Remote",
+          "headline": "Cloudflare is losing 7% of Ping IPv6",
+          "severity": "Warn"
+        },
+        "shows": "fault"
+      },
+      "network": [
+        {
+          "domain": "Clear",
+          "headline": "All clear",
+          "severity": "Ok"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "Cloudflare"
+}

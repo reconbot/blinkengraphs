@@ -1,0 +1,390 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "host": "example.com",
+        "local": false,
+        "name": "example.com",
+        "port": null,
+        "scheme": null,
+        "text": "example.com"
+      },
+      "text": "example.com"
+    },
+    {
+      "expected": {
+        "host": "example.com",
+        "local": false,
+        "name": "example.com",
+        "port": null,
+        "scheme": null,
+        "text": "example.com"
+      },
+      "text": " Example.COM. "
+    },
+    {
+      "expected": {
+        "host": "shop.example.com",
+        "local": false,
+        "name": "shop.example.com",
+        "port": null,
+        "scheme": null,
+        "text": "shop.example.com"
+      },
+      "text": "https://shop.example.com/cart?id=4#top"
+    },
+    {
+      "expected": {
+        "host": "nas",
+        "local": true,
+        "name": "nas",
+        "port": 8443,
+        "scheme": "https",
+        "text": "https://nas:8443"
+      },
+      "text": "https://user:pw@nas:8443/x"
+    },
+    {
+      "expected": {
+        "host": "nas.local",
+        "local": true,
+        "name": "nas.local",
+        "port": 8080,
+        "scheme": "http",
+        "text": "http://nas.local:8080"
+      },
+      "text": "http://nas.local:8080"
+    },
+    {
+      "expected": {
+        "host": "example.com",
+        "local": false,
+        "name": "example.com",
+        "port": null,
+        "scheme": "http",
+        "text": "http://example.com"
+      },
+      "text": "http://example.com/"
+    },
+    {
+      "expected": {
+        "host": "example.com",
+        "local": false,
+        "name": "example.com",
+        "port": null,
+        "scheme": "http",
+        "text": "http://example.com"
+      },
+      "text": "http://example.com:80/"
+    },
+    {
+      "expected": {
+        "host": "example.com",
+        "local": false,
+        "name": "example.com",
+        "port": null,
+        "scheme": null,
+        "text": "example.com"
+      },
+      "text": "https://example.com:443/"
+    },
+    {
+      "expected": {
+        "host": "nas",
+        "local": true,
+        "name": "nas",
+        "port": 22,
+        "scheme": null,
+        "text": "nas:22"
+      },
+      "text": "nas:22"
+    },
+    {
+      "expected": {
+        "host": "nas",
+        "local": true,
+        "name": "nas",
+        "port": 22,
+        "scheme": null,
+        "text": "nas:22"
+      },
+      "text": "ssh://git@nas:22"
+    },
+    {
+      "expected": {
+        "host": "example.com",
+        "local": false,
+        "name": "example.com",
+        "port": null,
+        "scheme": null,
+        "text": "example.com"
+      },
+      "text": "example.com/path"
+    },
+    {
+      "expected": {
+        "host": "192.168.1.10",
+        "local": true,
+        "name": "192.168.1.10",
+        "port": null,
+        "scheme": null,
+        "text": "192.168.1.10"
+      },
+      "text": "192.168.1.10"
+    },
+    {
+      "expected": {
+        "host": "192.168.1.10",
+        "local": true,
+        "name": "192.168.1.10",
+        "port": 53,
+        "scheme": null,
+        "text": "192.168.1.10:53"
+      },
+      "text": "192.168.1.10:53"
+    },
+    {
+      "expected": {
+        "host": "172.16.0.1",
+        "local": true,
+        "name": "172.16.0.1",
+        "port": null,
+        "scheme": null,
+        "text": "172.16.0.1"
+      },
+      "text": "172.16.0.1"
+    },
+    {
+      "expected": {
+        "host": "172.32.0.1",
+        "local": false,
+        "name": "172.32.0.1",
+        "port": null,
+        "scheme": null,
+        "text": "172.32.0.1"
+      },
+      "text": "172.32.0.1"
+    },
+    {
+      "expected": {
+        "host": "169.254.1.1",
+        "local": true,
+        "name": "169.254.1.1",
+        "port": null,
+        "scheme": null,
+        "text": "169.254.1.1"
+      },
+      "text": "169.254.1.1"
+    },
+    {
+      "expected": {
+        "host": "100.64.0.1",
+        "local": false,
+        "name": "100.64.0.1",
+        "port": null,
+        "scheme": null,
+        "text": "100.64.0.1"
+      },
+      "text": "100.64.0.1"
+    },
+    {
+      "expected": {
+        "host": "2001:db8::1",
+        "local": false,
+        "name": "2001:db8::1",
+        "port": null,
+        "scheme": null,
+        "text": "2001:db8::1"
+      },
+      "text": "2001:DB8::1"
+    },
+    {
+      "expected": {
+        "host": "2001:db8::1",
+        "local": false,
+        "name": "2001:db8::1",
+        "port": null,
+        "scheme": null,
+        "text": "2001:db8::1"
+      },
+      "text": "[2001:db8::1]"
+    },
+    {
+      "expected": {
+        "host": "2001:db8::1",
+        "local": false,
+        "name": "2001:db8::1",
+        "port": 22,
+        "scheme": null,
+        "text": "[2001:db8::1]:22"
+      },
+      "text": "[2001:db8::1]:22"
+    },
+    {
+      "expected": {
+        "host": "2001:db8::1",
+        "local": false,
+        "name": "2001:db8::1",
+        "port": 8443,
+        "scheme": "https",
+        "text": "https://[2001:db8::1]:8443"
+      },
+      "text": "https://[2001:db8::1]:8443/"
+    },
+    {
+      "expected": {
+        "host": "fd00::1",
+        "local": true,
+        "name": "fd00::1",
+        "port": null,
+        "scheme": null,
+        "text": "fd00::1"
+      },
+      "text": "fd00::1"
+    },
+    {
+      "expected": {
+        "host": "fe80::1",
+        "local": true,
+        "name": "fe80::1",
+        "port": null,
+        "scheme": null,
+        "text": "fe80::1"
+      },
+      "text": "fe80::1"
+    },
+    {
+      "expected": {
+        "host": "1.1.1.1",
+        "local": false,
+        "name": "Cloudflare",
+        "port": null,
+        "scheme": null,
+        "text": "Cloudflare"
+      },
+      "text": "cloudflare"
+    },
+    {
+      "expected": {
+        "host": "1.1.1.1",
+        "local": false,
+        "name": "Cloudflare",
+        "port": null,
+        "scheme": null,
+        "text": "Cloudflare"
+      },
+      "text": "1.1.1.1"
+    },
+    {
+      "expected": {
+        "host": "2606:4700:4700::1111",
+        "local": false,
+        "name": "Cloudflare",
+        "port": null,
+        "scheme": null,
+        "text": "2606:4700:4700::1111"
+      },
+      "text": "2606:4700:4700::1111"
+    },
+    {
+      "expected": {
+        "host": "1.0.0.1",
+        "local": false,
+        "name": "1.0.0.1",
+        "port": null,
+        "scheme": null,
+        "text": "1.0.0.1"
+      },
+      "text": "1.0.0.1"
+    },
+    {
+      "expected": {
+        "host": "8.8.8.8",
+        "local": false,
+        "name": "Google",
+        "port": null,
+        "scheme": null,
+        "text": "Google"
+      },
+      "text": "Google"
+    },
+    {
+      "expected": {
+        "host": "gateway",
+        "local": true,
+        "name": "My router",
+        "port": null,
+        "scheme": null,
+        "text": "My router"
+      },
+      "text": "my router"
+    },
+    {
+      "expected": {
+        "host": "gateway",
+        "local": true,
+        "name": "My router",
+        "port": null,
+        "scheme": null,
+        "text": "My router"
+      },
+      "text": "gateway"
+    },
+    {
+      "expected": {
+        "host": "printer.lan",
+        "local": true,
+        "name": "printer.lan",
+        "port": null,
+        "scheme": null,
+        "text": "printer.lan"
+      },
+      "text": "printer.lan"
+    },
+    {
+      "expected": {
+        "host": "host.home.arpa",
+        "local": true,
+        "name": "host.home.arpa",
+        "port": null,
+        "scheme": null,
+        "text": "host.home.arpa"
+      },
+      "text": "host.home.arpa"
+    },
+    {
+      "expected": null,
+      "text": ""
+    },
+    {
+      "expected": null,
+      "text": "  "
+    },
+    {
+      "expected": null,
+      "text": "https://"
+    },
+    {
+      "expected": null,
+      "text": "two words"
+    },
+    {
+      "expected": null,
+      "text": "1.2.3"
+    },
+    {
+      "expected": null,
+      "text": "nas:99999"
+    },
+    {
+      "expected": null,
+      "text": "system"
+    },
+    {
+      "expected": null,
+      "text": "a..b"
+    }
+  ],
+  "description": "What a person types or pastes, as a Chosen Target; null is refused",
+  "name": "read"
+}

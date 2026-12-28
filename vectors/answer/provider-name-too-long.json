@@ -1,0 +1,56 @@
+{
+  "description": "A name over 40 letters is left out: a registry wrote it",
+  "expected": {
+    "also": null,
+    "headline": "Your internet provider is losing data",
+    "reason": "Your Wi-Fi is fine: your router answers in 20 ms.\nThe loss starts past it.",
+    "severity": "Crit"
+  },
+  "input": {
+    "checks": {
+      "DNS": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "HTTPS": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "Ping": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      }
+    },
+    "connection": "wifi",
+    "device": "TV",
+    "diagnostics": {
+      "gateway": {
+        "loss": 0,
+        "rtt_ms": 20
+      },
+      "https-ip4": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "https-ip6": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "icmp-ip4": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "icmp-ip6": {
+        "loss": 0.3,
+        "rtt_ms": 20
+      },
+      "system-dns": {
+        "loss": 0,
+        "rtt_ms": 20
+      }
+    },
+    "provider": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "target": "shop.example.com"
+  },
+  "name": "provider-name-too-long"
+}

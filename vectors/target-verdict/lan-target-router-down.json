@@ -1,0 +1,68 @@
+{
+  "description": "A fault at the router does",
+  "hold_s": 15,
+  "name": "lan-target-router-down",
+  "options": {
+    "ip_version": "ip4"
+  },
+  "steps": [
+    {
+      "at": 0,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "network"
+      },
+      "network": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "checks": {
+        "DNS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "HTTPS": {
+          "loss": 1,
+          "rtt_ms": null
+        },
+        "Ping": {
+          "loss": 1,
+          "rtt_ms": null
+        }
+      },
+      "expected": {
+        "shows": "network"
+      },
+      "network": [
+        {
+          "domain": "Lan",
+          "headline": "Gateway unreachable: Wi-Fi or LAN problem",
+          "rule": "gateway-unreachable",
+          "severity": "Crit"
+        }
+      ]
+    }
+  ],
+  "sustain_s": 5,
+  "target": "nas.local"
+}
