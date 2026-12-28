@@ -73,6 +73,7 @@ STYLE_RANGES = {
     "line-width": (0.5, 4),
     "fill-opacity": (0, 1),
     "glow": (0, 12),
+    "text-glow": (0, 12),
     "corner-radius": (0, 16),
     "border-width": (0, 3),
 }

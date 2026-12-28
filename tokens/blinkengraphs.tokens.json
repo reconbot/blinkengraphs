@@ -101,6 +101,11 @@
       "$value": 0,
       "$description": "Blur radius of a glow in the line's own color, in points; 0 for none."
     },
+    "text-glow": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Blur radius of a glow around text in its own color, in points; 0 for none."
+    },
     "corner-radius": {
       "$type": "number",
       "$value": 6,
