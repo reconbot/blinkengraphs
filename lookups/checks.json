@@ -44,5 +44,6 @@
     { "mx": [".mail.protection.outlook.com", ".mx.microsoft"], "host": "smtp.office365.com", "ports": [587] },
     { "mx": [".google.com", ".googlemail.com"], "host": "smtp.gmail.com", "ports": [465, 587] }
   ],
-  "port_25_control": "route1.mx.cloudflare.net"
+  "port_25_control": "route1.mx.cloudflare.net",
+  "certificate_names": { "url": "https://d37sbxc5x7y74r.cloudfront.net/", "blocks": 16 }
 }

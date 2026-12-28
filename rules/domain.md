@@ -66,6 +66,10 @@ What the site was made with, from its front page ([`built-with.json`](../vectors
 - **Of two findings of one product**, a sure one beats a likely one, and then one with a version beats one without.
 - **Reading time grows only with the page's length.** A sign is plain text with at most one wildcard, which looks no more than 64 bytes ahead.
 
+## Certificate names
+
+Hostnames under the zone that public certificates name: [`certificate-names.md`](certificate-names.md).
+
 ## The internet provider
 
 What a person calls the network behind a Public Address, on every Check-up App ([`internet-provider.json`](../vectors/lookups/internet-provider.json)). [`lookups/internet-providers.json`](../lookups/internet-providers.json) names the common ones by AS number, because registries don't: AS701 is "Verizon Business". Any other number is asked about once over RDAP, and loses its company form, unless that is all there is. The registry gets the number and never the address. A Link keeps its provider's name while it is down.
