@@ -1,5 +1,16 @@
 # Changelog
 
+## [18.0.0](https://github.com/reconbot/blinkengraphs/compare/v17.0.1...v18.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* addresses from one pool are not a difference between resolvers ([#151](https://github.com/reconbot/blinkengraphs/issues/151))
+
+### Features
+
+* addresses from one pool are not a difference between resolvers ([#151](https://github.com/reconbot/blinkengraphs/issues/151)) ([c596dee](https://github.com/reconbot/blinkengraphs/commit/c596dee1a50c294071f4b695229bd04aa78e346d))
+
 ## [17.0.1](https://github.com/reconbot/blinkengraphs/compare/v17.0.0...v17.0.1) (2026-12-28)
 
 
