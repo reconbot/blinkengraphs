@@ -494,6 +494,870 @@
         "ns1.a.test",
         "ns2.a.test"
       ]
+    },
+    {
+      "expected" : [
+        {
+          "outcome" : "pool",
+          "resolver" : "Cloudflare"
+        },
+        {
+          "outcome" : "pool",
+          "resolver" : "Google"
+        }
+      ],
+      "host" : "a.test",
+      "name" : "other addresses of one pool",
+      "replies" : {
+        "1.1.1.1" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.2"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.1"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "AAAA",
+                "value" : "2001:db8:20e9:400::1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "AAAA",
+                "value" : "2001:db8:20e9:f000::1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "AAAA",
+                "value" : "2001:db8:20e9:5200::1"
+              }
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.7"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.8"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "AAAA",
+                "value" : "2001:db8:20e9:9a00::1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "AAAA",
+                "value" : "2001:db8:20e9:da00::1"
+              }
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "ns.a.test" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.2"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "AAAA",
+                "value" : "2001:db8:20e9:5a00::1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "AAAA",
+                "value" : "2001:db8:20e9:8600::1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "AAAA",
+                "value" : "2001:db8:20e9:da00::1"
+              }
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "servers" : [
+        "ns.a.test"
+      ]
+    },
+    {
+      "expected" : [
+        {
+          "differences" : [
+            {
+              "resolver" : [
+                "old"
+              ],
+              "servers" : [
+                "new"
+              ],
+              "ttl" : 60,
+              "type" : "TXT"
+            }
+          ],
+          "outcome" : "different",
+          "resolver" : "Cloudflare"
+        },
+        {
+          "outcome" : "same",
+          "resolver" : "Google"
+        }
+      ],
+      "host" : "a.test",
+      "name" : "a pool hides no other difference",
+      "replies" : {
+        "1.1.1.1" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.3"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.4"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "TXT",
+                "value" : "old"
+              }
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.2"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "TXT",
+                "value" : "new"
+              }
+            ]
+          }
+        },
+        "ns.a.test" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.2"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "TXT",
+                "value" : "new"
+              }
+            ]
+          }
+        }
+      },
+      "servers" : [
+        "ns.a.test"
+      ]
+    },
+    {
+      "expected" : [
+        {
+          "differences" : [
+            {
+              "resolver" : [
+                "192.0.2.9"
+              ],
+              "servers" : [
+                "192.0.2.1"
+              ],
+              "ttl" : 60,
+              "type" : "A"
+            }
+          ],
+          "outcome" : "different",
+          "resolver" : "Cloudflare"
+        },
+        {
+          "differences" : [
+            {
+              "resolver" : [
+                "192.0.2.1",
+                "192.0.2.9"
+              ],
+              "servers" : [
+                "192.0.2.1"
+              ],
+              "ttl" : 60,
+              "type" : "A"
+            }
+          ],
+          "outcome" : "different",
+          "resolver" : "Google"
+        }
+      ],
+      "host" : "a.test",
+      "name" : "one address isn't a pool",
+      "replies" : {
+        "1.1.1.1" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.9"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.9"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "ns.a.test" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.1"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "servers" : [
+        "ns.a.test"
+      ]
+    },
+    {
+      "expected" : [
+        {
+          "differences" : [
+            {
+              "resolver" : [
+                "198.51.100.1",
+                "198.51.100.2"
+              ],
+              "servers" : [
+                "192.0.2.1",
+                "192.0.2.2"
+              ],
+              "ttl" : 60,
+              "type" : "A"
+            }
+          ],
+          "outcome" : "different",
+          "resolver" : "Cloudflare"
+        },
+        {
+          "differences" : [
+            {
+              "resolver" : [
+                "192.0.2.1",
+                "198.51.100.1"
+              ],
+              "servers" : [
+                "192.0.2.1",
+                "192.0.2.2"
+              ],
+              "ttl" : 60,
+              "type" : "A"
+            }
+          ],
+          "outcome" : "different",
+          "resolver" : "Google"
+        }
+      ],
+      "host" : "a.test",
+      "name" : "addresses of another network",
+      "replies" : {
+        "1.1.1.1" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "198.51.100.1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "198.51.100.2"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "198.51.100.1"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "ns.a.test" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.2"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "servers" : [
+        "ns.a.test"
+      ]
+    },
+    {
+      "expected" : [
+        {
+          "differences" : [
+            {
+              "resolver" : [
+                "192.0.2.3",
+                "192.0.2.4"
+              ],
+              "servers" : [
+                "192.0.2.1",
+                "192.0.2.2",
+                "198.51.100.1"
+              ],
+              "ttl" : 60,
+              "type" : "A"
+            }
+          ],
+          "outcome" : "different",
+          "resolver" : "Cloudflare"
+        },
+        {
+          "outcome" : "pool",
+          "resolver" : "Google"
+        }
+      ],
+      "host" : "a.test",
+      "name" : "a network the resolver doesn't know yet",
+      "replies" : {
+        "1.1.1.1" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.3"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.4"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "8.8.8.8" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.3"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "198.51.100.7"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : false,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        },
+        "ns.a.test" : {
+          "A" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.1"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "192.0.2.2"
+              },
+              {
+                "ttl" : 60,
+                "type" : "A",
+                "value" : "198.51.100.1"
+              }
+            ]
+          },
+          "AAAA" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "MX" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          },
+          "TXT" : {
+            "authentic" : false,
+            "authoritative" : true,
+            "code" : 0,
+            "records" : [
+
+            ]
+          }
+        }
+      },
+      "servers" : [
+        "ns.a.test"
+      ]
     }
   ],
   "description" : "Whether each public resolver gives what the domain's own name servers do. `replies`: by server and type, all of them records of the name itself; a server that isn't there says nothing. `expected` is null when no name server answers for the zone."
