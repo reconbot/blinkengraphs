@@ -30,6 +30,8 @@ Names are compared in lower case without a closing dot. A question goes to the s
 
 **The domain of a name** ([`zone.json`](../vectors/lookups/zone.json)) is the nearest name at or above it that is a DNS zone: ask for the SOA of the name, then of each name above, stopping before the top-level domain. An SOA counts only when it is of the name asked, because an alias answers with its destination's. Silence ends the search as unanswered.
 
+**The domain above a name** ([`domain-above.json`](../vectors/lookups/domain-above.json)) is the domain of the name without its first label, found the same way, so a subdomain that is a zone of its own still has one. There is none where that is a registry's ending: `co`, `com`, `net`, `org`, `ac` or `gov` before a two-letter one. An unanswered search counts as none here, since it only withholds a button.
+
 **TXT sets are read whole** ([`whole-texts.json`](../vectors/lookups/whole-texts.json)). A resolver on the way may cut a long set to one datagram without marking it cut, or drop it. So a TXT question also goes over TCP to two of the closest zone's name servers, and their set replaces the resolver's when it holds everything the resolver's does. Otherwise the resolver's stands: a network can answer for a domain itself. Once the servers have answered, the resolver gets one second more. Names that hold one record (`_dmarc.`, `_mta-sts.`, `_smtp._tls.` and any `._domainkey.`) go to the resolver alone.
 
 ## A stranger writes the replies

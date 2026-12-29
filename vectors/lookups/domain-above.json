@@ -1,0 +1,247 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "com" : {
+          "SOA" : [
+            {
+              "name" : "com",
+              "value" : "ns.com 1"
+            }
+          ]
+        },
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : "example.com",
+      "host" : "www.example.com",
+      "name" : "a name in the domain"
+    },
+    {
+      "dns" : {
+        "com" : {
+          "SOA" : [
+            {
+              "name" : "com",
+              "value" : "ns.com 1"
+            }
+          ]
+        },
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : "example.com",
+      "host" : "WWW.a.example.com.",
+      "name" : "several labels down"
+    },
+    {
+      "dns" : {
+        "com" : {
+          "SOA" : [
+            {
+              "name" : "com",
+              "value" : "ns.com 1"
+            }
+          ]
+        },
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        },
+        "shop.example.com" : {
+          "SOA" : [
+            {
+              "name" : "shop.example.com",
+              "value" : "ns.shop.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : "example.com",
+      "host" : "shop.example.com",
+      "name" : "a subdomain that is a zone of its own leads to the domain above it"
+    },
+    {
+      "dns" : {
+        "com" : {
+          "SOA" : [
+            {
+              "name" : "com",
+              "value" : "ns.com 1"
+            }
+          ]
+        },
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        },
+        "shop.example.com" : {
+          "SOA" : [
+            {
+              "name" : "shop.example.com",
+              "value" : "ns.shop.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : "shop.example.com",
+      "host" : "www.shop.example.com",
+      "name" : "the nearest zone above, not the highest"
+    },
+    {
+      "dns" : {
+        "com" : {
+          "SOA" : [
+            {
+              "name" : "com",
+              "value" : "ns.com 1"
+            }
+          ]
+        },
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : null,
+      "host" : "example.com",
+      "name" : "the domain itself has none"
+    },
+    {
+      "dns" : {
+        "co.uk" : {
+          "SOA" : [
+            {
+              "name" : "co.uk",
+              "value" : "ns.co.uk 1"
+            }
+          ]
+        },
+        "example.co.uk" : {
+          "SOA" : [
+            {
+              "name" : "example.co.uk",
+              "value" : "ns.example.co.uk 1"
+            }
+          ]
+        },
+        "uk" : {
+          "SOA" : [
+            {
+              "name" : "uk",
+              "value" : "ns.uk 1"
+            }
+          ]
+        }
+      },
+      "expected" : null,
+      "host" : "example.co.uk",
+      "name" : "a registry's two-part ending isn't one"
+    },
+    {
+      "dns" : {
+        "co.uk" : {
+          "SOA" : [
+            {
+              "name" : "co.uk",
+              "value" : "ns.co.uk 1"
+            }
+          ]
+        },
+        "example.co.uk" : {
+          "SOA" : [
+            {
+              "name" : "example.co.uk",
+              "value" : "ns.example.co.uk 1"
+            }
+          ]
+        },
+        "uk" : {
+          "SOA" : [
+            {
+              "name" : "uk",
+              "value" : "ns.uk 1"
+            }
+          ]
+        }
+      },
+      "expected" : "example.co.uk",
+      "host" : "www.example.co.uk",
+      "name" : "a name under a two-part ending"
+    },
+    {
+      "dns" : {
+        "co.uk" : {
+          "SOA" : [
+            {
+              "name" : "co.uk",
+              "value" : "ns.co.uk 1"
+            }
+          ]
+        },
+        "uk" : {
+          "SOA" : [
+            {
+              "name" : "uk",
+              "value" : "ns.uk 1"
+            }
+          ]
+        }
+      },
+      "expected" : null,
+      "host" : "www.nothing.co.uk",
+      "name" : "nothing between the name and a two-part ending"
+    },
+    {
+      "dns" : {
+        "com" : {
+          "SOA" : [
+            {
+              "name" : "com",
+              "value" : "ns.com 1"
+            }
+          ]
+        },
+        "example.com" : {
+          "SOA" : [
+            {
+              "name" : "example.com",
+              "value" : "ns.example.com 1"
+            }
+          ]
+        }
+      },
+      "expected" : null,
+      "host" : "www.example.com",
+      "name" : "an unanswered lookup offers nothing",
+      "silent" : [
+        "example.com"
+      ]
+    }
+  ],
+  "description" : "The domain a subdomain can be left for, from SOA answers; null where there is none. `dns` and `silent` are as in zone.json."
+}
