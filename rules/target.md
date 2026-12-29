@@ -16,6 +16,11 @@ A Check-up App measures one Chosen Target: what the person typed, pasted or pick
 
 The app starts on the first preset, then on the last target used. It remembers the last `recent_targets` typed, newest first and without presets, and lists the presets apart from them.
 
+**From one target to another.** On a phone or tablet the target can also be picked from what the app shows:
+
+- A target that is a subdomain offers the domain above it ([`lookups.md`](lookups.md), "Names").
+- Each hostname a Lookup found offers itself: a certificate name, an alias, a reverse name, a name server, a mail server. A stranger wrote it, so it is offered only when it reads as that same host and nothing else. A wildcard, a preset's name and the target itself offer nothing.
+
 ## Options
 
 | Option | Values | Effect |
