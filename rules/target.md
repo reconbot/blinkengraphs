@@ -9,8 +9,8 @@ A Check-up App measures one Chosen Target: what the person typed, pasted or pick
 - **Accepted:** a name, an IP address, `host:port`, or a link of any scheme. A link's path, query and user are dropped: they may be private, and no check needs them. The host is normalized as in [`probe.md`](probe.md), "Normalizing", without brackets, and one trailing dot goes.
 - **`port`:** as typed, or `null` at an `http` or `https` link's default.
 - **`scheme`:** `http`, or `https` with a port that isn't 443; otherwise `null`. A plain `https` link is the same target as its bare host.
-- **A preset's name,** in any case, is that preset. `system` is refused, since it is no host.
-- **`name`:** what the app calls it. The host, or the preset's name at either of its addresses.
+- **A preset's name,** in any case, is that preset, and so is its host. The host is a domain wherever there is one, never an address, so that the Domain view has something to look up ([ADR 0024](../docs/adr/0024-presets-are-domains.md)). `system` is refused, since it is no host.
+- **`name`:** what the app calls it. The host, or the preset's name for its host and for either of its addresses.
 - **`text`:** what the text box holds. Read again, it gives the same target.
 - **`local`:** whether it is on the person's own network: `gateway`; a private (RFC 1918, IPv6 unique local) or link-local address; a name with no dot, or under `.local`, `.lan` or `.home.arpa`.
 
@@ -18,7 +18,7 @@ The app starts on the first preset, then on the last target used. It remembers t
 
 **From one target to another.** On a phone or tablet the target can also be picked from what the app shows:
 
-- A target that is a subdomain offers the domain above it ([`lookups.md`](lookups.md), "Names").
+- A target that is a subdomain, and no preset, offers the domain above it ([`lookups.md`](lookups.md), "Names").
 - Each hostname a Lookup found offers itself: a certificate name, an alias, a reverse name, a name server, a mail server. A stranger wrote it, so it is offered only when it reads as that same host and nothing else. A wildcard, a preset's name and the target itself offer nothing.
 
 ## Options
@@ -42,14 +42,14 @@ The app starts on the first preset, then on the last target used. It remembers t
 | `dns` | DNS | `dns://` | the first |
 | `port` | TCP {port} | `tcp://`, for a port typed without `http` or `https`, or the option's | the first |
 
-- An address has its own IP version only, except a preset, which has both of its addresses. A name has both, set by `family`. The Gateway's checks carry no `family`, so its ping is Diagnostics' own Probe and runs once.
+- An address has its own IP version only, a preset's too. A name has both, set by `family`. The Gateway's checks carry no `family`, so its ping is Diagnostics' own Probe and runs once.
 - Where a check runs over two versions, the label ends in " IPv4" or " IPv6".
 - A Hop Trace runs to the target over each version, and Diagnostics' own traces don't run. The Gateway is not traced: it is the first hop.
 - Every check is listed whether or not it answers. The target may not run that service, or a bad network may be hiding it, and the app can't tell which.
 
 ## Reference Hosts
 
-The internet is judged by hosts known to answer, never by the Chosen Target ([`probe-group.md`](probe-group.md), "Reference Hosts"). With a Reference Host as the target, the other decides alone.
+The internet is judged by hosts known to answer, never by the Chosen Target ([`probe-group.md`](probe-group.md), "Reference Hosts"). With a Reference Host as the target, by its preset or either of its addresses, the other decides alone.
 
 ## How a check stands
 

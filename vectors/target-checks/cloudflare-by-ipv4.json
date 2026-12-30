@@ -1,0 +1,40 @@
+{
+  "description": "So is its IPv4 address, which has that IP version alone",
+  "expected": {
+    "checks": [
+      {
+        "label": "Ping",
+        "url": "icmp://1.1.1.1"
+      },
+      {
+        "label": "HTTPS",
+        "url": "https://1.1.1.1/"
+      },
+      {
+        "label": "DNS",
+        "url": "dns://1.1.1.1"
+      }
+    ],
+    "diagnostics_via": "auto",
+    "reference_hosts": {
+      "https-ip4": [
+        "https://8.8.8.8/"
+      ],
+      "https-ip6": [
+        "https://[2001:4860:4860::8888]/"
+      ],
+      "icmp-ip4": [
+        "icmp://8.8.8.8"
+      ],
+      "icmp-ip6": [
+        "icmp://[2001:4860:4860::8888]"
+      ]
+    },
+    "traces": [
+      "trace://1.1.1.1"
+    ]
+  },
+  "name": "cloudflare-by-ipv4",
+  "options": {},
+  "target": "1.1.1.1"
+}
