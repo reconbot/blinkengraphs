@@ -1,5 +1,17 @@
 # Changelog
 
+## [19.0.0](https://github.com/reconbot/blinkengraphs/compare/v18.0.0...v19.0.0) (2026-12-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* the Cloudflare and Google presets are domains ([#155](https://github.com/reconbot/blinkengraphs/issues/155))
+
+### Features
+
+* the Cloudflare and Google presets are domains ([#155](https://github.com/reconbot/blinkengraphs/issues/155)) ([21efece](https://github.com/reconbot/blinkengraphs/commit/21efecec4653e8a60b2685f75a56284b514f3464))
+* the domain above a subdomain, and hostnames that can be made the target ([#153](https://github.com/reconbot/blinkengraphs/issues/153)) ([b4add7e](https://github.com/reconbot/blinkengraphs/commit/b4add7eea9062138c73afa0f12992306755b1172))
+
 ## [18.0.0](https://github.com/reconbot/blinkengraphs/compare/v17.0.1...v18.0.0) (2026-12-29)
 
 
