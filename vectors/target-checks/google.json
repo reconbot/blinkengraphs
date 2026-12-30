@@ -4,23 +4,23 @@
     "checks": [
       {
         "label": "Ping IPv4",
-        "url": "icmp://8.8.8.8"
+        "url": "icmp://dns.google?family=ip4"
       },
       {
         "label": "Ping IPv6",
-        "url": "icmp://[2001:4860:4860::8888]"
+        "url": "icmp://dns.google?family=ip6"
       },
       {
         "label": "HTTPS IPv4",
-        "url": "https://8.8.8.8/"
+        "url": "https://dns.google/?family=ip4"
       },
       {
         "label": "HTTPS IPv6",
-        "url": "https://[2001:4860:4860::8888]/"
+        "url": "https://dns.google/?family=ip6"
       },
       {
         "label": "DNS",
-        "url": "dns://8.8.8.8"
+        "url": "dns://dns.google?family=ip4"
       }
     ],
     "diagnostics_via": "auto",
@@ -39,8 +39,8 @@
       ]
     },
     "traces": [
-      "trace://8.8.8.8",
-      "trace://[2001:4860:4860::8888]"
+      "trace://dns.google?family=ip4",
+      "trace://dns.google?family=ip6"
     ]
   },
   "name": "google",

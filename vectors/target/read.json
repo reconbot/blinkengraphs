@@ -255,7 +255,7 @@
     },
     {
       "expected": {
-        "host": "1.1.1.1",
+        "host": "one.one.one.one",
         "local": false,
         "name": "Cloudflare",
         "port": null,
@@ -266,12 +266,23 @@
     },
     {
       "expected": {
-        "host": "1.1.1.1",
+        "host": "one.one.one.one",
         "local": false,
         "name": "Cloudflare",
         "port": null,
         "scheme": null,
         "text": "Cloudflare"
+      },
+      "text": "https://one.one.one.one/"
+    },
+    {
+      "expected": {
+        "host": "1.1.1.1",
+        "local": false,
+        "name": "Cloudflare",
+        "port": null,
+        "scheme": null,
+        "text": "1.1.1.1"
       },
       "text": "1.1.1.1"
     },
@@ -299,7 +310,7 @@
     },
     {
       "expected": {
-        "host": "8.8.8.8",
+        "host": "dns.google",
         "local": false,
         "name": "Google",
         "port": null,
@@ -307,6 +318,17 @@
         "text": "Google"
       },
       "text": "Google"
+    },
+    {
+      "expected": {
+        "host": "dns.google",
+        "local": false,
+        "name": "Google",
+        "port": null,
+        "scheme": null,
+        "text": "Google"
+      },
+      "text": "dns.google"
     },
     {
       "expected": {
