@@ -71,9 +71,9 @@ What the site was made with, from its front page ([`built-with.json`](../vectors
 - **Of two findings of one product**, a sure one beats a likely one, and then one with a version beats one without.
 - **Reading time grows only with the page's length.** A sign is plain text with at most one wildcard, which looks no more than 64 bytes ahead.
 
-## Certificate names
+## Hostnames and service records
 
-Hostnames under the zone that public certificates name: [`certificate-names.md`](certificate-names.md).
+The names found under the zone, from public certificates and every record above, whether public DNS still has each, and the services the zone publishes: [`hostnames.md`](hostnames.md).
 
 ## The internet provider
 

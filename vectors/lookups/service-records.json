@@ -1,0 +1,204 @@
+{
+  "cases" : [
+    {
+      "dns" : {
+        "_ldap._tcp.dc._msdcs.a.test" : {
+          "SRV" : [
+            "0 389 dc1.a.test"
+          ]
+        },
+        "_sipfederationtls._tcp.a.test" : {
+          "SRV" : [
+            "100 5061 sipfed.online.lync.com"
+          ]
+        },
+        "_sips._tcp.a.test" : {
+          "SRV" : [
+            "2 5061 a.a.test",
+            "1 5061 c.a.test",
+            "1 5061 b.a.test"
+          ]
+        },
+        "_xmpp-server._tcp.a.test" : {
+          "SRV" : [
+            "0 5269 chat.a.test"
+          ]
+        }
+      },
+      "expected" : {
+        "services" : [
+          {
+            "name" : "_sipfederationtls._tcp",
+            "servers" : [
+              {
+                "host" : "sipfed.online.lync.com",
+                "port" : 5061
+              }
+            ],
+            "title" : "Teams or Skype for Business with other companies"
+          },
+          {
+            "name" : "_ldap._tcp.dc._msdcs",
+            "servers" : [
+              {
+                "host" : "dc1.a.test",
+                "port" : 389
+              }
+            ],
+            "title" : "Active Directory domain controllers"
+          },
+          {
+            "name" : "_sips._tcp",
+            "servers" : [
+              {
+                "host" : "b.a.test",
+                "port" : 5061
+              },
+              {
+                "host" : "c.a.test",
+                "port" : 5061
+              },
+              {
+                "host" : "a.a.test",
+                "port" : 5061
+              }
+            ],
+            "title" : "Calls, SIP over TLS"
+          },
+          {
+            "name" : "_xmpp-server._tcp",
+            "servers" : [
+              {
+                "host" : "chat.a.test",
+                "port" : 5269
+              }
+            ],
+            "title" : "Chat between servers, XMPP"
+          }
+        ],
+        "unanswered" : 0
+      },
+      "name" : "in the table's order, servers by priority and then name",
+      "zone" : "a.test"
+    },
+    {
+      "dns" : {
+        "_imaps._tcp.a.test" : {
+          "SRV" : [
+            "0 993 imap.a.test"
+          ]
+        },
+        "_submission._tcp.a.test" : {
+          "SRV" : [
+            "0 0 ."
+          ]
+        }
+      },
+      "expected" : {
+        "services" : [
+          {
+            "name" : "_submission._tcp",
+            "servers" : [
+
+            ],
+            "title" : "Sending mail from apps"
+          },
+          {
+            "name" : "_imaps._tcp",
+            "servers" : [
+              {
+                "host" : "imap.a.test",
+                "port" : 993
+              }
+            ],
+            "title" : "Mail apps, IMAP over TLS"
+          }
+        ],
+        "unanswered" : 0
+      },
+      "name" : "a service the domain says it doesn't offer",
+      "zone" : "a.test"
+    },
+    {
+      "dns" : {
+        "_imaps._tcp.a.test" : {
+          "SRV" : [
+            "0 1 all.a.test"
+          ]
+        },
+        "_made-up._tcp.a.test" : {
+          "SRV" : [
+            "0 1 all.a.test"
+          ]
+        },
+        "_sip._tcp.a.test" : {
+          "SRV" : [
+            "0 5060 sip.a.test"
+          ]
+        }
+      },
+      "expected" : {
+        "services" : [
+          {
+            "name" : "_sip._tcp",
+            "servers" : [
+              {
+                "host" : "sip.a.test",
+                "port" : 5060
+              }
+            ],
+            "title" : "Calls, SIP over TCP"
+          }
+        ],
+        "unanswered" : 0
+      },
+      "name" : "a made-up service gets the same, so only what differs is published",
+      "zone" : "a.test"
+    },
+    {
+      "dns" : {
+
+      },
+      "expected" : {
+        "services" : [
+
+        ],
+        "unanswered" : 0
+      },
+      "name" : "none",
+      "zone" : "a.test"
+    },
+    {
+      "dns" : {
+        "_imaps._tcp.a.test" : {
+          "SRV" : [
+            "0 993 imap.a.test"
+          ]
+        }
+      },
+      "expected" : {
+        "services" : [
+          {
+            "name" : "_imaps._tcp",
+            "servers" : [
+              {
+                "host" : "imap.a.test",
+                "port" : 993
+              }
+            ],
+            "title" : "Mail apps, IMAP over TLS"
+          }
+        ],
+        "unanswered" : 2
+      },
+      "name" : "silence is counted",
+      "silent" : [
+        "_sip._tcp.a.test",
+        "_ldap._tcp.a.test"
+      ],
+      "zone" : "a.test"
+    }
+  ],
+  "description" : "SRV records, as priority, port and server, to the services a domain publishes. The made-up service is _made-up._tcp (rules/hostnames.md).",
+  "name" : "service-records"
+}

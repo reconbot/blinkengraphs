@@ -1,0 +1,33 @@
+{
+  "description": "Service records asked for under a domain, in the order shown: the name before the domain, what people call it, and where that is documented (rules/hostnames.md).",
+  "services": [
+    {"name": "_sipfederationtls._tcp", "title": "Teams or Skype for Business with other companies", "source": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/external-domain-name-system-records"},
+    {"name": "_sip._tls", "title": "Skype for Business sign-in", "source": "https://learn.microsoft.com/en-us/microsoft-365/domains/create-dns-records-at-aws"},
+    {"name": "_autodiscover._tcp", "title": "Outlook setup", "source": "https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxdisco/53715edd-2e48-47ed-b33d-018363ba01a2"},
+    {"name": "_submissions._tcp", "title": "Sending mail from apps, TLS", "source": "https://www.rfc-editor.org/rfc/rfc8314.html"},
+    {"name": "_submission._tcp", "title": "Sending mail from apps", "source": "https://www.rfc-editor.org/rfc/rfc6186.html"},
+    {"name": "_imaps._tcp", "title": "Mail apps, IMAP over TLS", "source": "https://www.rfc-editor.org/rfc/rfc6186.html"},
+    {"name": "_imap._tcp", "title": "Mail apps, IMAP", "source": "https://www.rfc-editor.org/rfc/rfc6186.html"},
+    {"name": "_pop3s._tcp", "title": "Mail apps, POP3 over TLS", "source": "https://www.rfc-editor.org/rfc/rfc6186.html"},
+    {"name": "_jmap._tcp", "title": "Mail apps, JMAP", "source": "https://www.rfc-editor.org/rfc/rfc8620.html"},
+    {"name": "_caldavs._tcp", "title": "Calendars", "source": "https://www.rfc-editor.org/rfc/rfc6764.html"},
+    {"name": "_carddavs._tcp", "title": "Contacts", "source": "https://www.rfc-editor.org/rfc/rfc6764.html"},
+    {"name": "_ldap._tcp.dc._msdcs", "title": "Active Directory domain controllers", "source": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/c1987d42-1847-4cc9-acf7-aab2136d6952"},
+    {"name": "_gc._tcp", "title": "Active Directory global catalog", "source": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/c1987d42-1847-4cc9-acf7-aab2136d6952"},
+    {"name": "_ldap._tcp", "title": "Directory, LDAP", "source": "https://www.rfc-editor.org/rfc/rfc2782.html"},
+    {"name": "_kerberos._tcp", "title": "Sign-in, Kerberos", "source": "https://www.rfc-editor.org/rfc/rfc4120.html"},
+    {"name": "_vlmcs._tcp", "title": "Windows activation, KMS", "source": "https://learn.microsoft.com/en-us/windows-server/get-started/common-troubleshooting-procedures-kms-dns"},
+    {"name": "_sips._tcp", "title": "Calls, SIP over TLS", "source": "https://www.rfc-editor.org/rfc/rfc3263.html"},
+    {"name": "_sip._tcp", "title": "Calls, SIP over TCP", "source": "https://www.rfc-editor.org/rfc/rfc3263.html"},
+    {"name": "_sip._udp", "title": "Calls, SIP over UDP", "source": "https://www.rfc-editor.org/rfc/rfc3263.html"},
+    {"name": "_h323cs._tcp", "title": "Video calls, H.323", "source": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/config_guide/X14-0/basic_config/exwy_b_cisco-expressway-e-and-expressway-c-basic-configuration-deployment-guide-x14-0/exwy_m_dns-records.html"},
+    {"name": "_collab-edge._tls", "title": "Cisco Jabber and Webex from outside", "source": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/config_guide/X14-0/mra/exwy_b_mra-deployment-guide-14/exwy_m_requirements-for-mra.html"},
+    {"name": "_stun._udp", "title": "Call setup, STUN", "source": "https://www.rfc-editor.org/rfc/rfc8489.html"},
+    {"name": "_turn._udp", "title": "Call relay, TURN", "source": "https://www.rfc-editor.org/rfc/rfc8656.html"},
+    {"name": "_xmpp-client._tcp", "title": "Chat apps, XMPP", "source": "https://www.rfc-editor.org/rfc/rfc6120.html"},
+    {"name": "_xmpp-server._tcp", "title": "Chat between servers, XMPP", "source": "https://www.rfc-editor.org/rfc/rfc6120.html"},
+    {"name": "_matrix-fed._tcp", "title": "Matrix chat between servers", "source": "https://spec.matrix.org/latest/server-server-api/"},
+    {"name": "_matrix._tcp", "title": "Matrix chat between servers, older", "source": "https://spec.matrix.org/latest/server-server-api/"},
+    {"name": "_minecraft._tcp", "title": "Minecraft server", "source": "https://bugs.mojang.com/browse/MC-151920"}
+  ]
+}

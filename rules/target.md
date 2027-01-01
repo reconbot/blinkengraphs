@@ -19,7 +19,7 @@ The app starts on the first preset, then on the last target used. It remembers t
 **From one target to another.** On a phone or tablet the target can also be picked from what the app shows:
 
 - A target that is a subdomain, and no preset, offers the domain above it ([`lookups.md`](lookups.md), "Names").
-- Each hostname a Lookup found offers itself: a certificate name, an alias, a reverse name, a name server, a mail server. A stranger wrote it, so it is offered only when it reads as that same host and nothing else. A wildcard, a preset's name and the target itself offer nothing.
+- Each hostname a Lookup found offers itself: a certificate name, an alias, a reverse name, a name server, a mail server, a service's server. A stranger wrote it, so it is offered only when it reads as that same host and nothing else. A wildcard, a preset's name and the target itself offer nothing.
 
 ## Options
 
