@@ -1,0 +1,231 @@
+{
+  "cases" : [
+    {
+      "expected" : [
+        {
+          "name" : "example.com",
+          "sources" : [
+            "site-certificate",
+            "certificate"
+          ]
+        },
+        {
+          "name" : "*.example.com",
+          "sources" : [
+            "certificate"
+          ]
+        },
+        {
+          "name" : "mail.example.com",
+          "sources" : [
+            "mail-server",
+            "service"
+          ]
+        },
+        {
+          "name" : "ns1.example.com",
+          "sources" : [
+            "name-server"
+          ]
+        },
+        {
+          "name" : "shop.example.com",
+          "sources" : [
+            "certificate"
+          ]
+        },
+        {
+          "name" : "staging.shop.example.com",
+          "sources" : [
+            "certificate"
+          ]
+        },
+        {
+          "name" : "sip.example.com",
+          "sources" : [
+            "service"
+          ]
+        },
+        {
+          "name" : "vpn.example.com",
+          "sources" : [
+            "certificate"
+          ]
+        },
+        {
+          "name" : "www.example.com",
+          "sources" : [
+            "site-certificate",
+            "alias"
+          ]
+        }
+      ],
+      "found" : {
+        "alias" : [
+          "www.example.com"
+        ],
+        "certificate" : [
+          "*.example.com",
+          "example.com",
+          "shop.example.com",
+          "staging.shop.example.com",
+          "vpn.example.com"
+        ],
+        "mail-server" : [
+          "mail.example.com"
+        ],
+        "name-server" : [
+          "ns1.example.com"
+        ],
+        "service" : [
+          "sip.example.com",
+          "mail.example.com"
+        ],
+        "site-certificate" : [
+          "www.example.com",
+          "example.com"
+        ]
+      },
+      "name" : "every source, each name once, ordered from the last label",
+      "zone" : "example.com"
+    },
+    {
+      "expected" : [
+        {
+          "name" : "mx.example.com",
+          "sources" : [
+            "mail-server"
+          ]
+        }
+      ],
+      "found" : {
+        "mail-server" : [
+          "example-com.mail.protection.outlook.com",
+          "mx.example.com"
+        ],
+        "name-server" : [
+          "ns1.notexample.com",
+          "example.com.evil.test"
+        ]
+      },
+      "name" : "names of other domains are left out, however alike",
+      "zone" : "example.com"
+    },
+    {
+      "expected" : [
+        {
+          "name" : "mail.example.com",
+          "sources" : [
+            "certificate",
+            "mail-server"
+          ]
+        }
+      ],
+      "found" : {
+        "certificate" : [
+          "Mail.example.com"
+        ],
+        "mail-server" : [
+          "mail.EXAMPLE.com."
+        ]
+      },
+      "name" : "case and the root dot don't make another name",
+      "zone" : "Example.com."
+    },
+    {
+      "expected" : [
+        {
+          "name" : "_dmarc.example.com",
+          "sources" : [
+            "site-certificate"
+          ]
+        },
+        {
+          "name" : "xn--caf-dma.example.com",
+          "sources" : [
+            "site-certificate"
+          ]
+        }
+      ],
+      "found" : {
+        "site-certificate" : [
+          "a b.example.com",
+          "a..example.com",
+          ".example.com",
+          "café.example.com",
+          "*x.example.com",
+          "a.*.example.com",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.example.com",
+          "_dmarc.example.com",
+          "xn--caf-dma.example.com"
+        ]
+      },
+      "name" : "what no host can be called is left out",
+      "zone" : "example.com"
+    },
+    {
+      "expected" : [
+        {
+          "name" : "example.com",
+          "sources" : [
+            "certificate"
+          ]
+        },
+        {
+          "name" : "*.example.com",
+          "sources" : [
+            "certificate"
+          ]
+        },
+        {
+          "name" : "a.example.com",
+          "sources" : [
+            "certificate"
+          ]
+        },
+        {
+          "name" : "*.a.example.com",
+          "sources" : [
+            "certificate"
+          ]
+        },
+        {
+          "name" : "b.a.example.com",
+          "sources" : [
+            "certificate"
+          ]
+        },
+        {
+          "name" : "a-b.example.com",
+          "sources" : [
+            "certificate"
+          ]
+        }
+      ],
+      "found" : {
+        "certificate" : [
+          "a.example.com",
+          "*.a.example.com",
+          "*.example.com",
+          "b.a.example.com",
+          "a-b.example.com",
+          "example.com"
+        ]
+      },
+      "name" : "a pattern comes after its domain and before the rest",
+      "zone" : "example.com"
+    },
+    {
+      "expected" : [
+
+      ],
+      "found" : {
+
+      },
+      "name" : "nothing found",
+      "zone" : "example.com"
+    }
+  ],
+  "description" : "Names found in each source, to one list (rules/hostnames.md).",
+  "name" : "hostnames"
+}

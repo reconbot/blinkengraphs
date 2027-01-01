@@ -117,6 +117,7 @@ This repository holds the shared spec that keeps every platform consistent. It c
 | [`rules/network-view.md`](rules/network-view.md) | Phone and TV apps: what the screen shows, in what order, and the report |
 | [`rules/lookups.md`](rules/lookups.md) | Phone and tablet apps: looking up the target's domain, email and services, and reading what strangers send |
 | [`rules/domain.md`](rules/domain.md) | Registration, name servers, certificate, who runs a site and what it was built with |
+| [`rules/hostnames.md`](rules/hostnames.md) | The hostnames found under a domain, which are live in public DNS, and its service records |
 | [`rules/certificate-names.md`](rules/certificate-names.md) | The hostnames under a domain from public certificates, and the index file they are read from |
 | [`rules/email.md`](rules/email.md) | Mail servers, SPF, DMARC, DKIM, MTA-STS and BIMI |
 | [`rules/services.md`](rules/services.md) | Which ports to try, and naming what answers |
