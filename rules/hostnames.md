@@ -37,6 +37,7 @@ The `resolvers` are asked and not the system's, which on a company's network can
 | `every-name` | It has an address that made-up names get too | Can't tell: its parent answers for every name |
 | `unanswered` | No resolver answered, or not for the made-up names | Can't tell: no answer |
 
+- **The values are shown too:** the name its CNAME record points to, and the addresses, whatever the state. Addresses are IPv4 before IPv6 and each by its number, since resolvers turn their order round. An app can draw the first few, and then says how many more there are.
 - **Live is not "up".** DNS has an address; whether a server answers there wasn't asked, and the view says so.
 - **Absent is no fault,** and isn't "gone": a name used only inside a company looks the same from outside. Nothing here is warned of.
 - **Made-up names** tell a domain that answers for everything. `hostnames.made_up` random names of 12 letters are asked for beside each name that has an address, once for each parent. The zone itself needs none, since no wildcard covers it.

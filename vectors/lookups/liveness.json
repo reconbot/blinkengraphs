@@ -3,6 +3,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "192.0.2.1"
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "state" : "live"
         }
@@ -88,6 +92,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "2001:db8::1"
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "state" : "live"
         }
@@ -173,6 +181,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+
+          ],
+          "alias" : null,
           "name" : "old.a.test",
           "state" : "absent"
         }
@@ -218,6 +230,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+
+          ],
+          "alias" : null,
           "name" : "txt.a.test",
           "state" : "no-address"
         }
@@ -263,6 +279,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+
+          ],
+          "alias" : "gone.b.test",
           "name" : "shop.a.test",
           "state" : "no-address"
         }
@@ -316,6 +336,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "192.0.2.1"
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "parent" : "a.test",
           "state" : "every-name"
@@ -410,6 +434,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "192.0.2.25"
+          ],
+          "alias" : null,
           "name" : "mail.a.test",
           "state" : "live"
         }
@@ -503,6 +531,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "198.51.100.1"
+          ],
+          "alias" : "lb.b.test",
           "name" : "www.a.test",
           "parent" : "a.test",
           "state" : "every-name"
@@ -627,11 +659,19 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "192.0.2.3"
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "parent" : "a.test",
           "state" : "every-name"
         },
         {
+          "addresses" : [
+            "198.51.100.25"
+          ],
+          "alias" : null,
           "name" : "mail.a.test",
           "state" : "live"
         }
@@ -748,6 +788,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "192.0.2.1"
+          ],
+          "alias" : null,
           "name" : "a.test",
           "state" : "live"
         }
@@ -839,11 +883,19 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "192.0.2.9"
+          ],
+          "alias" : null,
           "name" : "x.apps.a.test",
           "parent" : "apps.a.test",
           "state" : "every-name"
         },
         {
+          "addresses" : [
+            "192.0.2.1"
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "state" : "live"
         }
@@ -996,6 +1048,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "192.0.2.1"
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "state" : "unanswered"
         }
@@ -1045,6 +1101,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+            "192.0.2.1"
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "state" : "live"
         }
@@ -1112,6 +1172,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "state" : "unanswered"
         }
@@ -1149,6 +1213,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "state" : "unanswered"
         }
@@ -1194,6 +1262,10 @@
     {
       "expected" : [
         {
+          "addresses" : [
+
+          ],
+          "alias" : null,
           "name" : "old.a.test",
           "state" : "absent"
         }
@@ -1239,10 +1311,18 @@
     {
       "expected" : [
         {
+          "addresses" : [
+
+          ],
+          "alias" : null,
           "name" : "www.a.test",
           "state" : "unanswered"
         },
         {
+          "addresses" : [
+
+          ],
+          "alias" : null,
           "name" : "a.test",
           "state" : "unanswered"
         }
@@ -1254,6 +1334,145 @@
       ],
       "replies" : {
 
+      },
+      "zone" : "a.test"
+    },
+    {
+      "expected" : [
+        {
+          "addresses" : [
+            "10.0.0.1",
+            "192.0.2.9",
+            "192.0.2.10",
+            "2001:db8::9",
+            "2001:db8::10"
+          ],
+          "alias" : "www.b.test",
+          "name" : "www.a.test",
+          "state" : "live"
+        }
+      ],
+      "name" : "the values: its own alias, and addresses by number, IPv4 first",
+      "names" : [
+        "www.a.test"
+      ],
+      "replies" : {
+        "1.1.1.1" : {
+          "a.test" : {
+            "SOA" : {
+              "authentic" : false,
+              "authoritative" : false,
+              "code" : 0,
+              "records" : [
+
+              ]
+            }
+          },
+          "made-up-1.a.test" : {
+            "A" : {
+              "authentic" : false,
+              "authoritative" : false,
+              "code" : 3,
+              "records" : [
+
+              ]
+            },
+            "AAAA" : {
+              "authentic" : false,
+              "authoritative" : false,
+              "code" : 3,
+              "records" : [
+
+              ]
+            }
+          },
+          "made-up-2.a.test" : {
+            "A" : {
+              "authentic" : false,
+              "authoritative" : false,
+              "code" : 3,
+              "records" : [
+
+              ]
+            },
+            "AAAA" : {
+              "authentic" : false,
+              "authoritative" : false,
+              "code" : 3,
+              "records" : [
+
+              ]
+            }
+          },
+          "www.a.test" : {
+            "A" : {
+              "authentic" : false,
+              "authoritative" : false,
+              "code" : 0,
+              "records" : [
+                {
+                  "ttl" : 60,
+                  "type" : "CNAME",
+                  "value" : "www.b.test"
+                },
+                {
+                  "name" : "www.b.test",
+                  "ttl" : 60,
+                  "type" : "CNAME",
+                  "value" : "lb.c.test"
+                },
+                {
+                  "name" : "lb.c.test",
+                  "ttl" : 60,
+                  "type" : "A",
+                  "value" : "192.0.2.10"
+                },
+                {
+                  "name" : "lb.c.test",
+                  "ttl" : 60,
+                  "type" : "A",
+                  "value" : "192.0.2.9"
+                },
+                {
+                  "name" : "lb.c.test",
+                  "ttl" : 60,
+                  "type" : "A",
+                  "value" : "10.0.0.1"
+                }
+              ]
+            },
+            "AAAA" : {
+              "authentic" : false,
+              "authoritative" : false,
+              "code" : 0,
+              "records" : [
+                {
+                  "ttl" : 60,
+                  "type" : "CNAME",
+                  "value" : "www.b.test"
+                },
+                {
+                  "name" : "www.b.test",
+                  "ttl" : 60,
+                  "type" : "CNAME",
+                  "value" : "lb.c.test"
+                },
+                {
+                  "name" : "lb.c.test",
+                  "ttl" : 60,
+                  "type" : "AAAA",
+                  "value" : "2001:db8::10"
+                },
+                {
+                  "name" : "lb.c.test",
+                  "ttl" : 60,
+                  "type" : "AAAA",
+                  "value" : "2001:db8::9"
+                }
+              ]
+            }
+          }
+        }
       },
       "zone" : "a.test"
     }
