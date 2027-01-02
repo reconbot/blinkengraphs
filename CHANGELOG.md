@@ -1,5 +1,17 @@
 # Changelog
 
+## [20.0.0](https://github.com/reconbot/blinkengraphs/compare/v19.0.0...v20.0.0) (2027-01-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* a hostname shows its alias and addresses ([#158](https://github.com/reconbot/blinkengraphs/issues/158))
+
+### Features
+
+* a hostname shows its alias and addresses ([#158](https://github.com/reconbot/blinkengraphs/issues/158)) ([83ae856](https://github.com/reconbot/blinkengraphs/commit/83ae856639348216087f507692afc5a8add808a3))
+* one list of hostnames, which are live, and service records ([#156](https://github.com/reconbot/blinkengraphs/issues/156)) ([677ffcb](https://github.com/reconbot/blinkengraphs/commit/677ffcba39a979982436b0b58785e44551ab6f4c))
+
 ## [19.0.0](https://github.com/reconbot/blinkengraphs/compare/v18.0.0...v19.0.0) (2026-12-30)
 
 
